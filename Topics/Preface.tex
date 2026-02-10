@@ -1,0 +1,53 @@
+%% AMS-LaTeX Created with the Wolfram Language : www.wolfram.com
+
+\documentclass[12pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath, amssymb, graphics, setspace}
+\usepackage{graphicx} \graphicspath{ {./figs/} }
+\usepackage{tcolorbox}
+\usepackage[framed,numbered,autolinebreaks,useliterate]{mcode}
+\newcommand{\mathsym}[1]{{}}
+\newcommand{\unicode}[1]{{}}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Overleaf Example},
+    pdfpagemode=FullScreen,
+}
+
+\begin{document}
+\doublespacing	
+
+\title{Advanced Engineering Mathematics\\ \large Introduction to the Course}
+\author{Dr. ZhiQiang Chen}
+\date{}
+\maketitle
+
+% \section{Introduction to Part 1}
+This course, CE 5516 (Advanced Engineering Mathematics), serves as the math requirement for graduate students majoring in Civil Engineering at the University of Missouri-Kansas City. Within the wide spectrum of Civil Engineering subjects, classical mechanics (including solid/fluid mechanics and dynamics) and probability methods (including risk and reliability methods) are foundational subjects that support other disciplines or sub-disciplines.
+
+Classical mechanics and probability methods involve a significant number of mathematical techniques that broadly fall under \textit{Applied Mathematics} \footnote{Please see the description of applied mathematics \href{https://en.wikipedia.org/wiki/Applied_mathematics}{at this link}}. These applied mathematical techniques are extensive, and we will only cover a subset relevant to Civil Engineering (CE). As the title 'Advanced Engineering Mathematics' suggests, we adopt an 'engineering' perspective when making these selections. Specifically, we will make the following decisions:
+
+First, we will not attempt to cover all applied mathematical methods across all engineering disciplines (e.g., linear/nonlinear filtering theories in signal processing for electrical engineering). Some applied mathematics methods are addressed in higher-level CE specialty courses. For example, the Finite Element Method (FEM) provides a unified framework for solving partial differential equations that govern many boundary-value problems in structural mechanics and dynamics. FEM is a separate graduate course under the Structures Track in CE.
+
+Second, we will focus on topics that serve as preparation for, or provide a foundation for, more advanced engineering mathematics. For example, studies in series and transforms will prepare students for advanced topics such as signal processing, navigation, control theory, nonlinear dynamics/vibration, system identification, and advanced reliability analysis.
+
+Finally, while we will sacrifice some mathematical rigor, we aim to provide a deeper understanding beyond undergraduate-level calculus. We will briefly cover topics from `Real Analysis' and `Functional Analysis,' which are typically part of a graduate mathematics curriculum. However, we will focus on an applied understanding from an engineer's perspective rather than delving into rigorous proofs.
+
+With these considerations in mind, the course is organized into the following four 'Parts':
+
+\begin{itemize}
+\item Part 1: Engineering Mathematics Foundations
+\item Part 2: Differential Equations and Numerical Methods
+\item Part 3: Linear Algebra Methods
+\item Part 4: Probability Distributions and Reliability Methods
+\end{itemize}
+
+Part 1 is dedicated to reviewing and learning essential foundational topics, including series, linear transforms, linear operators, and spaces. In Part 2, we will revisit the definitions and solutions of ordinary and partial differential equations, understand initial and boundary-value problems, and explore classical numerical methods. Part 3 focuses on linear algebra methods; beyond basic methods for solving linear systems, we will cover important matrix decomposition methods, eigenvalue problems, and the least-squares method. In Part 4, we will discuss probability distributions and statistical methods such as maximum likelihood estimation and conclude with an introduction to engineering reliability theory.
+
+\end{document}

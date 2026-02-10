@@ -1,0 +1,149 @@
+%% AMS-LaTeX Created with the Wolfram Language : www.wolfram.com
+
+\documentclass[12pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath, amssymb, graphics, setspace}
+\usepackage{graphicx} \graphicspath{ {./figs/} }
+\usepackage{tcolorbox}
+\usepackage{soul}
+\usepackage[framed,numbered,autolinebreaks,useliterate]{mcode}
+\newcommand{\mathsym}[1]{{}}
+\newcommand{\unicode}[1]{{}}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Overleaf Example},
+    pdfpagemode=FullScreen,
+    }
+
+
+
+\begin{document}
+\doublespacing	
+
+\title{CE 5516 Homework 02B\\
+\vspace{2in}
+\pmb{Name: \rule{2in}{0.15mm}}
+\author{}
+}
+\maketitle
+
+\newpage
+
+
+\newpage
+
+
+
+
+\section*{Problem 1}
+
+Following the $2^{nd}$ order wave equation example in class, 
+\[
+\frac{\partial^2 u(x, t) }{\partial t^2} =c^2  \frac{\partial^2 u(x, t)}{\partial x^2}
+\]
+subject to \\
+\[
+\textrm{Boundary Values:}
+\begin{array}{cc}
+    u(0, t) = 0 &  \\
+    u(L, t) = 0 & 
+\end{array}
+\\
+\textrm{Initial Values:}
+\begin{array}{cc}
+    u(x, 0) = f(x) &  \\
+    \dot{u}(x, 0) = g(x) & 
+\end{array}
+\]
+
+we have the general solution as
+\begin{align*}
+u(x,t) & =  \sum_{n = 1}^{n = \infty} \sin \left( \frac{n \pi}{L} x \right) \left[D_n \cos \left( \frac{n \pi c}{L} t \right)  + E_n \sin \left( \frac{n \pi c}{L} t\right)   \right] \\
+n & = 1, 2, ..., \infty
+\end{align*}
+where the coefficients are obtained as:
+\begin{align*}
+D_n & = \frac{2} {L} \int_0^L f(x) \sin \left( \frac{n \pi}{L} x \right) \mathrm{d} x\\
+E_n & = \frac{2} {n \pi c} \int_0^L g(x) \sin \left( \frac{n \pi}{L} x \right) \mathrm{d} x\\
+\end{align*}
+
+
+As we mentioned in class, the physical object is a vibrating string assuming no bending stiffness. At the two boundaries (or the two ends) of the string of $[0, L]$, the string is restrained to be zero-displacement or fixed. The resulting solution is then a 'standing' wave for the vibrating string, which is a function defined over the time $t \in (0, \infty)$ and the space $x \in [0, L]$.  
+
+The frequency of the vibration at the $n^{th}$ mode (at a location $x$) is
+\[
+f_n = \frac{n c}{2 L}
+\]
+where $c$ is the wave speed.
+
+
+Now we consider 
+\[
+L = \pi 
+\]
+\[
+c = 1
+\]
+Namely, the actual 'string' is defined in the domain of $[0,\pi]$ and the wave number equals to 1. The following two different sets of initial values are defined (besides the same boundary conditions of $u(0, t) = u(0, \pi) = 0$):
+
+Condition A: initiated with a displacement only 
+\[
+\begin{array}{lr}
+u(x, 0) = f(x) = x^2(\pi-x) \\
+\dot{u}(x, 0) = g(x) =0
+\end{array}
+\]
+
+Condition B: initiated with a velocity only  
+\[
+\begin{array}{lr}
+u(x, 0) = f(x) = 0 \\
+\dot{u}(x, 0) = g(x) =1
+\end{array}
+\]
+
+Condition C: with both prescribed initial displacement and velocity.
+\[
+\begin{array}{lr}
+u(x, 0) = f(x) = x^2(\pi-x) \\
+\dot{u}(x, 0) = g(x) =1
+\end{array}
+\]
+
+\pmb{Questions}: 
+\begin{enumerate}
+\item[(1)] Given Conditions A, B, and C, solve for the general solutions $u(x,t)$, and write out the first four items (i.e. $n$ = 1, 2, 3 and 4).
+
+\item [(2)] By differentiation, write out $\dot{u}(x,t)$ under the three conditions. 
+
+
+\textit{Hint: You can use Mathcad to compute $D_n$ and $E_n$ for $n$ = 1, 2, 3, and 4.}
+
+\item [(3)] \st{
+ Now using the mathcad PDE solving block with the solver 'pdesolve' to confirm the result.}
+
+
+\item [(4)] Considering Condition C only. Plot the profiles given the four terms individually (in four different plots); at each plot, try to draw the ‘snapshot’ of the vibrating strings at the times of $t$ = 0, 1, 2, and 3, respectively. This means that at each mode (e.g. n = 1), you ‘capture’ the vibration at different times ($t$ = 0, 1, 2, and 3). 
+
+Then repeat the above plot the snapshots at $t$ = 1, 2, and 3 of the summed four terms.
+
+Plot the vibration given the four terms at the location of $x = \pi / 3, \pi / 2, 2 \pi / 3$ over a time of $t \in [0, 10]$. Then plot the summed vibration over the time of $[0, 10]$.
+
+
+
+\end{enumerate}
+
+
+
+
+
+
+
+
+\end{document}

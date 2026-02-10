@@ -1,0 +1,135 @@
+%% AMS-LaTeX Created with the Wolfram Language : www.wolfram.com
+
+\documentclass{article}
+\usepackage[letterpaper,margin=1.5in]{geometry}
+\usepackage{amsmath, amssymb, graphics, setspace}
+\usepackage{tcolorbox}
+\usepackage{mathtools}
+\usepackage{dirtytalk}
+
+\newcommand{\mathsym}[1]{{}}
+\newcommand{\unicode}[1]{{}}
+\newcommand{\harpoon}{\overset{\rightharpoonup}}
+
+\begin{document}
+\doublespacing	
+
+\title{Part - 1 Math { }Foundation}
+\author{HW03a: Partial Differential Equations (1)}
+\date{}
+\maketitle
+
+\section{Problem 01}
+
+In this homework, we continue the understanding of PDEs. In the following, given a PDE and a boundary condition of $u(x, 0) = f(x)$ 
+\[
+\left\{ 
+\begin{array}{lr}
+    \textrm{Some PDE about } u(x, t) & -\infty < x < \infty, t > 0 \\
+    u(x, 0) = f(x)
+\end{array}
+\right.
+\]
+This defines an initial value problem (IVP). To recognize this, note that $x$, the spatial dimension, is defined over the whole $\mathbb{R}$ domain; and $t$ is set as positive time only. This implies that the \textit{system} starts at time zero, which demands a boundary condition at $t = 0$ or formally called an initial value at time zero. This is why it is called an IVP problem. 
+
+In reality, the geometric domain of a system is not infinite, and there is a boundary for $x$. The simplest case is to set $x>0$, implying that the spatial domain starts from 0 to $\infty$. More realistically, one may sets $x\in [a, b]$ by defining a closed domain. Taking the simple case of $x>0$, this implies that a boundary needs to 'configured' at $x = 0$. Essentially, one has:
+\[
+\left\{ 
+\begin{array}{lr}
+    \textrm{Some PDE about } u(x, t), & x > 0, t > 0 \\
+    u(x, 0)  = f(x) \\
+    u(0, t)  = g(t)
+\end{array}
+\right.
+\]
+where $u(x, 0) = f(x)$ defines the initial value; and $u(0, t)$ defines the boundary value. Together the problem is then called an initial boundary value problem (IBVP).
+
+
+In class, we showed that when the PDE is a 1-D wave equation:
+\[
+c \frac{\partial u(x,t)}{\partial x} + \frac{\partial u(x,t)}{\partial t} = 0
+\]
+
+By using the method of characteristics (\textit{please refer to the class notes or slides}), the three ODEs that are equivalent to the PDE reveals the characteristics:
+\[
+\begin{array}{cc}
+     x = ct + x0 &  (1a)\\
+     \textrm{or} & \\
+     t = \frac{x}{c} + t0 &  (1b)\\
+     \textrm{and} &\\
+     u(r) = constant & (2)
+\end{array}
+\]
+where $r$ is the length metric that is defined along the projected curve of $u(x,t)$ in the $r-t$ plane.
+
+Eq. $u(r) = constant$ prescribes that the shape of the wave $u(x, t)$, when following the projected curve on the $r-t$ plane, does not change. When the problem is an IVP problem, at $t = 0$, from Eq. (1a), we have $x = x0$; at this \textit{moment}, $u(x, t=0) = f(x)$, then $f(x) = f(x0)$. This means we know the shape of the wave is $f(x0)$. For example, if $f(x) = \sin(x)$, then $f(x0) = \sin(x0)$. When $r$ varies (implying $(x(r), t(r))$ changes), then the wave equation (the solution) is obtained by replacing $x0$ by $x - ct$ based on Eq. (1a).
+
+Now given an IBVP problem, the missing item that I didn't define is the equivalent equation (1b). The idea is actually similar as shown above. In this case, we need to have two sub-domains as divided by the line $x = ct$ in the $x-t$ plane. In the $\{R1 |  x > ct \}$ sub-domain, it is an IVP problem; the process, featuring the replacement of $x0$ by $x - c t$, is given above. In the $\{R2 |  x < ct \}$ subdomain, it is key to recognize that  when $x = 0$, the wave is defined as $t = t0$. Similarly, at this \textit{location}, $u(x = 0, t) = g(t)$; then $g(t0)$ is obtained. After the wave leaves this boundary location, the wave (the solution $u(x, t)$) is obtained by replacing $t0$ in $g(t0)$ by $t - x / c$. 
+
+Please go over Example 1.9 (Page 11) of the Lecture Notes for more details.
+
+In this homework, we will try to do a practice on a different IBVP problem.
+
+
+\begin{tcolorbox}
+\pmb{Solve} \\
+\[ 
+\frac {\partial u(x, t)} {\partial x} + 5 \frac{\partial u(x, t)}{\partial t} = 0
+\]
+subject to \\
+\[
+\begin{array}{lr}
+x > 0, t > 0 & \\
+u(x, 0) = \sin(2 \pi x) & \\
+u(0, t) = \exp(-t^2)
+\end{array}
+\]
+\end{tcolorbox}
+
+\begin{itemize}
+    \item[(1)] Convert the PDE into ODEs and solve for the characteristics.
+    \item[(2)] Solve the IBVP problem using the given initial-boundary values. 
+\end{itemize}
+
+
+% \begin{tcolorbox}
+% \pmb{Solution}
+
+% Using the chain rule, we have:
+% \[
+% \begin{array}{lr}
+%     \frac{d u}{d r} = 0 &  \\
+%     \frac{d x}{d r} = 1 & \\
+%     \frac{d t}{d r} = 5 
+% \end{array}
+% \]
+% which gives rise to:
+% \[
+% \begin{array}{lr}
+%     u(r) = constant &  \\
+%     x = r + x0 & \\
+%     t = 5r
+% \end{array}
+% \]
+% or
+% \[
+% \begin{array}{lr}
+%     u(r) = constant &  \\
+%     x = r & \\
+%     t = 5r + t0
+% \end{array}
+% \]
+
+% Further reduces to:
+% \[
+% \begin{array}{lr}
+%     u(r) = constant &  \\
+%     x = \frac{t}{5} + x0 & or\\
+%     t = 5x + t0
+% \end{array}
+% \]
+% \end{tcolorbox}
+
+
+
+\end{document}

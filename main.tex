@@ -1,0 +1,76 @@
+\documentclass[letterpaper, american]{memoir}
+
+\usepackage{style}       % Custom style
+\usepackage{mnfrontpage} % Front page
+\usepackage{kantlipsum}  % Dummy text
+
+\title{Advanced Engineering Mathematics}
+\subtitle{An all-in-one semester coverage for Civil and Mechanical Engineers}
+\author{ZhiQiang Chen}
+\kind{Spring \2022\hfill\the\year} % Optional
+
+\includeonly
+{
+    %sections/abstract,
+    %sections/acknowledgements,
+    %sections/introduction,
+    sections/Preface,
+    sections/Part01-Topic01,
+    sections/Part01-Topic02,
+    sections/Part01-Topic03,
+    sections/Part02-Topic01,
+    sections/Part04-Topic01,
+    sections/Homework01,
+    sections/Homework02,
+    sections/Homework03,
+    sections/Homework04,
+    sections/Homework05,
+    sections/Homework06,
+}
+
+\begin{document}
+
+    \frontmatter        % Folios in Roman numerals, unnumbered chapters.
+
+    \mnfrontpage
+
+    % \include{sections/abstract}
+    % \include{sections/acknowledgements}
+
+    \cleartorecto
+    \tableofcontents    % Or \tableofcontents*
+    \cleartorecto
+    \listoffigures      % Or \listoffigures*
+    \cleartorecto
+    \listoftables       % Or \listoftables*
+
+    \mainmatter         % Folios in Arabic numerals, numbered chapters.
+
+    % \include{sections/introduction}
+
+    \part{Engineering Math Foundation}
+
+    \include{sections/Part01-Topic01}
+    \include{sections/Part01-Topic02}
+    \include{sections/Part01-Topic03}
+    
+    \part{Differential Equations}
+    \include{sections/Part02-Topic01}
+    
+    \part{Probability Methods and Reliability}
+    \include{sections/Part04-Topic01}
+    
+   
+    
+    
+    \appendix           % "Chapter" is renamed "Appendix"
+    \appendixpage       % Similar to \part*{Appendices}, but appears in TOC.
+
+    % \include{sections/appendixA}
+    % \include{sections/appendixB}
+
+    \backmatter         % Folios in Arabic numerals, unnumbered chapters.
+
+    \printbibliography
+
+\end{document}

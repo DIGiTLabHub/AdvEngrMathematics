@@ -1,0 +1,113 @@
+%% AMS-LaTeX Created with the Wolfram Language : www.wolfram.com
+
+\documentclass[12pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath, amssymb, graphics, setspace}
+\usepackage{graphicx} \graphicspath{ {./figs/} }
+\usepackage{tcolorbox}
+\usepackage[framed,numbered,autolinebreaks,useliterate]{mcode}
+\newcommand{\mathsym}[1]{{}}
+\newcommand{\unicode}[1]{{}}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Overleaf Example},
+    pdfpagemode=FullScreen,
+    }
+
+
+
+\begin{document}
+\doublespacing	
+
+\title{CE 5516 Homework 05\\
+\vspace{2in}
+\pmb{Name: \rule{2in}{0.15mm}}
+\author{}
+}
+\maketitle
+
+\newpage
+
+\section{Problem 01}
+In class, I mentioned that you should have learned the Newton method (as it may be used in an implicit solution to a numerical ODE solution process). Nonetheless, if not, please go through the following description and do some quick practice.
+
+The idea of an iterative Newton-Raphson method is simple. Given a nonlinear function $y = f(x)$, the problem is to find out $x$ such that $f(x) = 0$. The idea is illustrated from the following picture \begin{figure}[h]
+\includegraphics[width=4in]{figs/newtons-method.png}
+\centering
+\caption{Newton-Raphson method.}
+\label{hm0fig01}
+\end{figure}
+
+Suppose that your current estimate of $x$ for $f(x) = 0$ is $x_n$, then at $(x_n, f(x_n)$, there exists a slope defined as $f'(x_n)$. Using this slope, the line for the slope is
+\[
+y = f'(x_n) (x - x_n) + f(x_n)
+\]
+Given this line, we can calculate the $x$ value that this line intercepts with the $x-$ axis, where $y = 0$, which yields
+\[
+f'(x_n) (x - x_n) + f(x_n) = 0
+\]
+By solving this equation, we have $x = x_n -\frac{f(x_n)}{f'(x_n)}$. This updated $x$ is therefore the new estimate at $n+1$
+\[
+x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}
+\]
+By conducting this updates in iterative steps, one can imagine that $x_{n+1}$ gradually approaches the true estimate of $x$ where $f(x) =0$ or the interception of the curve $f(x)$ with the $x-$ axis from the figure above. To start such iterative process, it only needs a 'good' initial value. There are different methods to stop the iteration. One is that when you $|x_{n+1} - x_n|$ is small enough, then it is stopped.
+
+In this practice, you are given a function of 
+\[
+f (x) = x \log[ \sin (x) ] + \frac{1}{10}
+\]
+
+We will solve for $x$ such that $f(x) = 0$ with the two following initial values: (1) $x_0 = 0.1$ and (2) $x_0 = 1.0$
+
+
+Then solve the following questions: 
+\begin{itemize}
+\item [1.] In Matlab, learn to use the command \url{https://www.mathworks.com/help/matlab/ref/fzero.html}\footnote{You can use 'help fzero' in a command window to learn it too.}, and find the two solutions corresponding to $x_0 = 0.1$ and $x_0 = 1.0$. Do you see the roots are different? 
+
+\item [2.] Plot the equation of $f(x)$ and $f'(x)$ in the interval of $[0,2]$, and observe that why different roots are found.
+
+\item [3.] Write out the Newton-Raphson iterative equation (i.e. in terms of $x_{n+1} = x_n - f(x_n) / f' (x_n)$. 
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|l|l|l|}
+\hline
+$n$   & $x_n$ & $f(x_n)$ & $f'(x_n)$ & $f(x_n)/f'(x_n)$ \\ \hline
+0   & 0.1  &         &          &                  \\ \hline
+1   &      &         &          &                  \\ \hline
+2   &      &         &          &                  \\ \hline
+... &      &         &          &                  \\ \hline
+\end{tabular}
+\end{table}
+\item [4.] Build a table as shown above and track the root finding process for $x_0 = 0.1$, and in how many steps a root is determined (say you have a stopping criterion of $|x_{n+1} - x_n| = 0.001$.
+\end{itemize}
+
+
+\newpage 
+\section{Problem 02}
+Follow the examples in the Chapter (Lecture notes: LectureNotes\_Part2\_Lecture07.pdf; Page 891 and Page 893), solve the following ODE: 
+\[
+y'(x) + y(x) \tan(x) = \sin(2 x) 
+\]
+with the initial condition of $y(0) = 1$. The exact solution is to this ODE is  $y(x) = 3 \cos(x) - 2 \cos2(x)$. Now perform the following tasks using (1) the Basic Euler Method; (2) the Improved Euler method and (3) the Runge-Kutta method.
+
+\begin{itemize}
+
+\item [1.] Write out the iterative equations for each of the method.
+
+\item [2.] As shown in the class examples, tabulate your step-by-step results. In all these procedures, use a step of $h = 0.1$.
+
+(Hint: for this particular type of solution process, you may find Excel (spreadsheet) may works better).
+
+
+\item [3.] In the tables above, calculate their cumulative errors against the exact solution, and evaluate and remark which method is more accurate. You can choose to plot the three numerical solutions and the exact solutions.
+
+\end{itemize}
+
+\end{document}

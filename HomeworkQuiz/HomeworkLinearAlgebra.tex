@@ -1,0 +1,180 @@
+%% AMS-LaTeX Created with the Wolfram Language : www.wolfram.com
+
+\documentclass[12pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath, amssymb, graphics, setspace}
+\usepackage{graphicx} \graphicspath{ {./figs/} }
+\usepackage{tcolorbox}
+\usepackage[framed,numbered,autolinebreaks,useliterate]{mcode}
+\newcommand{\mathsym}[1]{{}}
+\newcommand{\unicode}[1]{{}}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Overleaf Example},
+    pdfpagemode=FullScreen,
+    }
+
+
+
+\begin{document}
+\doublespacing	
+
+\title{CE 5516 Homework 04\\
+\vspace{2in}
+\pmb{Name: \rule{2in}{0.15mm}}
+\author{}
+}
+\maketitle
+
+\newpage
+
+\section{Problem 01}
+\pmb{Understand Gaussian elimination and LU decomposition.} Given a matrix $\pmb{A}$ and a vector $\pmb{b}$ as shown below:
+\begin{equation*}
+\pmb{A} = 
+\begin{bmatrix}
+16 & 2 & 3 & 13\\
+4 & 14 & 15 & 1\\
+9 & 7 & 6 & 12\\
+5 & 11 & 10 & 8
+\end{bmatrix}
+\ \ \ \pmb{b} = 
+\begin{Bmatrix}
+1\\
+2\\
+3\\
+4
+\end{Bmatrix}
+\end{equation*}
+
+\begin{enumerate}
+
+\item Perform Gaussian Elimination for the following linear equation system $\pmb{A} \pmb{x} = \pmb{b}$, where $\pmb{x} = (x_1, x_2, x_3, x_4)^T$. Can you solve perform back-substitution for solving for $\pmb{x}$ Write down the resulting upper triangular matrix $\pmb{U}$.
+
+\item There will be 3 steps of elimination in the above elimination. At the $k^{th}$ step, the variable $x_k$ is eliminated from the $k^{th} + 1$ equation to the $(k+1)^{th}$ equation. At each elimination, record the multipliers $m_{i,k}$'s, and construction the matrix $L$.
+
+\begin{equation*}
+    \pmb{L} = 
+    \begin{bmatrix}
+1 & 0 & 0 & 0\\
+m_{2,1} & 1 & 0 & 0\\
+m_{3,1} & m_{3,2} & 1 & 0\\
+m_{4,1} & m_{4,2} & m_{4,3} & 1
+\end{bmatrix}
+\end{equation*}
+
+\item The Gaussian elimination step above essentially realizes the LU factorization: $\pmb{A} = \pmb{L} \pmb{U}$. Recall the properties of determinant (Everstine text Pg. 17), we see the following properties:
+\begin{enumerate}
+\item $\mathrm{det}(\pmb{A} \pmb{B}) = \mathrm{det}(\pmb{A})  \mathrm{det}(\pmb{B})  $
+\item The determinant of a triangular matrix is the product of the diagonals.  
+\end{enumerate}
+Using these two properties, derive that 
+\[
+\mathrm{det}(\pmb{A}) = \prod_{i=11}^4 U_{i,i}
+\]
+Namely, once we perform LU decomposition, it provides a general procedure for calculating the determinant. What is the theoretical determinant of the matrix $\pmb{A}$? 
+
+\item  Now use Matlab for performing the LU decomposition and calculate the determinant
+
+\begin{lstlisting}
+format long;
+[L, U] = lu(A); % use 'help lu' to see the meaning of arguments and output
+L
+U
+dA = det(A)
+\end{lstlisting}
+Are your theoretical $\pmb{L}$ and $\pmb{U}$ matrices totally identical to the Matlab output? What the determinant value for $\pmb{A}$ from Matlab you see? \end{enumerate}
+\begin{tcolorbox}
+If you carry out well, the last row of your theoretical $\pmb{U}$ should be all zeros; however, the Matlab output of $\pmb{U}$ has a nearly zero value at $U_{4,4}$ (but not zero). This goes back to how the LU factoring is implemented in Matlab. In fact, Matlab calls a Lapack procedure for performing LU decomposition, which uses an iterative variant procedure to perform Gaussian elimination. The exact code is found here \url{http://www.netlib.org/lapack/explore-html/dd/d9a/group__double_g_ecomputational_ga0019443faea08275ca60a734d0593e60.html}
+
+
+By \textit{iterative}, it roughly means that the estimation of $\pmb{L}$ and $\pmb{U}$ stops when the precision limit is reached; namely, an integer value of zero cannot never be reached. 
+
+LU factoring is the baseline procedure for solving a linear equation system, calculating the determinant of a matrix, and for inverting a matrix. For the latter, when $\pmb{L}$ and $\pmb{U}$ are obtained, the inverse of the matrix $\pmb{A}$ is obtained 'column-by-column' by solving a linear equation system, $\pmb{A x = b}$ where the right-hand-side vector $\pmb{b}$ takes the columns, one by one, of the identity matrix.
+\end{tcolorbox}
+
+\newpage
+\section{Problem 02}
+\pmb{Generalized Linear Fitting/Least-square Problem} In class we learned two ways of formulating linear fitting problems. One is obtained through a procedure of minimizing the summation of the squared errors. The other is to directly solve the pseudo inverse of the input matrix (the $\pmb{A}$ matrix). They are equivalent in the sense of minimizing the summed of squared terms.
+
+Now considering a polynomial model that is linear in terms of the coefficients, 
+\[
+y = f(x) = a_0 + a_1 x + a_2 x^2 + \cdots + a_n x^n
+\]
+to fit the measurements from $m$ experiments. The measurements are based on the input variable $x$ and the observation $y$. The problem is to estimate the model parameter vector ${a} = (a_0, a_1, \cdots, a_n)^T$.
+
+
+With the $m$ measurements $\{ (x_i, y_i) | i =1, 2, \cdots, m\}$, the measurement matrix $\pmb{A}$ and vector $\pmb{y}$ can be defined:
+
+\begin{equation*}
+\pmb{A} = 
+    \begin{bmatrix}
+    1 & x_1 & x_1^2 & \cdots & x_1^n\\
+    1 & x_2 & x_2^2 & \cdots & x_2^n \\
+    \cdots & \cdots & \cdots & \cdots & \cdots\\
+    1 & x_m & x_m^2 & \cdots & x_m^n
+    \end{bmatrix}
+\end{equation*}
+
+\begin{equation*}
+\pmb{y} = [y_1, y_2, \cdots, y_n]^T  
+\end{equation*}
+
+These measurements construct a linear equation system $\pmb{A} \pmb{a} = \pmb{y}$. In most situations, $m >> n$ (the number of measurements is much greater than the model complexity), and a Least-square solution exists, which minimizes the summed squared error in a dot-product form: 
+\[
+R = (\pmb{A} \pmb{a} - \pmb{y})^T  (\pmb{A} \pmb{a} - \pmb{y})
+\]
+
+As shown in class, the Least-square estimate to $\pmb{a}$ is calculated as $(\pmb{A}^T \pmb{A} )^{-1} \pmb{A}^T \pmb{y}$, where $(\pmb{A}^T \pmb{A} )^{-1} \pmb{A}^T$ is the pseudo inverse of $A$.
+
+In Matlab, it can be realized as (after defining $\pmb{A}$)
+\begin{lstlisting}
+a = inv(A' * A) * A' * y;
+\end{lstlisting}
+or simply using the backslash operator
+\begin{lstlisting}
+a = A \ y;
+\end{lstlisting}
+
+With the knowledge above, we will use Matlab to solve the following problem. Consider a set of five measurements 
+\[\{(x_i, y_i)\} = \{(1, 35.1), (2, 47.03), (3, 74.7), (4, 86.09), (5, 119.14)\}
+\]
+The underlying true physical process is $y = 10 + 20 x$. Herein, we are going to derive a predictive model that fits the measurements. Since we don’t know the model practically, we are trying to fit two models with different orders:
+\[
+y = f(x) = a_0 + a_1 x
+\]
+and 
+\[
+y = g(x) = a_0 + a_1 x + a_2 x^2
+\]
+The questions are:
+
+\begin{enumerate}
+\item Determine the linear coefficients based on the model $f(x)$ and $g(x)$, respectively. Define $\pmb{A}$ given the two assumed models, and solve the coefficients using $(\pmb{A}^T \pmb{A} )^{-1} \pmb{A}^T \pmb{y}$.
+
+
+\item  Plot the resulting empirical models $f(x)$ and $g(x)$, and the measured data points (scatter plots) in one figure.
+
+
+\item  Now consider that you have a bad measurement in $\{(x, y)\}$ 
+\[
+\{(x_i, y_i)\} = \{(1, 35.1),(2, 47.03),(3, 74.7),(4, 86.09),(5, 1200.0)\}
+\]
+Obviously, the fifth measurement goes wrong, which is called an ‘outlier’ in practice. Recalculate the linear coefficients $(a0, a1)$ and $(a0, a1, a2)$ for the empirical model $f(x)$ and $g(x)$ above, respectively, and plot the two models and the data points again.
+
+\item For such contaminated ('bad') data set, which model would you prefer ($f$ or $g$)?
+\end{enumerate}
+
+
+\begin{tcolorbox}
+In the Matlab procedure above, we see that the Least-square problem is solved by conducting a pseudo inverse operation given a rectangular matrix $\pmb{A}$ (which is of $m \times n$) - $(\pmb{A}^T \pmb{A})^{-1} \pmb{A}^T$. Again, how to conduct the inverse operation numerically depends on a highly efficient LU factoring procedure. 
+\end{tcolorbox}
+
+
+\end{document}

@@ -1,0 +1,560 @@
+\documentclass[12pt]{article}
+\usepackage{ce-em-style}
+\graphicspath{{../figs/}}
+
+\begin{document}
+\doublespacing	
+
+\title{Part 1: Engineering Math Foundation\\ \large Topic 2: Continuous and Discrete Fourier Transforms}
+\author{Dr. ZhiQiang Chen}
+\date{}
+\maketitle
+
+\section{Introduction}
+Recall the Fourier coefficients for a periodic function:
+\[
+c_n = \frac{1}{2l}\int_{-l}^{l} f(x) e^{-\I \frac{n\pi}{l} x}\,\mathrm{d}x.
+\]
+One can see that once the variable \(x\) is integrated out, the coefficient is purely a function of \(\frac{n\pi}{l}\), which represents a circular frequency:
+\[
+c_n = c(\omega_n) = c\Bigl(\frac{n\pi}{l}\Bigr).
+\]
+
+In other words, the coefficient \(c_n\) is a function of frequency that characterizes the frequency content of the original periodic signal. The process of studying the frequency content of a function is called \textit{frequency-domain analysis} (in contrast to time- or space-domain analysis, where the function is expressed in terms of \(x\)).
+
+The Fourier series above is derived for periodic functions defined on \(\mathbb{R}\) with a fundamental period of \(2l\) and harmonics corresponding to periods \(T_n = \frac{2l}{n}\). In practice, many signals are not periodic (or not perfectly periodic) and are not defined over the entire real line. A few typical cases include:
+
+\begin{itemize}
+
+    \item \textbf{Causal signals.} When modeling a continuous system, a classical assumption is that the system is \textit{causal}---that is, the system's output at any time depends only on the input up to that time. Effectively, a causal signal is nonzero only for \(t \ge 0\) and zero for all negative times. In this case, the signal is defined only on \(\mathbb{R}^+\) and is not periodic.
+
+\item \textbf{Discrete, finite-length signals.} In modern practice, signals are measured digitally; they have a defined start and end and are discrete, with a sampling interval \(\Delta t\) or a sampling frequency \(f_s = \frac{1}{\Delta t}\). Figure~\ref{NorthRidge_eq} illustrates an earthquake ground motion recorded from the 1994 Northridge earthquake. This signal, representative of realistic engineering signals, is (1) nonperiodic, (2) discrete (not continuous), and (3) defined over a limited duration (e.g., over the interval \([0, 25]\)~s as shown in Fig.~\ref{NorthRidge_eq}).
+
+\end{itemize}
+\begin{figure}[ht]
+     \centering
+     \includegraphics[width=0.6\textwidth]{../figs/NorthRidge_eq.png}
+     \caption{Discrete ground motion signal (acceleration in terms of \(g\)) recorded with a time interval of 0.02~s.}
+     \label{NorthRidge_eq}
+\end{figure}
+
+In this topic, we introduce the Continuous Fourier Transform (CFT), the discrete-time Fourier Transform (DTFT), and the Discrete Fourier Transform (DFT), which extend the Fourier series to functions and signals encountered in practice.
+
+\begin{alert-box}
+\pmb{Concept map: which Fourier tool when?}
+\begin{itemize}
+    \item \textbf{CFT / CTFT}: continuous-time (or continuous-space), typically nonperiodic signal $f(t)$ on $\mathbb{R}$; spectrum $F(\omega)$ is continuous.
+    \item \textbf{DTFT}: discrete-time sequence $\{f_k\}$ (infinite-length idealization); spectrum $F(\omega)$ is continuous and $2\pi$-periodic in $\omega$.
+    \item \textbf{DFT}: finite-length discrete sequence $\{f_k\}_{k=0}^{N-1}$; spectrum is discrete: $\{F_n\}_{n=0}^{N-1}$.
+    \item \textbf{FFT}: a fast algorithm to compute the DFT (same math result as the DFT, just cheaper computationally).
+\end{itemize}
+\end{alert-box}
+
+\section{Continuous Fourier Transform}
+\subsection{Formulation}
+The CFT applies Fourier analysis to continuous  functions defined on \(\mathbb{R}\) but nonperiodic. If the function \(f(x)\) is causal, one can extend its domain by defining \(f(x)=0\) for \(x<0\). In the following we consider an arbitrary (nonperiodic) function defined on \(\mathbb{R}\) and formulate the CFT.
+
+This formulation is not fully rigorous but is sufficient for engineering applications.
+
+In general, an arbitrary function defined on \(\mathbb{R}\) does not have a finite period (i.e., a period such as \(T_1 = 2l\) in \(\mathbb{R}\)). Nonetheless, we can imagine that its fundamental \textbf{period} is 
+\[
+T_1 = 2l = \infty - (-\infty)= 2\infty,
+\]
+i.e., the function repeats every \(2\infty\). Equivalently, we set \(l = \infty\).
+
+Recalling the complex Fourier series for a periodic function \(f(x)\), we have:
+\[
+f(x) = \sum_{n=-\infty}^{\infty} \left(c_n\,e^{\I \frac{n\pi}{l} x}\right)
+\]
+and 
+\[
+c_n = \frac{1}{2l}\int_{-l}^{l} f(x)e^{-\I \frac{n\pi}{l} x}\,\mathrm{d}x.
+\]
+Defining \(T_n = \frac{2l}{n}\) and
+\[
+\omega_n = \frac{2\pi}{T_n} = \frac{n\pi}{l},
+\]
+we see that \(\omega_n\) is the circular frequency corresponding to the \(n^{th}\) harmonic.
+
+Now, if we let \(l \to \infty\), the spacing between adjacent frequencies,
+\[
+\Delta\omega = \frac{n \pi}{l} - \frac{(n-1)\pi}{l} = \frac{\pi}{l},
+\]
+approaches zero, and we can replace the discrete variable \(\omega_n\) with a continuous variable \(\omega\), also we have
+\[
+    \frac{1}{2l} = \frac{1}{2\pi} \Delta \omega  \]
+
+% Furthermore, since \(\omega_n = \frac{n\pi}{l}\) increases without bound as \(n\) increases, we introduce a frequency interval \(\Delta \omega\) (in this derivation, one may think of \(\Delta \omega\) as representing the differential element in frequency).
+
+With this approach, we can view the continuous Fourier transform as the limit of the complex Fourier series as the period grows without bound.
+
+We start from the complex Fourier series (periodic case):
+\begin{equation}\label{eq01}
+\begin{split}
+ f(x) & = \sum_{n=-\infty}^{\infty} c_n\,e^{\I \omega_n x} \\   & = \sum_{n=-\infty}^{\infty} \frac{1}{2l}\int_{-l}^{l} f(x)e^{-\I \omega_n x}\,\dd x\  e^{\I \omega_n x} \\
+  & = \sum_{n=-\infty}^{\infty} \frac{1}{2\pi}\int_{-l}^{l} f(x)e^{-\I \omega_n x}\,\dd x\  e^{\I \omega_n x} \Delta \omega
+\end{split}
+\end{equation}
+
+We reiterate that as $l\to\infty$, the frequency spacing $\Delta\omega = \frac{\pi}{l}$ goes to zero, and the discrete frequencies $\omega_n$ become a continuous frequency variable $\omega$. In that limit, the Fourier series sum turns into an integral, 
+\[
+f(x) = \int_{\omega=-\infty}^{\infty} \frac{1}{2\pi}\int_{-\infty}^{\infty} f(\tau)e^{-\I \omega \tau}\,\dd \tau\; e^{\I \omega x}\,\dd \omega 
+\]
+
+With this, we define
+\[
+F(\omega) = \frac{1}{2\pi}\int_{-\infty}^{\infty} f(x)e^{-\I \omega x}\,\mathrm{d}x
+\]
+which is known as the Continuous Fourier Transform (CFT). Then,
+\[
+f(x) = \int_{-\infty}^{\infty} F(\omega)e^{\I \omega x}\,\mathrm{d}\omega.
+\]
+This operation, which recovers \(f(x)\) from \(F(\omega)\), is known as the inverse continuous Fourier transform (ICFT). 
+
+It is noted that we place $\frac{1}{2\pi}$ in obtaining the CFT, which is consistent with the FS's definition for $c_n$. In engineering, it is often more convenient to place $\frac{1}{2\pi}$ in the ICFT; hence, we adopt the following CFT and ICFT pair:
+\begin{alert-box}
+\pmb{CFT}
+\[
+F(\omega) = \int_{-\infty}^{\infty} f(x)e^{-\I \omega x}\,\mathrm{d}x
+\]
+
+\pmb{ICFT}
+\[
+f(x) = \frac{1}{2\pi} \int_{-\infty}^{\infty} F(\omega)e^{\I \omega x}\,\mathrm{d}\omega.
+\]
+\end{alert-box}
+
+In some literature the symmetric forms are preferred:
+\begin{equation} \label{eq02}
+\begin{split}
+F(\omega) &= \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} f(x)e^{-\I \omega x}\,\mathrm{d}x, \\
+f(x) &= \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} F(\omega)e^{\I \omega x}\,\mathrm{d}\omega.
+\end{split}
+\end{equation}
+In this document we use the earlier form.
+
+For brevity, the CFT operator is often denoted by the calligraphic letter \(\mathcal{F}\), so that \(\mathcal{F}[f(t)] = F(\omega)\); its inverse is denoted by \(\mathcal{F}^{-1}\), with \(\mathcal{F}^{-1}[\mathcal{F}(f)] = f\).
+
+\subsection{Properties and CFT for Common Functions}
+
+The interpretation of \(F(\omega)\) given the original function \(f(x)\) is as follows:
+\begin{itemize}
+    \item \(F(\omega)\) is defined in the frequency domain, where \(\omega\) is a real continuous variable representing possible frequency components of \(f(x)\). \(F(\omega)\) is generally complex, and its magnitude \(|F(\omega)|\) denotes the amplitude of the corresponding frequency.
+    \item Just as \(c_{-n}\) is the complex conjugate of \(c_n\) in the Fourier series (for real-valued functions), \(F(-\omega)\) is the complex conjugate of \(F(\omega)\).
+    \item If \(\int |f(x)|^2\,\mathrm{d}x\) represents the total energy of the signal\footnote{For example, if \(f(x)\) represents velocity, then \(|f(x)|^2\) is proportional to kinetic energy; if \(f(x)\) represents current, then \(|f(x)|^2\) is proportional to electrical power.}, then \(|F(\omega)|^2\) shows how that energy is distributed over frequency. Parseval's theorem states that
+    \[
+    \int_{-\infty}^{\infty} |f(x)|^2\,\mathrm{d}x = \frac{1}{2\pi}\int_{-\infty}^{\infty} |F(\omega)|^2\,\mathrm{d}\omega.
+    \]
+\end{itemize}
+
+\textbf{Properties of the CFT}
+
+Let \(f(x)\) and \(g(x)\) be arbitrary functions defined on \(\mathbb{R}\), with \(F(\omega) = \mathcal{F}[f(x)]\) and \(G(\omega) = \mathcal{F}[g(x)]\). Then:
+\begin{enumerate}
+    \item \textbf{Linearity:} \(\mathcal{F}[a f(x) + b g(x)] = a \mathcal{F}[f(x)] + b \mathcal{F}[g(x)]\).
+    \item \textbf{Scaling (Similarity):} \(\mathcal{F}[f(ax)] = \frac{1}{|a|}F\Bigl(\frac{\omega}{a}\Bigr)\).
+    \item \textbf{Shift:} If \(g(x) = f(x+a)\), then \(G(\omega) = e^{\I \omega a}F(\omega)\).
+    \item \textbf{Differentiation:} If \(g(x) = f'(x)\), then \(G(\omega) = \I \omega F(\omega)\).
+    \item \textbf{General Differentiation:} If \(g(x) = f^{(n)}(x)\), then \(G(\omega) = (\I \omega)^n F(\omega)\).
+    \item \textbf{Multiplication by \(x\):} If \(g(x) = x f(x)\), then \(G(\omega) = \I \frac{\mathrm{d}F(\omega)}{\mathrm{d}\omega}\). In general, 
+    \[
+    \mathcal{F}\left[x^n f(x)\right] = \I^n \frac{\mathrm{d}^n F(\omega)}{\mathrm{d}\omega^n}.
+    \]
+    \item \textbf{Convolution Theorem:} \(\mathcal{F}[f(x)\ast g(x)] = F(\omega)G(\omega)\) and, equivalently, \(\mathcal{F}[f(x)g(x)] = F(\omega)\ast G(\omega)\), where \(\ast\) denotes convolution. This theorem is very important in modern digital signal processing.
+\end{enumerate}
+
+\begin{tcolorbox}
+\pmb{Convolution}
+
+The convolution of two functions \(f(t)\) and \(g(t)\) is defined as the integral of the product of one function with a shifted version of the other. Mathematically, it is expressed as:
+\[
+(f \ast g)(t) = \int_{-\infty}^{\infty} f(\tau) g(t - \tau) \,\mathrm{d}\tau,
+\]
+where \(t\) is the original variable and \(\tau\) is a dummy variable of integration.
+
+For functions defined on \([0, \infty)\), the convolution is given by
+\[
+(f \ast g)(t) = \int_{0}^{t} f(\tau) g(t - \tau) \,\mathrm{d}\tau.
+\]
+
+\pmb{Example}
+
+Consider two functions \(f(x) = e^{-x}\) and \(g(x) = e^{-2x}\) for \(x \ge 0\). Their convolution is
+\[
+(f \ast g)(x) = \int_{0}^{x} e^{-\tau} e^{-2(x - \tau)} \,\mathrm{d}\tau = e^{-2x}(e^x - 1).
+\]
+
+Convolution is significant in many applications because it models filtering, blending, or combining signals. In engineering, it is used to describe the output of a linear time-invariant system given an input signal and the system's impulse response.
+\end{tcolorbox}
+
+For many common functions, the CFTs have been determined and tabulated in Table~\ref{tab01}. These are very useful for frequency-domain analysis; please refer to the class handout for additional details.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{ | c | c | } 
+ \hline
+  \(f(t)\) & \(F(\omega)\) \\
+ \hline
+  Dirac delta function: \(\delta(t)\) & 1 \\ 
+ \hline
+  Shifted Dirac delta function: \(\delta(t - t_0)\) & \(e^{-\I \omega t_0}\)\\
+ \hline
+  Complex harmonic with a single frequency: \(e^{\I \omega_0 t}\)  & \(2\pi\,\delta(\omega - \omega_0)\)\\
+ \hline  
+  Complex harmonic with multiple integer frequencies: \(\sum_n f_n e^{\I n \omega_0 t}\)  & \(2\pi\,\sum_n f_n\,\delta(\omega - n\omega_0)\)\\
+ \hline
+  Sign function: \(\mathrm{sgn}(t)\) & \(\frac{2}{\I \omega}\) \\
+ \hline 
+  Step function: \(u(t)\) & \(\pi\,\delta(\omega) + \frac{1}{\I \omega}\) \\
+ \hline 
+  Rectangular (box) function: \(\mathrm{rect}\Bigl(\frac{t}{\tau}\Bigr)\) & \(\tau\,\mathrm{Sinc}\Bigl(\frac{\omega \tau}{2}\Bigr)\) \\
+ \hline
+  Sine function: \(\color{red}\sin(\omega_0 t)\) & \(\color{red}\frac{\pi}{\I}\Bigl[\delta(\omega-\omega_0) - \delta(\omega+\omega_0)\Bigr]\) \\
+ \hline
+  Cosine function: \(\color{red}\cos(\omega_0 t)\) & \(\color{red}\pi\Bigl[\delta(\omega-\omega_0) + \delta(\omega+\omega_0)\Bigr]\) \\
+ \hline 
+\end{tabular}
+\caption{CFTs for common functions.}
+\label{tab01}
+\end{table}
+
+Two particularly interesting examples are:
+
+\begin{itemize}
+    \item The Dirac delta function, \(\delta(t)\), is extremely useful despite its simplicity (see Fig.~\ref{diracdelta}). Informally, it can be thought of as an \emph{impulse} concentrated at a single point, with the defining sifting property
+    \[
+    \int_{-\infty}^{\infty} \delta(t-t_0)\,\varphi(t)\,\mathrm{d}t = \varphi(t_0)
+    \]
+    for a sufficiently nice test function \(\varphi\). Strictly speaking, \(\delta(t)\) is a distribution. Its CFT is straightforward:
+    \[
+    F(\omega) = \int_{-\infty}^{\infty} \delta(t)e^{-\I \omega t}\,\mathrm{d}t = e^{-\I\cdot0\cdot\omega} = 1.
+    \]
+    Using the convolution theorem, for any function \(g(t)\) (for example, representing a physical system), we have
+    \[
+    \mathcal{F}[\delta(t)\ast g(t)] = 1\cdot G(\omega) = G(\omega).
+    \]
+    In many fields (e.g., civil/mechanical dynamics, electrical engineering), \(\delta(t)\) is called an \textit{impulse}, and \(G(\omega)\) is the system's impulse response.
+    
+    \item A box function (also called a gate or unit pulse function) is often used as a filter. As shown in Fig.~\ref{rectsinc}(a), convolving a box function with a signal results in equally weighting all values within a specified interval; an example is the moving average filter, commonly used for noise reduction. The box function is defined as
+    \[
+    \mathrm{rect}\Bigl(\frac{t}{\tau}\Bigr)= 
+    \begin{cases}
+      1, & -\tau/2 \le t \le \tau/2,\\[1mm]
+      0, & \text{otherwise.}
+    \end{cases}
+    \]
+    In the frequency domain, via the convolution theorem, the frequency content of the signal, as expressed in \(G(\omega)\), is modulated by the Sinc function:
+    \[
+    \mathcal{F}\Bigl[\mathrm{rect}\Bigl(\frac{t}{\tau}\Bigr)\ast g(t)\Bigr] = \tau\,\mathrm{Sinc}\Bigl(\frac{\omega\tau}{2}\Bigr)\,G(\omega).
+    \]
+    Here, the Sinc function is defined as \(\mathrm{Sinc}(x) = \frac{\sin(x)}{x}\). Figure~\ref{rectsinc}(b) illustrates the Sinc function. Notice that near zero frequency the Sinc function is close to 1, while at higher frequencies it decays toward zero. This behavior indicates that the box function acts as a low-pass filter.
+\end{itemize}
+
+\begin{figure}[ht]
+     \centering 
+     \includegraphics[width=0.5\textwidth]{../figs/diracdelta.png}
+     \caption{Dirac delta function.}
+     \label{diracdelta}
+\end{figure}
+
+\begin{figure}
+     \centering
+     \begin{subfigure}[b]{0.4\textwidth}
+         \centering
+         \includegraphics[width=\textwidth]{../figs/rectfun.png}
+         \caption{}
+         \label{fig:rectfun}
+     \end{subfigure}
+     \hfill
+     \begin{subfigure}[b]{0.5\textwidth}
+         \centering
+         \includegraphics[width=\textwidth]{../figs/sincfun.png}
+         \caption{}
+         \label{fig:sincfun}
+     \end{subfigure}
+     \caption{(a) A box function; (b) A Sinc function.}
+     \label{rectsinc}
+\end{figure}
+
+\newpage
+
+\begin{tcolorbox}
+\pmb{Example 1}
+
+Find the Fourier transform of the function \(f(x) = e^{-x^2/2}\).
+
+\pmb{Solution 1}
+
+A direct approach is to use the definition of the CFT:
+\[
+F(\omega) = \int_{-\infty}^{\infty} e^{-x^2/2}\,e^{-\I\omega x}\,\mathrm{d}x.
+\]
+This integration is not straightforward. Using symbolic software (see \href{https://tinyurl.com/rm5amu4m}{this link}), one finds that the result involves the error function. Upon applying the limits \(-\infty\) to \(\infty\), the integral reduces to 
+\[
+F(\omega) = \sqrt{2\pi}\,e^{-\omega^2/2}.
+\]
+\end{tcolorbox}
+\begin{tcolorbox}
+\pmb{Solution 2}
+
+An alternative approach uses the properties of the CFT. First, note that differentiating 
+\[
+f(x)=e^{-x^2/2}
+\]
+yields 
+\[
+f'(x) = -x e^{-x^2/2} = -x f(x).
+\]
+Taking the Fourier transform of both sides and using the differentiation property gives
+\[
+\I\omega\,F(\omega) = -\I\frac{\mathrm{d}F(\omega)}{\mathrm{d}\omega},
+\]
+which simplifies to the ordinary differential equation
+\[
+\frac{\mathrm{d}F(\omega)}{\mathrm{d}\omega} = -\omega\,F(\omega).
+\]
+The general solution is 
+\[
+F(\omega)= C\,e^{-\omega^2/2}.
+\]
+To determine the constant \(C\), one can use Parseval's theorem. Matching the integrals on both sides leads to
+\[
+1 = \frac{1}{2\pi}C^2,
+\]
+so that \(C = \sqrt{2\pi}\).
+\end{tcolorbox}
+
+\newpage
+\section{Discrete Fourier Transform}
+
+\begin{alert-box}
+\pmb{Practical cautions for engineering data (DFT/FFT).}
+\begin{itemize}
+    \item \textbf{Frequency resolution:} for $N$ samples at spacing $\Delta t$, the record length is $T=N\Delta t$, and the frequency spacing is $\Delta f = 1/T$ (equivalently $\Delta\omega = 2\pi/T$).
+    \item \textbf{Aliasing:} frequencies above the Nyquist frequency $f_{\text{Nyquist}}=\frac{1}{2\Delta t}$ fold back into lower frequencies; sampling rate must be high enough (often with anti-alias filtering).
+    \item \textbf{Spectral leakage / windowing:} a finite record is equivalent to multiplying by a window in time, which smears energy across frequencies; window functions reduce leakage at the cost of amplitude bias/broader peaks.
+\end{itemize}
+\end{alert-box}
+
+\subsection{Discrete-Time Fourier Transform}
+In practice, real data are often recorded directly using digital devices (or converted from analog signals via analog-to-digital converters). The resulting data, usually in the time domain, form a time series. Suppose the time series is generated by a process \(f(t)\) and is sampled as
+\[
+f_k = f(t_k),\quad k=0,1,2,\ldots,N-1.
+\]
+Thus, the dataset can be written as
+\[
+\bm{T} = \{(t_k, f_k) \mid k = 0, 1, \ldots, N-1\}.
+\]
+When plotted, these samples yield a curve connecting discrete points. The question is how to analyze the frequency content of such a discrete signal.
+
+To derive the Fourier transform for a discrete time series \(\{f_k\}\), we use the Dirac delta function. In particular, we express the time series as a weighted sum of shifted delta functions:
+\[
+f(t) = \begin{cases}
+\displaystyle \sum_{k=0}^{N-1} f_k\,\delta(t-t_k), & 0 \le t \le t_{N-1}, \\[2mm]
+0, & \text{otherwise}.
+\end{cases}
+\]
+This expression defines a continuous function over \(\mathbb{R}\) (often called a Dirac comb).
+
+Using the linearity of the Fourier transform, we have
+\begin{equation} \label{eq04}
+\begin{split}
+\mathcal{F}\bigl[f(t)\bigr] &= \mathcal{F}\Bigl[\sum_{k=0}^{N-1} f_k\,\delta(t-t_k)\Bigr] \\
+&=\sum_{k=0}^{N-1} f_k\,\mathcal{F}\Bigl[\delta(t-t_k)\Bigr] \\
+&=\sum_{k=0}^{N-1} f_k\,e^{-\I \omega t_k}.
+\end{split}
+\end{equation}
+
+This is the general form of the Fourier transform for a discrete time series sampled at arbitrary times \(\{t_k\}\). Note that, because \(f(t)\) is defined over the entire real line, the resulting Fourier transform
+\[
+F(\omega) = \mathcal{F}\bigl[f(t)\bigr] = \sum_{k=0}^{N-1} f_k\,e^{-\I \omega t_k}
+\]
+is a continuous function of \(\omega\). This transform is called the discrete-time Fourier transform (DTFT). Although the DTFT differs from the discrete Fourier transform (DFT), the two are closely related. In the following section the DFT is derived, which introduces the concept of \(N\)-periodicity.
+
+\subsection{Discrete Fourier Transform}
+In practice, a finite-length time series of \(N\) data points is often collected at equally spaced instants, with a constant time interval \(\Delta t = t_k - t_{k-1}\) so that the total duration is \(T = N\Delta t\).
+
+Earlier we represented \(\{f_k\}\) as a continuous, nonperiodic function using shifted Dirac delta functions. For the DFT, we instead extend the finite-length series by replicating it infinitely so that the series repeats every \(T = N\Delta t\); this is known as an \(N\)-periodic extension. It should be noted that we should treat this period as the largest possible period as that within the discrete signals, there may exist smaller periods. 
+
+Two important consequences follow:
+\begin{itemize}
+    \item The extended time series is periodic. When we apply the Fourier transform to a periodic function, we obtain a Fourier series. Thus, the frequency content of the extended \(N\)-periodic time series is discrete rather than continuous.
+    \item Analogous to the Fourier series of a periodic signal (with fundamental period \(2l\) and lowest circular frequency \(\frac{\pi}{l}\)), and considering that the maximal period of \(T = N\Delta t\), the lowest resolution in discrete frequencies is therefore \(\frac{2\pi}{N\Delta t}\).
+\end{itemize}
+
+Thus, the discrete circular frequencies are given by
+\[
+\{\omega_n\} = \Bigl\{\omega_n = \frac{2\pi}{N\Delta t}\,n \,\Bigm|\, n = 0, 1, \ldots, N-1\Bigr\},
+\]
+and, defining the ordinary frequency \(\nu = \omega/(2\pi)\), we have
+\[
+\{\nu_n\} = \Bigl\{\nu_n = \frac{1}{N\Delta t}\,n \,\Bigm|\, n = 0, 1, \ldots, N-1\Bigr\},
+\]
+which ranges from zero to \(\frac{N-1}{N\Delta t}\).
+
+By replacing the continuous \(\omega\) in Eq.~\ref{eq04} with \(\omega_n = \frac{2\pi}{N\Delta t}\,n\) and setting \(t_k = k\Delta t\), we obtain the Discrete Fourier Transform (DFT):
+\begin{equation} \label{eq05}
+\begin{split}
+\mathcal{F}\bigl[\{f_k\}\bigr] &= \sum_{k=0}^{N-1} f_k\,e^{-\I \omega t_k} \\
+&=\sum_{k=0}^{N-1} f_k\,e^{-\I \omega_n t_k} \\
+&=\sum_{k=0}^{N-1} f_k\,e^{-\I \left(\frac{2\pi}{N\Delta t}\,n\right)(k\Delta t)} \\
+&=\sum_{k=0}^{N-1} f_k\,e^{-\I \frac{2\pi}{N}\,nk}.
+\end{split}
+\end{equation}
+
+Thus, the DFT produces a set of complex numbers:
+\begin{equation}\label{eq06a}
+F_n = F(n) = \sum_{k=0}^{N-1} f_k\,e^{-\I \frac{2\pi}{N}\,nk},\quad n = 0, 1, \ldots, N-1.
+\end{equation}
+We may denote the set as
+\begin{equation} \label{eq06b}
+\{F_n\} = \Bigl\{F(n) = \sum_{k=0}^{N-1} f_k\,e^{-\I \frac{2\pi}{N}\,nk} \,\Bigm|\, n = 0, 1, \ldots, N-1\Bigr\}.
+\end{equation}
+
+In practice, one often plots the Fourier coefficients \(F_n\) either against the index \(n\) or against the corresponding circular frequencies
+\[
+\{\omega_n\} = \Bigl\{\frac{2\pi}{N\Delta t}\,n \,\Bigm|\, n = 0, 1, \ldots, N-1\Bigr\}
+\]
+or the ordinary frequencies
+\[
+\{\nu_n\} = \Bigl\{\frac{n}{N\Delta t} \,\Bigm|\, n = 0, 1, \ldots, N-1\Bigr\}.
+\]
+
+Similarly, the inverse DFT (IDFT) reconstructs the finite-length time series:
+\begin{equation} \label{eq07}
+\begin{split}
+\mathcal{F}^{-1}[F_n] &= f(k) \\
+&= \frac{1}{N}\sum_{n=0}^{N-1} F_n\,e^{\I \frac{2\pi}{N}\,nk}.
+\end{split}
+\end{equation}
+
+Because of the \(N\)-periodic extension, the DFT has some special properties. For instance, writing Eq.~\ref{eq06a} in terms of sines and cosines via Euler's formula yields:
+\begin{equation} \label{eq08}
+\begin{split}
+F_n &= \sum_{k=0}^{N-1} f_k\,e^{-\I \frac{2\pi}{N}\,nk} \\
+    &= \sum_{k=0}^{N-1} f_k \left[\cos\Bigl(\frac{2\pi}{N}\,nk\Bigr) - \I\sin\Bigl(\frac{2\pi}{N}\,nk\Bigr)\right].
+\end{split}
+\end{equation}
+
+Two properties follow:
+\begin{itemize}
+    \item For \(n = 0\), the zero-frequency coefficient is
+    \[
+    F_0 = \sum_{k=0}^{N-1} f_k,
+    \]
+    which is simply the sum of all the time-series values.
+    \item For \(n\ge1\), one can show that 
+    \[
+    F_{N-n} = \overline{F_n},
+    \]
+    meaning that \(F_{N-n}\) is the complex conjugate of \(F_n\) and therefore \(|F_n| = |F_{N-n}|\).
+\end{itemize}
+
+This symmetry implies that if we plot the magnitude \(|F_n|\) versus the frequency index (or versus \(\nu_n\)), the plot (apart from the \(F_0\) term) will be symmetric. It also reveals an important point: the maximum frequency content in a discretely sampled signal (with sampling frequency \(\nu_s = \frac{1}{\Delta t}\)) is only up to half the sampling frequency. This limit is called the Nyquist frequency:
+\[
+f_{\text{Nyquist}} = \frac{1}{2}\,\nu_s = \frac{1}{2\Delta t}.
+\]
+
+\begin{tcolorbox}
+\pmb{Example 2}
+
+Given a short time series \(\{f_k\} = \{0,\; \frac{1}{3},\; \frac{1}{2}\}\),
+\begin{enumerate}
+    \item Compute the DFT coefficients.
+    \item If the sample time interval is 0.1~s, compute the circular and ordinary frequency ranges. Then plot the amplitudes of the DFT coefficients versus the frequency.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{tcolorbox}
+\pmb{Solution}
+
+1. 
+
+Using Eq.~\ref{eq08} with \(N = 3\), we compute:
+\[
+F_0 = \sum_{k=0}^{2} f_k = 0 + \frac{1}{3} + \frac{1}{2} = \frac{5}{6}.
+\]
+For \(n=1\),
+\[
+\begin{split}
+F_1 &= f_0\Bigl[\cos(0)-\I\sin(0)\Bigr] + f_1\Bigl[\cos\Bigl(\frac{2\pi}{3}\Bigr)-\I\sin\Bigl(\frac{2\pi}{3}\Bigr)\Bigr] \\
+&\quad + f_2\Bigl[\cos\Bigl(\frac{4\pi}{3}\Bigr)-\I\sin\Bigl(\frac{4\pi}{3}\Bigr)\Bigr] \\
+&= -\frac{5}{12}+\I\frac{\sqrt{3}}{12}.
+\end{split}
+\]
+Similarly, for \(n=2\),
+\[
+F_2 = -\frac{5}{12}-\I\frac{\sqrt{3}}{12}.
+\]
+Thus, the DFT coefficients are
+\[
+\{F_n\} = \left\{\frac{5}{6},\; -\frac{5}{12}+\I\frac{\sqrt{3}}{12},\; -\frac{5}{12}-\I\frac{\sqrt{3}}{12}\right\}.
+\]
+Note that \(F_1\) and \(F_2\) are complex conjugates.
+
+2. 
+
+Given \(\Delta t = 0.1\)~s, the period is \(T = 0.1 \times 3 = 0.3\)~s. The circular frequency sequence is
+\[
+\{\omega_n\} = \left\{0,\, \frac{2\pi}{0.3}\times 1,\, \frac{2\pi}{0.3}\times 2\right\},
+\]
+i.e.,
+\[
+\{\omega_n\} = \{0,\,20.9440,\,41.8879\}\ \text{rad/s},
+\]
+and the ordinary frequency sequence is
+\[
+\{\nu_n\} = \{0,\, 3.3333,\, 6.6667\}\ \text{Hz}.
+\]
+\end{tcolorbox}
+
+Figures~\ref{chap_02_fig01a} and \ref{chap_02_fig01b} illustrate the time-series data and the amplitude spectrum (DFT coefficient magnitudes), respectively.
+
+\begin{figure}[ht]
+     \centering
+     \begin{subfigure}[b]{0.6\textwidth}
+         \centering
+         \includegraphics[width=\textwidth]{../figs/Part01Topic02_01a.png}
+         \caption{}
+         \label{chap_02_fig01a}
+     \end{subfigure}
+     \begin{subfigure}[b]{0.6\textwidth}
+         \centering
+         \includegraphics[width=\textwidth]{../figs/Part01Topic02_01b.png}
+         \caption{}
+         \label{chap_02_fig01b}
+     \end{subfigure}
+     \caption{DFT illustrations: (a) Time-series plot; (b) DFT amplitude spectrum.}
+     \label{chap_02_fig01}
+\end{figure}
+
+\subsection{Fast Fourier Transform}
+The Fast Fourier Transform (FFT) is an efficient algorithm for computing the DFT. Developed by Cooley and Tukey in 1965, the FFT dramatically reduces the computational cost. While the DFT requires \(O(N^2)\) operations for \(N\) data points, the FFT requires only \(O(N\log_2 N)\) operations, making it much faster for large datasets.
+
+The FFT algorithm requires that the number of data points, \(N\), be a power of 2 (i.e., \(N = 2^n\)). This constraint allows the dataset to be recursively divided into smaller subsets for the efficient “butterfly” combination of results. If the dataset does not naturally contain a power-of-2 number of points, zeros are appended to the data in a process known as \textit{zero padding}. Zero padding adjusts the dataset size to meet the FFT’s requirements without altering its original spectral content. The padded dataset is defined as:
+\[
+x_{\text{padded}}(k) =
+\begin{cases} 
+x(k), & 0 \le k < N, \\
+0,    & N \le k < 2^{\lceil \log_2 N \rceil},
+\end{cases}
+\]
+where \(\lceil \log_2 N \rceil\) denotes the ceiling function, ensuring that the total length is extended to the next power of 2.
+
+A few points regarding zero padding:
+\begin{itemize}
+    \item Zero padding increases the number of points in the FFT, thereby providing a finer frequency spacing in the output. This gives a more detailed (and smoother appearing) spectrum, although it does not improve the inherent frequency resolution, which is determined by the original signal length and sampling rate.
+    \item Zero padding does not introduce spurious (or “bogus”) frequencies into the data. However, note that the recorded data may not perfectly reflect the true system response because the recording process (essentially a windowing operation) can lead to frequency leakage. This leakage is due to the windowing effect, not the DFT or FFT.
+    \item There are practical limits to the benefits of zero padding. While adding zeros increases the number of FFT points, it also increases computational load without adding new information about the signal’s frequency content. Thus, the padded length is typically chosen as the next power of 2, \(2^{\lceil \log_2 N \rceil}\).
+\end{itemize}
+
+\section{Conclusion}
+In this document we have explored the fundamental concepts behind Fourier analysis, starting with the Continuous Fourier Transform (CFT) and its inverse, which enable the representation of nonperiodic signals in the frequency domain. We discussed key properties of the CFT---such as linearity, scaling, shifting, and the convolution theorem---and reviewed the Fourier transforms of several important functions, including the Dirac delta and rectangular functions.
+
+Building on this foundation, we then introduced the discrete-time Fourier transform (DTFT) and the Discrete Fourier Transform (DFT), which are essential for analyzing digital, finite-length time-series data. The DFT formulation shows how an \(N\)-point time series can be extended to an \(N\)-periodic signal, resulting in a discrete set of frequency components. We also noted the symmetry properties of the DFT and the concept of the Nyquist frequency, which sets the upper limit for detectable frequency content in sampled signals.
+
+Finally, we briefly discussed the Fast Fourier Transform (FFT) as an efficient algorithm for computing the DFT, emphasizing its computational advantages and the role of zero padding in adjusting data lengths to a power of two.
+
+Overall, these Fourier techniques provide powerful tools for both theoretical analysis and practical applications in engineering and signal processing.
+
+\end{document}

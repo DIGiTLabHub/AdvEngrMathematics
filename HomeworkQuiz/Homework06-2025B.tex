@@ -1,0 +1,188 @@
+%% AMS-LaTeX Created with the Wolfram Language : www.wolfram.com
+
+\documentclass[12pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath, amssymb, graphics, setspace}
+\usepackage{graphicx} \graphicspath{ {./figs/} }
+\usepackage{tcolorbox}
+\usepackage[framed,numbered,autolinebreaks,useliterate]{mcode}
+\newcommand{\mathsym}[1]{{}}
+\newcommand{\unicode}[1]{{}}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Overleaf Example},
+    pdfpagemode=FullScreen,
+    }
+
+
+
+\begin{document}
+\doublespacing	
+
+\title{CE 5516 Homework 06\\
+\vspace{2in}
+\pmb{Name: \rule{2in}{0.15mm}}
+\author{}
+}
+\maketitle
+
+\newpage
+
+\section{Problem 01}
+\pmb{Understand QR Decomposition and Eigenvalue Problems} Using the same matrix from Homework 5 below
+\begin{equation*}
+\pmb{A} = 
+\begin{bmatrix}
+16 & 2 & 3 & 13\\
+4 & 14 & 15 & 1\\
+9 & 7 & 6 & 12\\
+5 & 11 & 10 & 8
+\end{bmatrix}
+\end{equation*}
+
+From Homework 5, we should have known that this matrix is singular (i.e., its determinant is theoretically zero, and the matrix is not invertible). One way to make this matrix non-singular is to augment its diagonal values. Herein we simply obtain a new matrix $\pmb{B}$ by $\pmb{B} = \pmb{A} + \pmb{I}$, where $\pmb{I}$ is $4\times4$ identity matrix. 
+
+Use Matlab and answer the following questions:
+
+\begin{enumerate}
+\item [(1)] Recall the concept of 'rank' that if the vectors in a matrix are fully independent (namely, none of them can be expressed as a linear combination of other vectors), then the rank of this matrix is the dimension of the matrix, say $m$ (e.g., the number of the column vectors). If otherwise, there is one vector that is the linear combination of other vectors, literally meaning that it is redundant, then the rank of the matrix is $m-1$. If there are two such redundant vectors, the rank is $m-2$; etc.
+
+In Matlab, we can use the command 'rank' to estimate \footnote{Yes, it is an estimation procedure since it is based on an iterative LU or QR process.} the rank of $\pmb{A}$ and $\pmb{B}$. 
+
+\begin{lstlisting}
+A = [16 2 3 13; 4 14 15 1; 9 7 6 12; 5 11 10 8];
+B = A + eye(4);
+
+r1 = rank(A)
+r2 = rank(B)
+r1
+r2
+\end{lstlisting}
+
+Using the codes above, what are their ranks? Recall the Gaussian elimination you have conducted in Homework 5, and make some remarks to explain why.
+
+\item [(2)] The QR decomposition in Matlab corresponds to the command 'qr'. Use the following code to conduct QR decomposition for the matrices $\pmb{A}$ and $\pmb{B}$. 
+
+\begin{lstlisting}
+[Q1, R1] = qr(A);
+[Q2, R2] = qr(B);
+Q1
+R1
+Q2
+R2
+\end{lstlisting}
+
+Inspect the QR outputs of $\pmb{A}$ and $\pmb{B}$, report that (1) if the columns of $\pmb{Q1}$ and $\pmb{Q2}$ are orthogonal and normalized. The sample codes are below:
+
+\begin{lstlisting}
+q1 = Q1(:, 1); % the first column of Q1
+q2 = Q1(:, 2); % the second column of Q1
+
+% this performs dot product
+q1' * q2 
+...
+
+% this outputs the norm
+norm(q1)
+norm(q2)
+...
+
+\end{lstlisting}
+
+By inspecting the two upper-triangular matrices $\pmb{R1}$ and $\pmb{R2}$, and recall the formulation of QR factoring process (which results from the Gram-Schmidt process as we covered in class; also Section 4.4 in the text), make remarks that if the results of $\pmb{R1}$ and $\pmb{R2}$ imply the rank values obtained above.
+
+
+\end{enumerate}
+
+\newpage 
+
+\section{Problem 2}
+\pmb{Understand eigenvalue problems}. A 3-DOF system with the mass and the stiffness matrix are illustrated below.
+
+\begin{figure}[h]
+\includegraphics[width=3in]{figs/3dof.png}
+\centering
+\caption{3-DOF mass-spring system: m1=m2=m3=1 and k1=k2=k3=1.}
+\label{hm06fig01}
+\end{figure}
+
+The equation for such an undamped free-vibration system is
+\[
+\pmb{M} \ddot{\pmb{u}} + \pmb{K} \pmb{u} = \pmb{0}
+\]
+where
+\begin{equation*}
+\pmb{M} = 
+\begin{bmatrix}
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+0 & 0 & 1 
+\end{bmatrix}
+\\ \ \ \pmb{K} = 
+\begin{bmatrix}
+2 & -1 & 0 \\
+-1 & 2 & -1 \\
+0 & -1 & 1 
+\end{bmatrix}
+\end{equation*}
+
+Based on this information, the eigenvalue problem is formulated as $\pmb{M}^{-1} \pmb{K} \pmb{u} = \omega^2 \pmb{u}$, where the eigenvalue is $\omega^2$ and $\omega$ represents a natural (circular) frequency of the 3DOF mass-spring system.
+
+To simplify the notations, we use the conventional notions, and let $\pmb{A} = \pmb{M}^{-1} \pmb{A}$ and $\lambda = \omega^2$. The eigenvalue problem becomes $\pmb{A} \pmb{u} = \lambda \pmb{u}$ or equivalently $(\pmb{A} - \lambda \pmb{I}) \pmb{u} = \pmb{0}$. The following questions are asked:
+
+
+\begin{enumerate}
+\item [(1)] Conduct the eigenvalue problem analytically (manually). We need to symbolically evaluate the characteristic polynomial (refer to the text Section 6.0 and 6.1), and find the roots to the polynomial.
+\[
+\mathrm{det}(\pmb{A}- \lambda \pmb{I}) = 0
+\]
+
+
+Refer to the following sample code to carry out the symbolic solution:
+
+\begin{lstlisting}
+A = inv(M) * K; % assume that you have defined M and K
+
+syms lam p;
+p = det(A - lam * eye(3)); % this returns the characteristic polynomial function 
+r = solve(p, lam); % this finds the roots but in a symbolic form
+rvals = vpa(r)  % this converts and evaluates the symbolic roots to numerical values
+\end{lstlisting}
+
+Please report the eigenvalues. Based on the relation of $\omega^2 = \lambda$ and $T = 2 \pi / \omega$, where $T$ is the natural period, what are the natural periods of the mass-spring system? 
+
+\item [(2)] The eigenvectors are solved by inserting back the eigenvalues into the linear algebraic equation 
+\[
+(\pmb{A} - \lambda \pmb{I}) \pmb{u} = \pmb{0}
+\]
+Recall that when formulating the eigenvalue problem that to obtain non-zero roots to $\lambda$, $\mathrm{det}(\pmb{A}- \lambda \pmb{I})$ is set zero. This means that the matrix $\pmb{A} - \lambda \pmb{I}$ is singular and not invertible, which alternatively means that one of the three equations is redundant.
+
+Taking the first eigenvalue $\lambda$ above (it is a value around 0.198), expand the equation above into three linear equations, and take any two of them (since the other one is redundant). This gives two equations with three variables of the vector $\pmb{{u}} = [u1; u2; u3]$. There are two different ways to solve this:
+\begin{itemize}
+\item Introduce a unit value to $u1$ or $u3$; for example, set $u1 = 1$. then solve for $u2$ and $u3$.
+\item Assuming the norm of the vector $\pmb{u}$ equals to one, which is $u1^2 + u2^2 + u3^2 = 1$. This way gives three equations too.
+\end{itemize}
+
+Using either way above, solve for the eigenvector corresponding to your chosen eigenvalue.
+
+\item [(3)] Now use Matlab command 'eig' to solve the eigenvalue problem
+
+\begin{lstlisting}
+[V, D] = eig(V, D);
+V
+D
+\end{lstlisting}
+
+Inspect $\pmb{V}$ and $\pmb{D}$ above, and check if they have the consistent answers comparing the analytical solution above and this direct use of 'eig' command in Matlab.
+
+\end{enumerate}
+
+
+
+\end{document}

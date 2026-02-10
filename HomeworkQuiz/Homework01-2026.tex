@@ -1,0 +1,100 @@
+%% AMS-LaTeX Created with the Wolfram Language : www.wolfram.com
+
+\documentclass[12pt]{article}
+\usepackage{ce-em-style}
+
+
+\begin{document}
+\doublespacing	
+
+\title{CE 5516 Homework 01\\
+\vspace{2in}
+\pmb{Name: \rule{2in}{0.15mm}}
+\author{}
+}
+\maketitle
+
+\newpage
+
+\noindent 1. Given a function $p(t) = \sin (2 \pi f t) \exp(-t)$, where $f$ is a constant. 
+
+\begin{itemize}
+    \item What is the derivative of $p(t)$? Namely evaluate $p'(t) = \frac{\dd p(t)}{\dd t}$.
+    \item What is the integral of $p(t)$? Namely, evaluate the integral
+    \[
+    g(t) = \int p(t) \dd t   \]
+
+    \textit{Hint: needs to use `Integration by Parts'.}
+
+    \item Now evaluate the definite integral of 
+    \[
+    h(x) = \int_0 ^x p(t) \dd t 
+    \]
+    \item Evaluate the limit of $h(x)$ when $x$ approaches $+ \infty$. 
+
+
+\item Extra question: after you have the limit above, try to plot $p(t)$ above in the range of $[0, 5]$.
+
+\textit{Hint: No need to use a plotting program, and you can do it conceptually by thinking of the functions of $\sin(2\pi f t)$ and $\exp{(-t)}$. Then, attempt to explain why such a limit exists based on the curve's trend. Does the limit value meet your expectation (i.e., being a positive or a negative number)?}
+\end{itemize}
+
+\newpage
+\noindent \textbf{The following two problems, choose one to complete; or two if you choose to.}
+
+\noindent 2. Learn Example 3 in the lecture notes, and apply it to this problem. 
+
+A rocket hobbyist is testing his toy rocket; with some simplified formulation, the rocket follows the following equation:
+\[
+a(t) = \frac{\dd v(t)}{t} = b(t) - g - \frac{c}{m} v(t)
+\]
+where $a(t)$ is the acceleration of the rocket, $v(t)$ is the velocity, $b(t)$ defines the thrust normalized by the mass, $c$ is the air drag, and $m$ is the mass.
+
+It is known that:
+\begin{itemize}
+    \item $m$ = 1 / kg, $ c$ = $0.1\frac{kg}{s}$, $g$ is the gravitational acceleration, and
+    \[
+    b(t) = b_0 \exp(-t)
+    \]
+    with $b_0 = 2 g$
+    \item Initial conditions: $x(0) = 0$ (m) (i.e., lifting from the ground $x(0) = 0$ (m), $v(0) = 0$ (m/sec).
+\end{itemize}
+With all conditions above,
+\begin{itemize}
+   \item Using Taylor series to expand $x(t)$ to the cubic order (the first four terms) and determine the trajectory of the rocket. 
+   \item With your estimation above, can you evaluate the altitude of the rocket with $t = 0.5$ s, $t = 1$ s, and then $t = 2$ s? Does it make sense all the way? Try to explain what would happen.
+
+\end{itemize}
+
+\newpage
+
+\noindent 3. Test the orthogonality of the following functions by conducting the integration of the product of the two functions ($x$'s unit is second).
+
+\[
+f(x) = \sin(\frac{\pi x} {2})
+\]
+and 
+\[
+g(x) = \cos(\frac{\pi x} {4})
+\]
+
+\begin{itemize}
+    \item What is the fundamental period of $f(x)$ and frequency ?
+    \item What is the fundamental period of $g(x)$?
+    \item What it the least common multiple period of $f(x)$  and $g(x)$? Define this period as $T$.
+\item Now attempt to integrate 
+\[
+\int_{-\frac{T}{2}}^{\frac{T}{2}} f(x) g(x) \dd x
+\]
+Does it confirm that the functions $f(x)$ and $g(x)$ are orthogonal to each other?
+\item A mechanical engineer determines (through sensing and modeling) that the vibration response from a rotating machine follows this function:
+
+\[
+R(x) = \frac{1}{2} f(x) + \frac{1}{10} g(x)
+\]
+
+If the engineer treats $f(x)$ and $g(x)$ as basis functions, which form a \textit{space} for the machine, what are the coordinates, or what is the position of the measured response $R(x)$ in this space?
+
+\textit{Hint - just treat $f(x)$ and $g(x)$ as two variables $f$ and $g$, which are the new coordinates of the space.}
+\end{itemize}
+
+\end{document}

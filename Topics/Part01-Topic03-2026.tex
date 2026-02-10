@@ -1,0 +1,548 @@
+\documentclass[12pt]{article}
+\usepackage{ce-em-style}
+\graphicspath{{../figs/}}
+
+% Compatibility: ce-em-style does not require the bm package.
+% \newcommand{\bm}[1]{\boldsymbol{#1}}
+
+\begin{document}
+\doublespacing	
+
+
+\title{Part I: Foundations of Engineering Mathematics \\ \large Topic 3 -- Linear Operators and Eigenvalue Problems}
+\author{}
+\date{}
+\maketitle
+
+\section{Background}
+In Topics 1 and 2 we covered two of the most important series and transform methods in engineering mathematics: the Fourier Series and the Fourier Transform. In this topic we explore further connections between continuous functions and linear algebra, the latter of which involves vectors and matrices. This material is generally part of the field of \textit{Functional Analysis} (typically a first-year graduate course in Mathematics). Although we will not cover all aspects of functional analysis here, this lecture aims to build a bridge between the finite-dimensional, discrete world and the infinite-dimensional, functional world.
+
+Two central topics are emphasized: linear operators and eigenvalue problems. Mastering these basic concepts helps us understand the relationship between vectors and functions as well as between systems of linear equations and differential equations (both ODEs and PDEs), which form the foundation of engineering mechanics.
+
+\section{Fields and Spaces}
+Our intuitive notion of space is based on the three-dimensional Euclidean space in which we live, characterized by coordinates $(x,y,z)$ or $(x_1,x_2,x_3)$ with real values.
+
+The mathematical concept of a space is much broader, which underpins all mathematical structures and operations. We start with the familiar geometric Euclidean space, where physical systems exist and physical quantities are defined. However, to describe more general phenomena we must introduce additional abstract spaces.
+
+Given a 3D Euclidean subspace in which some physical system is defined, a physical quantity defined at every point in that space forms what is known in physics as a \textit{field}.
+
+\subsection{Scalar and Vector Fields}
+In mathematics a \emph{field} (in the algebraic sense) is a set equipped with two operations (addition and multiplication) that satisfy certain axioms. In physics, however, a \textbf{field} is a function that assigns a quantity to every point in space. Herein we take the notion of field in physics sciences (and Engineering).
+
+A \textbf{scalar field} assigns a single number to each point. For example, if $\bm{x}\in\mathbb{R}^3$, a temperature field can be written as 
+\[
+\{\alpha(\bm{x}) \mid \bm{x}\in\mathbb{R}^3\}
+\]
+A \textbf{vector field} assigns a vector to each point. That is, a vector field on $\mathbb{R}^3$ is given by
+\[
+\{\bm{v}(\bm{x}) \mid \bm{x}\in\mathbb{R}^3,\;\bm{v}(\bm{x})\in\mathbb{R}^d\}
+\]
+where the dimension $d$ of the target space need not equal 3.
+
+Furthermore, one may encounter situations where the property at a point is best described by an infinite-dimensional object. In such cases we define a \textbf{functional field} as a field that assigns a function (or mapping) to each point. For example, a time-dependent measurement recorded continuously at each point in space can be represented by
+\[
+\{f(t,\bm{x}) \mid \bm{x}\in\mathbb{R}^3,\;t\in\mathbb{R}\}
+\]
+
+Here, for each fixed $\bm{x}$, the value $f(\cdot,\bm{x})$ is a function of $t$, meaning that the field's value at $\bm{x}$ is an element of an infinite-dimensional function space.
+
+This observation raises an important question: Is a vector always finite-dimensional? When the physical quantity at a point requires the description by an infinite-dimensional object, as in the case of a functional field, we naturally extend the notion of vector spaces to infinite dimensions.
+
+\subsection{Vector Spaces}
+We can generalize a 3-dimensional Euclidean space to an $n$-dimensional space over the real or complex numbers, denoted by $\mathbb{R}^n$ or $\mathbb{C}^n$ (here we assume $n$ is finite).
+
+A point in such a space is written as
+\[
+(a_1,a_2,\ldots,a_n)
+\]
+where $a_i$ is the coordinate in the $i^\text{th}$ direction. A \textbf{vector} is defined as the directed line segment from the origin to this point.
+
+We define vector addition and scalar multiplication as follows:
+\[
+\bm{a} + \bm{b} = (a_1+b_1,\, a_2+b_2,\, \ldots,\, a_n+b_n)
+\]
+\[
+\alpha\, \bm{a} = (\alpha a_1,\, \alpha a_2,\, \ldots,\, \alpha a_n)
+\]
+where $\alpha$ is a scalar (a real number). Subtraction is then defined by
+\[
+\bm{a} - \bm{b} = \bm{a} + (-1)\,\bm{b}
+\]
+The set of all such vectors is called a \textbf{vector space}.
+
+However, these operations alone do not capture notions such as length and angle. To do so, we introduce an \textbf{inner product}:
+\[
+\langle \bm{a}, \bm{b} \rangle = a_1 b_1 + a_2 b_2 + \cdots + a_n b_n
+\]
+For column vectors, one may write this as
+\[
+\bm{a} \cdot \bm{b} = \bm{a}^T \bm{b}.
+\]
+This inner product allows us to define:
+
+\begin{enumerate}
+    \item \textbf{Norm:} The length (or magnitude) of a vector is
+    \[
+    \|\bm{a}\| = \sqrt{\langle \bm{a},\bm{a}\rangle}
+    \]
+    A vector may be normalized by computing $\bm{a}/\|\bm{a}\|$, which preserves its direction.
+    
+    \item \textbf{Orientation:} The cosine of the angle $\theta$ between two vectors is given by
+    \[
+    \cos\theta = \frac{\langle \bm{a},\bm{b}\rangle}{\|\bm{a}\|\|\bm{b}\|}
+    \]
+    
+    \item \textbf{Projection:} The projection of $\bm{a}$ onto $\bm{b}$ is
+    \[
+    \bm{p} = \frac{\langle \bm{a},\bm{b}\rangle}{\|\bm{b}\|^2}\,\bm{b}
+    \]
+    
+    \item \textbf{Orthogonality:} Two vectors are orthogonal if
+    \[
+    \langle \bm{a},\bm{b}\rangle = 0
+    \]
+\end{enumerate}
+
+These definitions allow us to model nearly all physical phenomena involving magnitude and direction.
+
+Finally, we note:
+\begin{itemize}
+    \item A \textbf{vector space} is a set with vector addition and scalar multiplication.
+    \item An \textbf{inner-product space} is a vector space equipped with an inner product, which induces notions of length and angle. \footnote{In several engineering and physical science fields (quantum mechanics, signal processing, and control etc.), we often use the concept of a Hilbert space. A Hilbert space is an inner-product space that is \textit{complete} with respect to the norm induced by its inner product. Note that every finite-dimensional inner-product space (wherein we define our conventional vectors) is automatically a Hilbert space, but many important examples in defined in infinite-dimensional vector spaces are not Hilbert spaces.}
+
+
+    \item Other spaces (e.g., metric spaces) focus on different properties, such as distance. In an inner-product space, the distance between $\bm{a}$ and $\bm{b}$ is given by 
+    \[
+    d(\bm{a},\bm{b}) = \|\bm{a}-\bm{b}\|
+    \]
+    which is the Euclidean (or L2-norm) distance. However, a general metric space is not necessarily an inner-product space.
+\end{itemize}
+
+Still, we maybe still get confused with `vector space' and `Euclidean space'. To simply put, an Euclidean space is a finite-dimensional space with Real-valued coordinates, often endowed with the standard inner product. A vector spaces need not be defined on the Euclidean space $\mathbb{R}^n$; they can also be defined over $\mathbb{C}^n$ or be infinite-dimensional.
+
+In what follows, we focus on inner-product vector spaces and their associated linear operations. It is important to note, however, that in conventional engineering contexts, vectors are typically considered finite-dimensional. Therefore, we distinguish between finite-dimensional inner-product spaces and functional (infinite-dimensional) inner-product spaces.
+
+\section{Linear Operators in Finite-Dimensional Spaces}
+In an inner-product space, linear operators play a fundamental role in the analysis of linear systems and physical phenomena. In this section, we focus on linear operations in finite-dimensional (inner-product) spaces. In the following we start with defining basis in an finite-dimensional inner-product space, then we study linear transformations, further generalizing it to the notion of operators, which is more general than the concept of `transformation' in Linear Algebra (in a finite-dimensional space) and the functions (in a infinite-dimensional space).
+
+\subsection{Orthogonal Basis}
+Consider an arbitrary real vector
+\[
+\bm{x} = (x_1,x_2,\ldots,x_n) \in \mathbb{R}^n
+\]
+Geometrically, $\bm{x}$ is represented in the coordinate system of $\mathbb{R}^n$. The standard basis vectors are
+\[
+\begin{split}
+\bm{e}_1 &= (1,0,\ldots,0),\\[1mm]
+\bm{e}_2 &= (0,1,\ldots,0),\\[1mm]
+&\ \ \vdots\\[1mm]
+\bm{e}_n &= (0,0,\ldots,1).
+\end{split}
+\]
+These vectors are mutually orthogonal, i.e., 
+\[
+\langle \bm{e}_i,\bm{e}_j\rangle = 0 \quad \text{for } i\neq j
+\]
+Thus, any vector $\bm{x}$ can be expressed as
+\[
+\bm{x} = \frac{\langle \bm{x},\bm{e}_1\rangle}{\|\bm{e}_1\|^2}\,\bm{e}_1 
++ \frac{\langle \bm{x},\bm{e}_2\rangle}{\|\bm{e}_2\|^2}\,\bm{e}_2 
++ \cdots + \frac{\langle \bm{x},\bm{e}_n\rangle}{\|\bm{e}_n\|^2}\,\bm{e}_n.
+\]
+More generally, if one can find any set of $n$ mutually orthogonal unit vectors 
+\[
+\{\bm{b}_i \mid i=1,2,\ldots,n\}
+\]
+then every vector may be written as
+\[
+\bm{x} = \langle \bm{x},\bm{b}_1\rangle\,\bm{b}_1 
++ \langle \bm{x},\bm{b}_2\rangle\,\bm{b}_2 
++ \cdots + \langle \bm{x},\bm{b}_n\rangle\,\bm{b}_n.
+\]
+In general, finding such an orthonormal basis is nontrivial and is closely related to the eigenvalue problems discussed below.
+
+\subsection{Linear Transformations and Operators}
+A \textbf{transformation} is a mapping from one set (the domain) to another set (the codomain). In linear algebra and functional analysis, the terms \textit{transformation} and \textit{function} are often used interchangeably. A function $f:\mathbb{R}\to\mathbb{R}$ is \textbf{linear} if for all $u,v\in\mathbb{R}$ and all scalars $\alpha,\beta$, 
+\[
+f(\alpha u+\beta v)=\alpha f(u)+\beta f(v)
+\]
+This definition implies the properties of additivity and homogeneity.
+
+We now extend this definition to functions of vectors. For example, consider a function $f:\mathbb{R}^N\to\mathbb{R}^M$. Its linearity is tested by verifying that for all $\bm{u},\bm{v}\in\mathbb{R}^N$ and scalars $\alpha,\beta$,
+\[
+f(\alpha \bm{u}+\beta \bm{v})=\alpha f(\bm{u})+\beta f(\bm{v}).
+\]
+
+To illustrate, consider the following examples for a vector $\bm{x} = [x_1, x_2, x_3]^T$:
+\[
+\text{(1)}\quad f(\bm{x}) = 
+\begin{pmatrix}
+x_1 x_2 \\
+x_1 - x_2
+\end{pmatrix}, \quad
+\text{(2)}\quad g(\bm{x}) = 
+\begin{pmatrix}
+x_1^2 \\
+x_2 \\
+x_2 + x_3^2
+\end{pmatrix},
+\]
+\[
+\text{(3)}\quad h(\bm{x}) = 
+\begin{pmatrix}
+x_1+2 \\
+x_2 
+\end{pmatrix}, \quad
+\text{(4)}\quad q(\bm{x}) = 
+\begin{pmatrix}
+2x_1+x_3 \\
+x_1-x_2 \\
+-x_3
+\end{pmatrix}.
+\]
+It can be verified that (1), (2), and (3) are nonlinear; only (4) is linear.
+
+To see why (3) is not linear, test homogeneity:
+\[
+h(\alpha\,\bm{u}) =
+\begin{pmatrix}
+\alpha u_1+2 \\
+\alpha u_2
+\end{pmatrix}
+\quad\text{while}\quad
+\alpha\, h(\bm{u})=
+\begin{pmatrix}
+\alpha u_1+2\alpha \\
+\alpha u_2
+\end{pmatrix}.
+\]
+Since these are not equal, $h$ is not linear. In fact, any mapping of the form
+\[
+h(\bm{x})=\bm{x}+\bm{a}\quad (\bm{a}\neq\bm{0})
+\]
+is an \textbf{affine} transformation, not a linear one.
+
+For the transformation in (4), one can verify that for all $\bm{u},\bm{v}\in\mathbb{R}^3$ and scalar $\alpha$,
+\[
+q(\alpha\,\bm{u}+\bm{v})=\alpha\,q(\bm{u})+q(\bm{v}),
+\]
+so $q$ is linear. Moreover, each component of $q(\bm{x})$ is a linear combination of the components of $\bm{x}$; thus, we may represent $q$ in matrix form:
+\[
+q(\bm{x})=
+\begin{pmatrix}
+2x_1+x_3\\[1mm]
+x_1-x_2\\[1mm]
+-x_3
+\end{pmatrix}
+=
+\begin{bmatrix}
+2 & 0 & 1\\[1mm]
+1 & -1 & 0\\[1mm]
+0 & 0 & -1
+\end{bmatrix}
+\bm{x}.
+\]
+
+From the examples above, we may induce that a linear transformation over any finite-dimensional vector $\bm{x}$ has to be that the transformed vector has each entry being the \textit{linear combination} of $\bm{x} = [x_1, x_2, \cdots]^T$. For example, $2x_1 - 3 x_2$ is a linear combination but $2x_1 + 3$ is not. 
+
+In general, any linear transformation can be written as
+\[
+\bm{A}\,\bm{x}=\bm{b},
+\]
+where $\bm{x}\in\mathbb{R}^n$, $\bm{A}$ is an $m\times n$ matrix (i.e., a linear operator mapping $\mathbb{R}^n$ to $\mathbb{R}^m$), and $\bm{b}\in\mathbb{R}^m$. Solving the equation $\bm{A}\,\bm{x}=\bm{b}$ is central to many problems in linear algebra.
+
+\subsection{Types of Special Linear Transformations}
+When $\bm{A}$ is an $n\times n$ matrix mapping $\mathbb{R}^n$ to $\mathbb{R}^n$, several important types of linear transformations arise:
+\begin{itemize}
+    \item \textbf{Scaling}: The vector $\bm{a}$ is multiplied by a scalar factor (possibly reversing direction); the matrix $\bm{A}$ is diagonal with nonzero diagonal entries.
+    \item \textbf{Rotation}: The vector $\bm{a}$ is rotated by a certain angle. A rotation matrix $\bm{A}$ satisfies $\bm{A}\bm{A}^T=\bm{I}$ and typically has $\det(\bm{A})=1$.
+    \item \textbf{Skewing (Shearing)}: The transformation preserves the parallelism of vectors while altering their relative angles. This can be achieved by modifying off-diagonal elements in an identity matrix.
+    \item \textbf{Reflection}: The vector $\bm{a}$ is reflected across a specified axis or plane.
+    \item \textbf{Projection}: The vector $\bm{a}$ is projected onto a subspace, reducing its dimension while retaining its component along that subspace.
+\end{itemize}
+
+Notice that none of these basic transformations include a translation (i.e., shifting the origin). To incorporate translations, one considers \textbf{affine transformations}. In many applications (e.g., photogrammetry or engineering surveying), translations in 3D are handled by working in a 4D space using homogeneous coordinates; a point $(x,y,z)$ is represented as $(x,y,z,1)$, and the transformation is given by a $4 \times 4$ matrix.
+
+
+\subsection{Generalization to Operators}
+Thus far, we have discussed linear transformations in the context of finite-dimensional vector spaces, where every transformation can be neatly represented by a matrix. This idea naturally extends to the broader concept of an \textbf{operator}. An operator is a mapping that acts on elements of a vector space, whether those elements are finite-dimensional vectors or functions in an infinite-dimensional space, while preserving the structure of linearity. In the following, we will study one physically meaningful operator - self-adjoint operators in a finite-dimensional space. 
+
+
+\subsection{Self-Adjoint Matrix as Operators}
+A particularly important class of linear operators is those that are self-adjoint. In the real case, a matrix $\bm{A}$ is self-adjoint, meaning that for all vectors $\bm{a}$ and $\bm{b}$,
+\[
+\langle \bm{A}\,\bm{a},\bm{b}\rangle=\langle \bm{a},\bm{A}\,\bm{b}\rangle.
+\]
+
+This property is easily verified using the properties of the transpose:
+
+From
+\[
+\langle \bm{A}\,\bm{a},\bm{b}\rangle = (\bm{A}\,\bm{a})^T\bm{b} = \bm{a}^T\bm{A}^T \bm{b} 
+\]
+
+Then consider
+\[\langle \bm{a},\bm{A}\,\bm{b}\rangle = \bm{a}^ T \,(\bm{A} \bm{b}) = \bm{a}^T \bm{A}\bm{b} 
+\]
+Since it aways holds by definition, then we have 
+\[
+\bm{A}^T = \bm{A} \ \ \ \mathrm{or}\ \ A_{i,j} = A_{j, i}
+\]
+which implies that $\bm{A}$ is a real symmetric matrix. 
+
+\section{Eigenvalue Problems in Finite-Dimensional Spaces}
+\subsection{Eigenvalue Problem for Symmetric Matrices}
+Real symmetric matrices appear ubiquitously in engineering (e.g., in structural dynamics, sensing, filtering, control, and statistics). A key property is that they are orthogonally diagonalizable; that is, there exists an orthonormal basis of eigenvectors such that
+\[
+\bm{A}\,\bm{v}=\lambda\,\bm{v}.
+\]
+Here, $\lambda$ is called an \textbf{eigenvalue} and $\bm{v}$ an \textbf{eigenvector}. For a symmetric matrix $\bm{A}$ the following properties hold:
+\begin{enumerate}
+    \item There exist $n$ eigenvalues (counting multiplicities) with corresponding eigenvectors.
+    \item All eigenvalues are real.
+    \item Eigenvectors corresponding to distinct eigenvalues are mutually orthogonal.
+\end{enumerate}
+This orthogonality implies that the eigenvectors form a basis for $\mathbb{R}^n$, and when the input is one of these eigenvectors, the operator $\bm{A}$ acts simply by scaling it by the factor $\lambda$. A short proof for the orthonality given a self-adjoint Real matrix is given below.
+\begin{alert-box}
+\pmb{Proof (sketch).} Consider two eigenvectors \(\bm{v}\) and \(\bm{w}\) of a real symmetric matrix \(\bm{A}\) corresponding to distinct eigenvalues \(\lambda\) and \(\mu\), so that
+\[
+\bm{A}\bm{v} = \lambda\,\bm{v}, \quad \bm{A}\bm{w} = \mu\,\bm{w}.
+\]
+Taking the inner product of \(\bm{A}\bm{v}\) with \(\bm{w}\) gives
+\[
+\langle \bm{A}\bm{v}, \bm{w} \rangle = \langle \lambda\,\bm{v}, \bm{w} \rangle = \lambda\,\langle \bm{v}, \bm{w} \rangle.
+\]
+Since \(\bm{A}\) is symmetric (i.e. \(\bm{A} = \bm{A}^T\)), it is self-adjoint, and therefore,
+\[
+\langle \bm{A}\bm{v}, \bm{w} \rangle = \langle \bm{v}, \bm{A}\bm{w} \rangle = \langle \bm{v}, \mu\,\bm{w} \rangle = \mu\,\langle \bm{v}, \bm{w} \rangle.
+\]
+Equating the two expressions, we have
+\[
+\lambda\,\langle \bm{v}, \bm{w} \rangle = \mu\,\langle \bm{v}, \bm{w} \rangle.
+\]
+Since \(\lambda \neq \mu\), it must be that
+\[
+\langle \bm{v}, \bm{w} \rangle = 0.
+\]
+Thus, the eigenvectors corresponding to distinct eigenvalues of a real symmetric matrix are orthogonal.
+\end{alert-box}
+
+\subsection{Eigenvalue Problem for Non-Symmetric Matrices}
+For a square matrix $\bm{A}\in\mathbb{R}^{n\times n}$, the eigenvalue problem is defined by
+\[
+\bm{A}\,\bm{x}=\lambda\,\bm{x}.
+\]
+The differences between symmetric and non-symmetric matrices include:
+\begin{itemize}
+    \item \textbf{Eigenvalues:} A symmetric matrix guarantees real eigenvalues, whereas a non-symmetric matrix may have complex eigenvalues.
+    \item \textbf{Eigenvectors:} For symmetric matrices, eigenvectors corresponding to distinct eigenvalues are orthogonal. In the non-symmetric case, this property need not hold. Moreover, if the matrix is singular (i.e., its determinant is zero), the eigenvectors may be linearly dependent.
+    \item \textbf{Diagonalization:} A symmetric matrix can be diagonalized via an orthogonal transformation, so that
+    \[
+    \bm{A}=\bm{Q}\,\bm{\Lambda}\,\bm{Q}^T.
+    \]
+    For non-symmetric matrices, if diagonalization is possible, it takes the form
+    \[
+    \bm{A}=\bm{Q}\,\bm{\Lambda}\,\bm{Q}^{-1},
+    \]
+    where $\bm{Q}$ is generally not orthogonal. (We will discuss the singular value decomposition (SVD) later.)
+\end{itemize}
+
+\section{Linear Operations in Functional Spaces}
+Understanding functional spaces in full generality is challenging; however, we can present a less rigorous treatment. Just as a finite-dimensional vector $\bm{a}\in\mathbb{R}^n$ has $n$ components, a function $f(x)$ can be thought of as an infinite-dimensional vector. 
+
+
+In the finite-dimensional case (as shown in the last section), such an operator is equivalent to a linear transformation represented by a matrix. In a more general settings, particularly in functional analysis, operators may act on spaces of functions or other infinite-dimensional spaces where a simple matrix representation is not available. Examples of such operators include differential operators, which map a function to its derivative, and integral operators, which transform a function via an integral against a kernel. Despite their diverse manifestations, these operators all adhere to the fundamental property of linearity, making the conceptual framework of linear transformations a powerful tool that extends well beyond finite-dimensional spaces.
+
+Let $C_p[a,b]$ denotes the space of all real-valued piecewise continuous functions on the interval of $[a,b]$. For functions $f(x)$ and $g(x)$ in $C_p[a,b]$, we define:
+\begin{enumerate}
+    \item \textbf{Inner product:}
+    \[
+    \langle f,g\rangle = \int_a^b f(x)\,g(x)\,dx.
+    \]
+    \item \textbf{Norm:}
+    \[
+    \|f\| = \sqrt{\langle f,f\rangle}.
+    \]
+    \item \textbf{Orthogonality:} $f$ and $g$ are orthogonal (denoted $f\perp g$) if
+    \[
+    \langle f,g\rangle=0.
+    \]
+\end{enumerate}
+
+Consider the Fourier series representation of a periodic function $f(x)$ with period $2l$. Without loss of generality, assume $f(x)\in C_p[-l,l]$. Then
+\begin{equation*}
+\begin{split}
+f(x) &= a_0 + \sum_{n=1}^{\infty} \left[ a_n \cos\left(\frac{n\pi x}{l}\right) + b_n \sin\left(\frac{n\pi x}{l}\right)\right] \\
+&= a_0\,e_0(x) + \sum_{k=1}^{\infty} \left[ a_k\,e_{2k-1}(x) + b_k\,e_{2k}(x) \right],
+\end{split}
+\end{equation*}
+where
+\begin{equation*}
+\begin{split}
+e_0(x) &= 1,\\[1mm]
+e_1(x) &= \cos\left(\frac{\pi x}{l}\right),\\[1mm]
+e_2(x) &= \sin\left(\frac{\pi x}{l}\right),\\[1mm]
+&\ \ \vdots\\[1mm]
+e_{2k-1}(x) &= \cos\left(\frac{k\pi x}{l}\right),\\[1mm]
+e_{2k}(x) &= \sin\left(\frac{k\pi x}{l}\right).
+\end{split}
+\end{equation*}
+These functions satisfy the orthogonality relation
+\[
+\int_{-l}^{l} e_i(x)e_j(x)\,dx = 0 \quad \text{for } i\neq j.
+\]
+Thus, the set $\{e_n(x) \mid n=0,1,2,\ldots\}$ forms an (orthogonal) basis for $C_p[-l,l]$ (subject to convergence considerations).
+
+A \textbf{linear operator} acting on functions is defined similarly: For an operator $\mathcal{L}$ and functions $f(x),g(x)\in C_p[a,b]$, $\mathcal{L}$ is linear if
+\[
+\mathcal{L}(\alpha f + g) = \alpha\,\mathcal{L}f + \mathcal{L}g.
+\]
+Many integral transforms (e.g., the Fourier transform) and differential operators are linear. For example, the first derivative operator,
+\[
+\mathcal{L}=\frac{d}{dx},
+\]
+satisfies
+\[
+\frac{d}{dx}(\alpha f+g) = \alpha\,\frac{df}{dx} + \frac{dg}{dx}.
+\]
+
+By analogy with finite-dimensional spaces, an operator $\mathcal{L}$ is \textbf{self-adjoint} if
+\[
+\langle \mathcal{L}f, g\rangle = \langle f, \mathcal{L}g\rangle,
+\]
+for all $f,g\in C_p[a,b]$.
+
+In physics and engineering, many governing equations are modeled by (partial or ordinary) differential equations. When these are expressed in operator form, with the input $f$ and output $g$, it is important to determine the eigenfunctions of the operator. The corresponding eigenvalue problem is
+\[
+\mathcal{L}v(x)=\lambda\,v(x),
+\]
+where $v(x)$ is an \textbf{eigenfunction} and $\lambda$ is the associated \textbf{eigenvalue}. Appropriate boundary conditions are crucial to ensuring that the operator is self-adjoint.
+
+\begin{tcolorbox}
+\textbf{Example}
+
+Consider the linear operator defined on $C_p[0,l]$ by
+\[
+\mathcal{L}f(x) = -f''(x),
+\]
+with boundary conditions
+\[
+f(0)=0 \quad \text{and} \quad f(l)=0.
+\]
+\begin{itemize}
+    \item Verify that $\mathcal{L}$ is linear.
+    \item Verify that $\mathcal{L}$ is self-adjoint.
+    \item Solve the eigenvalue problem $\mathcal{L}v(x)=\lambda v(x)$ to determine the basis functions of the corresponding space.
+\end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}
+\textbf{Solution}
+
+\textbf{1. Linearity:} For any functions $f(x)$ and $g(x)$ and any scalar $\alpha$, one verifies
+\[
+\mathcal{L}\bigl(f+\alpha\,g\bigr) = -\bigl(f+\alpha\,g\bigr)'' = -f''-\alpha\,g'' = \mathcal{L}f+\alpha\,\mathcal{L}g.
+\]
+
+\textbf{2. Self-Adjointness:} We must show that
+\[
+\langle \mathcal{L}f, g\rangle = \langle f, \mathcal{L}g\rangle,
+\]
+where
+\[
+\langle \mathcal{L}f, g\rangle = \int_0^l \bigl[-f''(x)\bigr]\,g(x)\,dx.
+\]
+Integrate by parts:
+\[
+\int_0^l -f''(x)g(x)\,dx = \left[-f'(x)g(x)\right]_0^l + \int_0^l f'(x)g'(x)\,dx.
+\]
+A second integration by parts on $\int_0^l f'(x)g'(x)\,dx$ gives
+\[
+\int_0^l f'(x)g'(x)\,dx = \left[f(x)g'(x)\right]_0^l - \int_0^l f(x)g''(x)\,dx.
+\]
+Because the boundary conditions ensure that $f(0)=f(l)=0$ (and similarly for functions in the domain of $\mathcal{L}$), the boundary terms vanish. Hence,
+\[
+\langle \mathcal{L}f, g\rangle = -\int_0^l f(x)g''(x)\,dx = \langle f, \mathcal{L}g\rangle.
+\]
+\end{tcolorbox}
+\begin{tcolorbox}
+\textbf{3. Eigenvalue Problem:} We solve
+\[
+-v''(x)=\lambda\,v(x),\quad v(0)=0,\quad v(l)=0.
+\]
+This ODE can be written as
+\[
+v''(x)+\lambda\,v(x)=0.
+\]
+\begin{itemize}
+    \item \underline{Case 1:} $\lambda<0$. Let $\lambda=-\mu^2$ with $\mu>0$. The general solution is
+    \[
+    v(x)= C_1 e^{\mu x}+C_2 e^{-\mu x}.
+    \]
+    Applying the boundary conditions yields $C_1+C_2=0$ and $C_1 e^{\mu l}+C_2 e^{-\mu l}=0$, which force $C_1=C_2=0$. Hence, only the trivial solution exists.
+    
+    \item \underline{Case 2:} $\lambda=0$. Then $v''(x)=0$, so
+    \[
+    v(x)= C_1+C_2x.
+    \]
+    The conditions $v(0)=0$ and $v(l)=0$ imply $C_1=0$ and $C_2l=0$, so again only the trivial solution exists.
+    \end{itemize}
+  \end{tcolorbox}
+\begin{tcolorbox}  
+\begin{itemize}
+    \item \underline{Case 3:} $\lambda>0$. Let $\lambda=\mu^2$ with $\mu>0$. The general solution is
+    \[
+    v(x)= C_1\cos(\mu x)+ C_2\sin(\mu x).
+    \]
+    The boundary condition $v(0)=0$ gives $C_1=0$, so
+    \[
+    v(x)= C_2\sin(\mu x).
+    \]
+
+    The condition $v(l)=0$ then implies
+    \[
+    C_2\sin(\mu l)=0.
+    \]
+    For a nontrivial solution ($C_2\neq0$) we require
+    \[
+    \sin(\mu l)=0\quad\Longrightarrow\quad \mu l=n\pi,\quad n=1,2,\ldots,
+    \]
+    so that
+    \[
+    \lambda = \mu^2 = \left(\frac{n\pi}{l}\right)^2.
+    \]
+    The corresponding eigenfunctions are
+    \[
+    \phi_n(x)=\sin\left(\frac{n\pi x}{l}\right).
+    \]
+\end{itemize}
+Thus, the eigenfunctions $\{\phi_n(x)\}_{n=1}^\infty$ form the basis for a Fourier sine series representation of functions satisfying the given boundary conditions.
+\end{tcolorbox}
+
+\section{Sturm--Liouville Problems}
+Sturm--Liouville theory plays a central role in both classical and quantum mechanics. It concerns second-order linear ordinary differential equations that can be written in the form
+\[
+\mathcal{L}f = -\frac{1}{w(x)}\left[\frac{d}{dx}\Bigl(p(x)\frac{df}{dx}\Bigr)+q(x)f(x)\right],
+\]
+where the functions $p(x)$, $p'(x)$, $q(x)$, and $w(x)$ are continuous on the interval $[a,b]$, with $p(x)>0$ and $w(x)>0$. The general boundary conditions are expressed as
+\[
+\alpha\,f(a)+\beta\,f'(a)=0 \quad \text{and} \quad \gamma\,f(b)+\delta\,f'(b)=0.
+\]
+It can be shown that $\mathcal{L}$ is a linear, self-adjoint operator on $C_p[a,b]$. For a specific choice of $p(x)$, $q(x)$, $w(x)$ and boundary constants $\alpha$, $\beta$, $\gamma$, $\delta$, the eigenvalue problem
+\[
+\mathcal{L}v(x)=\lambda\,v(x)
+\]
+can be solved to obtain an orthogonal set of eigenfunctions. Any solution to the corresponding physical problem can then be expressed as a series expansion in terms of these eigenfunctions.
+
+We conclude here since Sturm--Liouville theory warrants an entire textbook for a comprehensive treatment. In subsequent lectures we will show that many classical ODEs (e.g., those for vibrating systems) can be cast in Sturm--Liouville form and solved via eigenfunction expansion.
+
+
+\section{Summary}
+In this lecture, we explored the deep connections between finite-dimensional linear algebra and infinite-dimensional functional analysis. We began by reviewing the concepts of fields and vector spaces, emphasizing the distinctions between scalar fields, vector fields, and functional (infinite-dimensional) fields. We then introduced inner-product spaces, the most essential space wherein most of our engineering problems are defined. 
+
+The discussion continued with linear operators in finite-dimensional spaces, including an examination of orthogonal bases and the properties of linear transformations. In particular, we showed that real symmetric (self-adjoint) matrices are orthogonally diagonalizable, and we provided a brief proof that eigenvectors corresponding to distinct eigenvalues are orthogonal.
+
+Finally, we extended these ideas to functional spaces by treating functions as infinite-dimensional vectors, and we introduced the Sturm--Liouville problem as a framework for solving differential equations using eigenfunction expansions. This comprehensive treatment illustrates how fundamental concepts in linear algebra serve as the foundation for analyzing both discrete and continuous systems in engineering.
+
+
+\end{document}

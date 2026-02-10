@@ -1,0 +1,223 @@
+%% AMS-LaTeX Created with the Wolfram Language : www.wolfram.com
+
+\documentclass[12pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath, amssymb, graphics, setspace}
+\usepackage{graphicx} \graphicspath{ {./figs/} }
+\usepackage{tcolorbox}
+\usepackage{soul}
+\usepackage[framed,numbered,autolinebreaks,useliterate]{mcode}
+\newcommand{\mathsym}[1]{{}}
+\newcommand{\unicode}[1]{{}}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Overleaf Example},
+    pdfpagemode=FullScreen,
+    }
+
+
+\newcommand*{\I}{\imath} % imaginary unit i
+\def\mathbi#1{\textbf{\em #1}}
+
+\begin{document}
+\doublespacing	
+
+\title{CE 5516 Homework 3\\
+\vspace{2in}
+\pmb{Name: \rule{2in}{0.15mm}}
+\author{}
+}
+\maketitle
+
+\newpage
+
+
+
+
+\section{Problem 1}
+
+Consider the following matrix $\mathbi{A}$:
+
+\[
+\mathbi{A} = 
+\begin{bmatrix}
+3 & 2 & 2 \\
+2 & 3 & -2
+\end{bmatrix}
+\]
+which is a $2\times 3$ matrix.
+
+
+To compute its SVD matrices, \[
+\mathbi{A} = \mathbi{U}\ \mathbi{S}\ \mathbi{V}^T
+\]
+Recall that:
+\begin{itemize}
+
+    \item The singular values in the diagonal matrix $\mathbi{S}$ are the square roots of the non-negative eigenvalues of $\mathbi{A}^T \mathbi{A}$ or $\mathbi{A} \mathbi{A}^T$. 
+
+    \item The left and right singular vectors in $\mathbi{U}$ and $\mathbi{V}$ are the orthonormal eigenvectors of $\mathbi{A} \mathbi{A}^T$ and $\mathbi{A}^T \mathbi{A}$, respectively.
+
+\end{itemize}
+
+In this problem, we will use Mathcad and conduct symbolic computing to test this process. Please use the following steps:
+\begin{enumerate}
+
+    \item [1)] Define $\mathbi{A} \mathbi{A}^T$ and  $\mathbi{A}^T \mathbi{A}$, then conduct eigen-value analysis. In Mathcad, you will use the command `eigenvals' and 'eigenvecs'. Please use Mathcad help files and under how to use the two commands (\href{https://support.ptc.com/help/mathcad/r8.0/en/index.html#page/PTC_Mathcad_Help/example_eigenvectors_and_eigenvalues.html#}{link}).
+
+    \item [2)] Assemble the results, and write out the $\mathbi{U}$, $\pmb{\Sigma}$, $\mathbi{V}$ matrices
+
+    \item [3)] Now use the `svd' command in Mathcad and verfiy your result (note that you may need to transpose the matrix $\mathbi{A}$). \href{https://support.ptc.com/help/mathcad/r9.0/en/index.html#page/PTC_Mathcad_Help/example_matrix_factorization_svd.html}{link}. 
+
+\end{enumerate}
+
+
+
+\newpage
+
+
+\section{Problem 2} 
+\pmb{Generalized Linear Fitting/Least-square Problem } 
+
+In class we learned the formulation of a linear fitting problem as a least-square estimation problem, which is further reduced to solving the pseudo inverse of the $\mathbi{X}$ matrix. 
+
+In this problem, we will learn the generalized linear regression for considering a scalar variable $x$ and its dependent variable $y$. A review of the LSE formulation is given below. 
+
+As we did in class, given $m$ measurements:
+\[
+\mathcal{D} = \{ (x_j, y_j) | j = 1, 2, \cdots, m \}
+\]
+
+A linear model can be used to fit the data:
+\[
+y = a_1 x + a_0
+\]
+or 
+\[
+y = a_1 x + a_0 = <\mathbi{x}, \mathbi{a}>
+\]
+where $\mathbi{x} = [x, 1]^T$ and $\mathbi{a} = [a_1, a_0]^T$. This way a least-square problem is formulated, which is to minimize the total squared error given the measurements:
+\[
+E = \sum_{j = 1}^m ||y_j  -  <\mathbi{x}_j, \mathbi{a}> ||_2^2 = \sum_{j = 1}^N ||y_j  -  \mathbi{x}_j^T \mathbi{a}||_2^2 
+\]
+Defining that 
+\[
+\mathbi{X} = \begin{bmatrix}
+\mathbi{x}_1^T \\
+\vdots\\
+\mathbi{x}_N^T    
+\end{bmatrix}
+\]
+which is a $m \times 2$ matrix
+and 
+\[
+\mathbi{y} = \begin{bmatrix}
+y_1 \\
+\vdots\\
+y_m 
+\end{bmatrix}
+\]
+which is a $m \times 1$ vector.
+
+Then the total error is:
+\[
+E = || \mathbi{y} - \mathbi{X} \mathbi{a} ||_2^2
+\]
+
+By minimizing this and set its gradient with respect to $\mathbi{a}$ equal to a zero vector, we have:
+
+\[
+\mathbi{a} = \left( \mathbi{X}^T \mathbi{X} \right)^{-1} \mathbi{X}^T \mathbi{y}
+\]
+where we call $\left( \mathbi{X}^T \mathbi{X} \right)^{-1} \mathbi{X}^T$ the pseudo left-inverses of the measurement matrix $\mathbi{X}$.
+
+
+Now we explore the generalized linear regression problem, given the same experiment and the resulting dataset $\mathcal{D}$. Instead of the linear model, in this case, we will consider the use of a polynomial model of $m$ degree. 
+
+\[
+y = f(x) = a_1 x + a_2 x^2 + \cdots + a_n x^n + a_{0}
+\]
+to fit the $m$ measurements in $\mathcal{D}$.
+
+This would be seemly a `new' or 'nonlinear' regression problem. Actually it is not. First of all, if the model $f(x)$ is considered in terms of the unknown coefficients of $a_1, a_2, \cdots, a_n, a_0$, the model actually defines a linear combination of $x, x^2, x^3, \cdots, x^n$ and $1$. This model is called a generalized linear model. 
+
+Therefore, the formulation above actually remains unchanged! The trick is that we construct an input feature vector of $\mathbi{x}$, which contains:
+\[
+\mathbi{x} = \begin{bmatrix}
+x_1 = x\\
+x_2 = x^2\\
+\vdots\\
+x_n = x^n\\
+x_{0} = 1 
+\end{bmatrix}
+\]
+We will see that the vector/matrix notations and expression above will remain the same. The only change is the dimensions:
+\begin{itemize}
+    \item $\mathbi{X}$ is a $m\times (n+1)$ matrix
+    \item $a$ is a $n+1$ by 1 vector.
+\end{itemize}
+The estimation to $a$ remains the same as:
+\[
+\mathbi{a} = \left( \mathbi{X}^T \mathbi{X} \right)^{-1} \mathbi{X} ^T \mathbi{y}
+\]
+
+
+
+With the knowledge above, consider a set of five measurements 
+\[
+\mathcal{D}1 = \{(x_i, y_i)\} = \{(1, 35.1), (2, 47.03), (3, 74.7), (4, 86.09), (5, 119.14)\}
+\]
+
+The underlying true physical (`ground-truth') process is $y = 10 + 20 x$. Herein, we are going to derive a predictive model that fits the measurements. Since we don’t know the model practically, we are trying to fit two models with different orders:
+\[
+y = f(x) = a_1 x + a_0
+\]
+and 
+\[
+y = g(x) = a_1 x + a_2 x^2 + a_0
+\]
+
+\textbf{1. Using Mathcad and perform the pseudo inverse to answer the following questions}
+
+\begin{itemize}
+\item Regarding the two model, construct the $\mathbi{X}$ matrices.
+
+\item Determine the linear coefficients based on the model $f(x)$.
+
+\item Determine the linear coefficients based on the model $g(x)$.
+
+
+\item  Plot the resulting empirical models $f(x)$ and $g(x)$, and the measured data points (scatter plots) in one figure.
+\end{itemize}
+
+
+
+\textbf{2. Now consider that you have a bad measurement for the pair $\{(x, y)\}$ }
+
+\[
+\mathcal{D}2 =  \{(x_i, y_i)\} = \{(1, 35.1),(2, 47.03),(3, 74.7),(4, 86.09),(5, 1200.0)\}
+\]
+Obviously, the fifth measurement goes wrong, which is called an ‘outlier’ in practice. 
+
+\begin{itemize}
+
+\item Repeat the process above, solve the coefficients $(a1, a2)$ and $(a1, a2, a3)$ for the empirical model $f(x)$ and $g(x)$ above, respectively, and plot the two models and the data points again.
+
+\item For such contaminated ('bad') data set, which model would you prefer ($f$ or $g$)?
+\end{itemize}
+
+
+
+
+
+
+\newpage
+
+
+\end{document}

@@ -1,0 +1,488 @@
+\documentclass[12pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath, amssymb, graphics, setspace}
+\usepackage{graphicx} \graphicspath{ {./figs/} }
+\usepackage{tcolorbox}
+\usepackage[framed,numbered,autolinebreaks,useliterate]{mcode}
+\newcommand{\mathsym}[1]{{}}
+\newcommand{\unicode}[1]{{}}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Overleaf Example},
+    pdfpagemode=FullScreen,
+    }
+
+\newcommand*{\I}{\imath} % imaginary unit i
+\def\bm#1{\textbf{\em #1}}
+
+\begin{document}
+\doublespacing	
+
+\title{Part 3: Select Topics on Linear Algebra\\ \large Topic 7: Decomposition: QR, Eigen, and SVD}
+\author{Dr. ZhiQiang Chen}
+\date{}
+\maketitle
+
+In this topic, we review and will learn a number of important matrix decomposition methods. In general layman words, matrix decomposition is a process that decomposes a matrix into a product of a few (often two or three) `nicer' matrices. By 'nicer', these matrices have special properties of different sorts. In practice, matrix decomposition is called matrix factoring too.
+
+\section{Review of Linear Independence and Matrix Rank} 
+Before we introduce these decompositions, we will review (or reinforce) a few critical concepts related to linear independence of vectors and matrices ranks, which are closely related to the decomposition methods later. The caveat is that these concepts are logically woven; it may take some effort to fully understand. When you review this topic, you may go to the next sections directly, and come back to Section 1.
+
+\subsection{Linear Independence} 
+In the past, we have established that given a square matrix $\bm{A}$ (in $\mathbb{R}^{n\times n}$) and a linear equation system $\bm{A} \bm{x} = \bm{b}$, if it can be solved using a Gauss elimination process with a unique solution, the following properties are equivalent (co-exist):
+
+\begin{itemize}
+
+    \item $\bm{A}^{-1}$ exists;
+    \item $\det(\bm{A}) \neq 0$
+    \item $\mathrm{Rank}(\bm{A}) = n$ or $\bm{A}$ has a full rank.
+    \item $\bm{A} = \bm{L} \bm{U}$ exists, and $\prod U_{i,i} \neq 0$ and $\prod L_{i,i} \neq 0$
+    \item The row or column vectors of $\bm{A}$, defined as $\bm{a}_i$'s, are linearly independent \footnote{For a square matrix, if the column vectors are linear independent, their row vectors are linear independent as well, i.e., the column rank = the rows rank = $n$}.
+    \item The null space of $\bm{A}^{-1}$ is only a zero vector. 
+\end{itemize}
+
+Although these properties are equivalent, the last property - independence for a set of vectors - is more fundamental, as we can define independence for a set of $n$ vectors $\bm{a}_i$'s ($\bm{a} \in \mathbb{R}^m$, and $n\neq m$). Lets review the definition of linear independence for a set of vectors.
+
+A set of vectors ${\bm{v}_1, \bm{v}_2, \dots, \bm{v}_n}$ is said to be linearly independent if no vector in the set can be expressed as a linear combination of the other vectors in the set. In other words, the following equation:
+
+\begin{equation}
+c_1 \bm{v}_1 + c_2 \bm{v}_2 + \dots + c_n \bm{v}_n = \bm{0}
+\end{equation}
+holds true if and only if all the scalar coefficients $c_1, c_2, \dots, c_n$ are zero.
+
+
+Given this definition, a derived property arises: given a set of $n$ vectors with a dimension of $m$, if we have $m < n$, then the vectors must be linearly dependent. This statement follows directly from the fact that the maximum number of linearly independent vectors in an $m$-dimensional vector space is $m$. This result is known as the `Pigeonhole Principle' applied to linear algebra.
+
+A deeper question is given a set of $n$ vectors with a dimension of $m$, how many vectors out of the $n$ vectors are linearly independent? We denote this number by $r$, and we call it the rank of the set of vectors. From the statement above, we know $r\leq m$. To determine $r$, we can place these vectors as row vectors in a matrix, we can conduct Gauss elimination as for a linear equation system (with the left-hand-side vector) $n-1$ times leading to the so-called row echelon form (REF). Then we count the number of non-zero row vectors in this form, which is the rank of the original vector sets. 
+
+\subsection{Matrix Rank}
+With this fundamental definition and properties above, suppose we have a matrix $\bm{A}$ in $\mathbb{R}^{m\times n}$. Certainly, the matrix can be viewed as that it has $m$ row vectors and $n$ vectors. Following the procedure above, one can perform Gauss elimination to determine the rank of $m$ row vectors in $\bm{A}$; and similarly, by transposing $\bm{A}$ then Gauss elimination, we can determine the rank of the column vectors. 
+
+Herein, we accept the matrix rank theorem, which states that the row rank and column rank of a matrix are equal. In this case, we have that a matrix rank, denoted by $r$, given $\bm{A}$ in $\mathbb{R}^{m\times n}$, has this property $r \leq \min(m, n)$. Namely, the rank of matrix is at most equal to the least number of the two matrix dimensions. 
+
+Now we have a critical question to answer: are the vectors in $\bm{A}$ linearly independent or linearly dependent? More gradually, what if the column and row vectors differ in terms of linear dependency? And, how are they related to the rank of the matrix? 
+
+Two situations about such a general matrix are summarized:
+\begin{enumerate}
+    \item If $r =  \min(m, n)$, the matrix has a full rank.
+    
+    - If $m < n$, then $r = m$, all row vectors are linear independent;
+    
+    - If $m > n$, then $r = n$, all column vectors are linear independent; this is an important case as in the formulation of most data fitting problem,  as the number of data points are greater than the number variables featuring $\bm{A} \bm{x} = \bm{b}$ or $\bm{X} \bm{a} = \bm{y}$. In this case, the linear system is so-called over-determined. 
+    
+    - If $m = n$, as a square matrix, all rows/columns are linearly independent.    
+    
+    \item  If $r < \min(m, n)$, then neither the row or column vectors are linearly independent (both are linearly dependent). 
+\end{enumerate}
+
+\subsection{Decomposition Methods}
+We have studied the LU decomposition, which is for square matrices. In this topic, we will go through three other decomposition methods. Here we have a quick summary. 
+\begin{enumerate}
+    \item LU decomposition. As learned before, the matrix $\bm{A}$ needs to be a square matrix. The matrix can be full-rank or singular (i.e., $\det(\bm{A}) = 0$).  
+    \item Eigen-decomposition. In this case, the matrix $\bm{A}$ needs to be a square matrix; and its (row or column) vectors need to be linear independent ($\det(\bm{A}) \neq 0$).
+    
+    \item QR decomposition. In this case, the matrix  $\bm{A}$ is a rectangular matrix with linear independent column vectors (which implies that, $m\geq n$, and $\bm{A}$ is full-rank with $r = n$).
+    
+    \item SV decomposition (SVD). In this case, the matrix $\bm{A}$ is a general matrix in $\mathbb{R}^{m\times n}$, and the matrix can be full-rank or singular \footnote{As a matter of fact, SVD is an approach to identify how many non-zero singular values. The number of non-zero singular values is identical to the rank of the matrix $r$. Please be aware of using `singular' in the two contexts.}.  
+\end{enumerate}
+
+\section{Eigen-decomposition}
+Recall we have studied the eigen-value problem Part 1 Topic 3, which is about to solve the basis vectors $\bm{v}$ and the characteristic values $\lambda$'s given the following formulation:
+\[
+\bm{A} \ \bm{v} = \lambda \bm{v}
+\]
+where $\bm{A}$ is a square matrix.
+
+Given  $\bm{A}$ above, it will yield $n$ linearly independent eigenvectors $\bm{v}_1, \bm{v}_2, \dots, \bm{v}_n$ with corresponding eigenvalues $\lambda_1, \lambda_2, \dots, \lambda_n$. We can follow the following steps to construct the Eigen-decomposition. 
+\begin{itemize}
+
+    \item Construct the matrix $\bm{Q}$ by placing the eigenvectors as its columns: 
+    \[
+    \bm{Q} = [\bm{v}_1, \bm{v}_2, \dots, \bm{v}_n]
+    \]
+
+    \item Construct the diagonal matrix $\pmb{\Lambda}$ with the eigenvalues along its diagonal: 
+    \[
+    \pmb{\Lambda} = \mathrm{diag}(\lambda_1, \lambda_2, \cdots, \lambda_n)
+    \]
+
+    \item  Since $\bm{A}$ has $n$ linearly independent eigenvectors, $\bm{Q}$ is invertible. For each eigenvector $\bm{v}_i$, we have $\bm{A} \bm{v}_i = \lambda_i \bm{v}_i$.
+
+By iterating with $i$ and place them together, we have
+\[
+\bm{A} \bm{Q} = \bm{Q} \pmb{\Lambda} 
+\]
+
+Right-multiple at $\bm{Q}^{-1}$ both sides, we can write:
+\begin{equation}
+\bm{A} = \bm{Q} \pmb{\Lambda} \bm{Q}^{-1}
+\end{equation}
+which is the eigen-decomposition given a square matrix.
+\end{itemize}
+
+Now we can tell the limitation of eigen-decomposition. The matrix $\bm{A}$ has to be a square matrix and its vectors are independent; if not independent, $\bm{Q}$ is then not invertible. Specifically noted that if $A$ is symmetric (self-adjoint), the eigen vectors are more than independent but orthogonal ($<\bm{v}_i, \bm{v}_j>=0$ when $i\neq j$) and all $\lambda$'s are real (no complex eigenvalues).
+
+\section{QR Decomposition}
+
+\subsection{Definition}
+QR decomposition is a method to decompose a given matrix $\bm{A} \in \mathbb{R}^{m \times n}$ into the product of an orthogonal matrix $\bm{Q} \in \mathbb{R}^{m \times m}$ and an upper triangular matrix $\bm{R} \in \mathbb{R}^{m \times n}$, such that:
+
+\begin{equation}
+\bm{A} = \bm{Q} \bm{R}
+\end{equation}
+where the orthogonal matrix $\bm{Q}$ has the property that $\bm{Q}^T \bm{Q} = \bm{Q} \bm{Q}^T = \bm{I}$, where $\bm{I}$ is the identity matrix. The upper triangular matrix $\bm{R}$ has all its elements below the main diagonal equal to zero.
+
+For a matrix $\bm{A}$ to be QR factorizable, it must satisfy certain conditions. Specifically, the matrix  $\bm{A}$ must a have full column rank, which means that the columns of $\bm{A}$ are linearly independent; further it implies $m \geq n$.
+
+\subsection{Gram-Schmidt Method}
+The Gram-Schmidt process is a method for constructing an orthonormal basis for a given set of independent vectors. We can use the Gram-Schmidt process to perform QR decomposition for the column vectors of a given matrix $\bm{A} \in \mathbb{R}^{m \times n}$, which are linearly independent (hence $m \geq n$ must holds; if not, can transpose $\bm{A}$, and conduct QR for $\bm{A}^T$.).
+
+Denote that $\bm{a}_1, \bm{a}_2, \dots, \bm{a}_n$ be the columns of matrix $\bm{A}$, and we aim to obtain $\bm{q}_1, \bm{q}_2, \dots, \bm{q}_n$ as the orthonormal vectors (each $\bm{q}$ is $m \times 1$):
+
+\begin{enumerate}
+
+\item  Compute $\bm{q}_1 = \frac{\bm{a}_1}{|\bm{a}_1|}$.
+
+\item  For $i = 2, \dots, n$, repeat the following steps:
+
+i. Compute the orthogonal projection of $\bm{a}_i$ onto the subspace spanned by $\bm{q}_1, \bm{q}_2, \dots, \bm{q}_{i-1}$:
+
+  \begin{equation}
+  \bm{p} = \sum_{j=1}^{i-1} (\bm{a}_i \cdot \bm{q}_j) \bm{q}_j
+  \end{equation}
+  
+
+ii. Compute the orthogonal vector $\bm{v}_i$
+
+  \begin{equation}
+  \bm{v}_i = \bm{a}_i - \bm{p}
+  \end{equation}
+at which one can prove that $\bm{v}_i \perp$ all $\bm{q}_{j}$'s ($j = 1, \cdots, i-1$).
+
+iii. Normalize $\bm{v}_i$ to obtain $\bm{q}_i$:
+  \begin{equation}
+  \bm{q}_i = \frac{\bm{v}_i}{\|\bm{v}_i\|}
+  \end{equation}
+
+\item Then, form the orthogonal matrix $\bm{Q}$ using the orthonormal vectors above:
+
+\begin{equation}
+\bm{Q} = [\bm{q}_1, \bm{q}_2, \dots, \bm{q}_n]
+\end{equation}
+
+\item Compute the upper triangular matrix $\bm{R}$:
+
+\begin{equation}
+\bm{R}_{ij} = 
+\begin{cases}
+\bm{q}_i \cdot \bm{a}_j & \text{for } i \le j \\
+0 & \text{for } i > j
+\end{cases}
+\end{equation}
+
+Now, we have decomposed the matrix $\bm{A}$ into the product of an orthogonal matrix $\bm{Q}$ and an upper triangular matrix $\bm{R}$:
+
+\begin{equation}
+\bm{A} = \bm{Q} \bm{R}
+\end{equation}
+
+
+\end{enumerate}
+
+
+Note that the Gram-Schmidt process can be numerically unstable for certain matrices, and alternative methods such as using the Householder reflections or Givens rotations methods. These methods are generally numerically stable and efficient.
+    
+\subsection{Application}
+QR decomposition a widely used technique in numerical linear algebra. The following provides a few application cases:
+\begin{itemize}
+
+    \item Solving linear least squares problems: Given an over-determined (i.e., more equations than the variables in $A x = b$) system of linear equations $\bm{A} \bm{x} = \bm{b}$, where $\bm{A} \in \mathbb{R}^{m \times n}$ with $m > n$, QR decomposition can be used to find the least squares solution $\bm{x}$ that minimizes the residual as a square L2 norm $\|\bm{A} \bm{x} - \bm{b} \|_2$.
+   
+    \item Computing the eigenvalues and eigenvectors of a matrix: QR decomposition can be used iteratively in the QR algorithm to compute the eigenvalues and eigenvectors of a square matrix.
+
+    \item Matrix inversion: QR decomposition can be used to compute the inverse of a square matrix (if it exists) by solving a series of linear systems with $\bm{Q}$ and $\bm{R}$.
+\end{itemize}
+
+
+
+\section{SV Decomposition}
+
+In linear algebra, the singular value decomposition (SVD) is a factorization of a real or complex matrix of any type. It generalizes the eigen-decomposition of a square and symmetric matrix with an orthogonal eigen basis vectors to an arbitrary rectangular matrix $\bm{A}$ of $m \times n$. SVD decomposes a matrix into three matrices, providing a convenient representation of the original matrix. 
+
+As stated above, for SVD, there is no condition regarding the linear independence in the vectors of the given matrix $\bm{A}$. We introduce $r$ as the matrix rank of $\bm{A}$, $r \leq \min(m, n)$, which is also the number of the singular values of $\bm{A}$.
+
+\subsection{Definition}
+The SVD of a matrix $\bm{A} \in \mathbb{R}^{m \times n}$ is given by:
+
+\begin{equation}
+\bm{A} = \bm{U} \pmb{\Sigma} \bm{V}^T
+\label{part03topic09eq01}
+\end{equation}
+where $\bm{U} \in \mathbb{R}^{m \times m}$ and $\bm{V} \in \mathbb{R}^{n \times n}$ are orthonormal matrices, representing the left and right singular vectors, respectively. $\pmb{\Sigma} \in \mathbb{R}^{m \times n}$ is a  rectangular diagonal matrix containing the singular values $\sigma_i \Sigma_{i, i}$ of $\bm{A}$ on its diagonal, sorted in decreasing order ($i = 1, 2, \cdots, r) $. The columns of $\bm{U}$ and $\bm{V}$ are orthonormal, meaning that $\bm{U}^T \bm{U} = \bm{I}$ and $\bm{V}^T \bm{V} = \bm{I}$.
+
+
+\subsection{Geometric Interpretation}
+The geometric interpretation of SVD can be described in terms of linear transformations. Given a matrix $\bm{A} \in \mathbb{R}^{m \times n}$, it can be thought of as a linear transformation from $\mathbb{R}^n$ to $\mathbb{R}^m$. The SVD of $\bm{A}$ corresponds to decomposing this transformation into three simpler transformations: a rotation (if the determinant of $\bm{U}$ is 1) or reflection (if the determinant of $\bm{U}$ is -1), a scaling (depending on $\pmb{\Sigma}$), and another rotation or reflection (depending on $\bm{V}$).
+
+\subsection{Formulation}
+As introduced earlier, SVD is extended based on an eigen-value decomposition problem. To proceed, given a matrix $\bm{A} \in \mathbb{R}^{m \times n}$ ($m \geq n$), we can establish the connection between its eigenvalue decomposition and SVD.
+
+First, we define $\bm{A}^T \bm{A}$, which is a symmetric, positive semi-definite $n\times n$ matrix. Then we conduct eigen-decomposition as described above: 
+\begin{equation}
+\bm{A}^T \bm{A} = \bm{V}' \pmb{\Lambda} \bm{V}'^T
+\label{part03topic09eq11}
+\end{equation}
+where $\bm{V}'$ is an orthonormal matrix containing the eigenvectors of $\bm{A}^T \bm{A}$ as its columns, and $\pmb{\Lambda}$ is a diagonal matrix with the eigenvalues of $\bm{A}^T \bm{A}$ on its diagonal.
+
+Now, by accepting the form of the SVD of $\bm{A}$ in Eq.~\ref{part03topic09eq01}, we have
+\begin{equation}
+\bm{A} = \bm{U} \pmb{\Sigma} \bm{V}^T
+\end{equation}
+
+By multiplying both sides of the equation by $\bm{A}^T$, we get:
+
+\begin{equation}
+\bm{A}^T \bm{A} = (\bm{U} \pmb{\Sigma} \bm{V}^T)^T (\bm{U} \pmb{\Sigma} \bm{V}^T) = \bm{V} \pmb{\Sigma}^2 \bm{V}^T
+\label{part03topic09eq13}
+\end{equation}
+where we adopt the assumed properties that $\bm{U}$ and $\bm{V}$ are orthonormal and $\pmb{\Sigma}$ is a rectangular diagonal matrix. Note since $\pmb{\Sigma}$ is a diagonal matrix, $\pmb{\Sigma}^2$  = $\pmb{\Sigma}^T \pmb{\Sigma}$, a $n\times n$ matrix.
+
+Comparing Eq.~\ref{part03topic09eq11} and Eq.~\ref{part03topic09eq13}, we can see that the diagonal elements of $\pmb{\Sigma}^2$ correspond to the eigenvalues of $\bm{A}^T \bm{A}$. Without proving this, we state that the rank of $\bm{A}$ is the same as $\bm{A}^T \bm{A}$, and the matrix $\bm{A}^T \bm{A}$ has only $r$ non-zero eigen values out of $n$ real Eigen values. In addition, the columns of $\bm{V}$ are the same as in $\bm{V}'$, the eigenvectors of $\bm{A}^T \bm{A}$. 
+
+Similarly, if we will use $\bm{A} \bm{A}^T$, we have:
+\begin{equation}
+\bm{A} \bm{A}^T = \bm{U}' \pmb{\Lambda} \bm{U}'^T
+\end{equation}
+\begin{equation}
+\bm{A} \bm{A}^T = (\bm{U} \pmb{\Sigma} \bm{V}^T) (\bm{U} \pmb{\Sigma} \bm{V}^T)^T = \bm{U} \pmb{\Sigma}^2 \bm{U}^T
+\end{equation}
+
+The diagonal elements of $\pmb{\Sigma}^2$ correspond to the eigenvalues of $\bm{A} \bm{A}^T$, which has $r$ non-zero eigen values or $m$ real eigen values. See Appendix A, a proof is provided for that $\bm{A} \bm{A}^T$ and $\bm{A}^T \bm{A}$ share the same $r$ number of non-zero positive eigen values. 
+
+The columns of $\bm{U}$ are the eigenvectors of $\bm{A} \bm{A}^T$. This establishes the connection between SVD and the eigenvalue decomposition of $\bm{A} \bm{A}^T$.
+
+In summary, the SVD of a square matrix $\bm{A}$ written as
+\[
+\bm{A} = \bm{U} \pmb{\Sigma} \bm{V}^T
+\]
+is related to the eigenvalue decomposition of $\bm{A}^T \bm{A}$ and $\bm{A} \bm{A}^T$. 
+\begin{itemize}
+
+    \item The singular values in the diagonal matrix $\pmb{\Sigma}$ are the square roots of the non-negative eigenvalues of $\bm{A}^T \bm{A}$ or $\bm{A} \bm{A}^T$. 
+
+    \item The left and right singular vectors in $\bm{U}$ and $\bm{V}$ are the orthonormal eigenvectors of $\bm{A} \bm{A}^T$ and $\bm{A}^T \bm{A}$, respectively.
+
+\end{itemize}
+
+
+\subsection{Compact Form of SVD}
+If the matrix rank or the number of non-zero singular values $r$ is less than $m$ or $n$, we can adopt the compact form of SVD. In other words, we can write:
+
+$$
+U' = U[:,1:r]\ 
+\Sigma' = \Sigma[1:r,1:r]\ 
+V' = V^T[:,1:r]
+$$
+where $U[:,1:r]$ denotes the first r columns of $U$, $\Sigma[1:r,1:r]$ denotes the upper-left n-by-n submatrix of $\Sigma$, and $V^T[:,1:r]$ denotes the first n rows of $V^T$.
+
+In this case,
+\[
+\bm{A} = \bm{U}' \pmb{\Sigma}' \bm{V}'^T
+\]
+This compact form of the SVD is called the compact SVD, and it has the advantage of using fewer storage and computational resources than the full SVD. Since the rank of A is at most r, the compact SVD captures all the important information about the matrix A.
+
+\subsection{Simple Example}
+
+Consider the following matrix $\bm{A}$:
+
+\[
+\bm{A} = 
+\begin{bmatrix}
+3 & 2 & 2 \\
+2 & 3 & -2
+\end{bmatrix}
+\]
+which is a $2\times 3$ matrix.
+
+
+To compute its SVD matrices, we define $\bm{A} \bm{A}^T$ and  $\bm{A}^T \bm{A}$, then conduct eigen-value analysis.
+
+We have:
+\[
+\bm{A} \bm{A}^T = \begin{bmatrix}
+17 &10\\
+10 & 17
+\end{bmatrix}
+\]
+\[
+\bm{A}^T \bm{A} = \begin{bmatrix}
+17 &10 & 0\\
+10 & 17 & -10\\
+0 & -10 & 8
+\end{bmatrix}
+\]
+
+Using a numerical or symbolic linear package for eigen-value analysis, we then have:
+\[
+\bm{U} =
+\begin{bmatrix}
+\frac{1}{\sqrt{2}} & \frac{1}{
+\sqrt{2}} \\
+\frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{2}}
+\end{bmatrix}
+\]
+\[
+\pmb{\Sigma} =
+\begin{bmatrix}
+5 & 0 & 0 \\
+0 & 3 & 0
+\end{bmatrix}
+\]
+
+\[
+\bm{V}^T =
+\begin{bmatrix}
+\frac{2}{\sqrt{6}} & \frac{1}{\sqrt{6}} & -\frac{1}{\sqrt{6}} \\
+-\frac{1}{\sqrt{3}} & \frac{2}{\sqrt{3}} & \frac{1}{\sqrt{3}} \\
+-\frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}} & \frac{2}{\sqrt{2}}
+\end{bmatrix}
+\]
+
+We can verify that the SVD of $\bm{A}$ by multiplying the SVD matrices:
+\[
+\bm{A} = \bm{U} \pmb{\Sigma} \bm{V}^T
+\]
+
+In practice, SVD is often used to analyze large-scale datasets and solve complex problems by exploiting the underlying structure of the data.
+
+We will have a homework problem by using Mathcad to test the results above.
+
+
+\section{Applications of SVD}
+SVD is a powerful linear algebra technique with numerous applications in fields such as engineering and computer sciences (control, dynamics, data compression, image processing, machine learning, and more). 
+
+\subsection{Solving a Linear Equation System}
+
+Given a linear equation system $\bm{A} \bm{x} = \bm{b}$, where $\bm{A} \in \mathbb{R}^{m \times n}$, $\bm{x} \in \mathbb{R}^n$, and $\bm{b} \in \mathbb{R}^m$, we can use the SVD to find a solution. The SVD of $\bm{A}$ is given by $\bm{A} = \bm{U} \pmb{\Sigma} \bm{V}^T$. To find $\bm{x}$, we compute:
+
+\begin{equation}
+\bm{x} = \bm{V} \pmb{\Sigma}^{-1} \bm{U}^T \bm{b}
+\end{equation}
+
+Note that this solution only exists if the system is consistent (unique solution exists). If the system is inconsistent, this approach will provide a least-squares solution. 
+
+In other words, the SVD-based approach provided a unified process for solving a linear equation system.
+
+\subsection{Solving Least Squares Problem and Pseudo Inverse}
+
+The SVD can be used to compute the Moore-Penrose pseudo inverse $\bm{A}^+$ of a rectangular matrix $\bm{A}$, which can be used to solve the least-squares problem: $\min_{\bm{x}} \| \bm{A} \bm{x} - \bm{b} \|_2$. Given the SVD $\bm{A} = \bm{U} \pmb{\Sigma} \bm{V}^T$, the pseudo inverse is given by:
+
+\begin{equation}
+\bm{A}^+ = \bm{V} \pmb{\Sigma}^+ \bm{U}^T
+\end{equation}
+
+Here, $\pmb{\Sigma}^+ \in \mathbb{R}^{n \times m}$ is obtained from $\pmb{\Sigma}$ by taking the reciprocal of its non-zero diagonal entries and transposing the resulting matrix. The least-squares solution is then given by:
+
+\begin{equation}
+\bm{x}_{\text{LS}} = \bm{A}^+ \bm{b}
+\end{equation}
+
+\subsection{Applications in Practice}
+
+The SVD has numerous applications in various fields, just to mention a fwe:
+
+\begin{itemize}
+\item \textbf{System control, identification, and structural health monitoring:} SVD is widely used in control theory for model reduction and robust control design, as well as the computation of the system Gramians and Hankel singular values.
+
+More related to Civil Engineering, system identification is the process of estimating a mathematical model of a dynamic system using observed input and output data. Structural health monitoring (SHM) is the process of evaluating the condition of a structure (e.g., buildings, bridges, and aircraft) to detect damage, assess its severity, and predict its remaining service life. In these two practices, SVD can be applied in system identification through subspace identification methods. These methods involve estimating the system's state matrices and using them to reconstruct the input-output relationship. In SHM, SVD is a useful tool for SHM as it helps to extract essential features from the collected data (e.g., vibration signals, strain measurements) and to identify potential damage in the structure.
+
+
+\item \textbf{Machine learning:} In machine learning, SVD is used for dimensionality reduction, data compression, and feature extraction. It is the basis for Principal Component Analysis (PCA) and Latent Semantic Analysis (LSA).
+
+\item \textbf{Signal and image processing:} SVD is used in signal processing for noise reduction, data compression, and system identification. It can also be used to improve the numerical stability of certain algorithms and filter designs.
+
+In image processing, SVD is used for image compression, denoising, and feature extraction. By representing images as matrices, the SVD can be applied to separate the most relevant features from the noise, providing a compact representation of the image data.
+
+\end{itemize}
+
+In summary, Singular Value Decomposition is a versatile and powerful tool with numerous applications across various domains, making it an essential technique in the toolbox of researchers and practitioners alike.
+
+
+\begin{comment}
+\section{Basicness of Numerical Matrix Decomposition}
+To this end, we have learned several basic decomposition, and from the presentation above, we can see that they are related. For example, QR, SVD, and LU decomposition can be used to solve linear equation system, where LU is only square linear system. How are they numerically implemented? Which one is the most basic one, such that other implmentations are built atop the basic one? To answer this, we need to know to histoically legacy and widely adopted numerical computing libraries today: BLAS and LAPACK.
+
+
+BLAS (Basic Linear Algebra Subprograms) and LAPACK (Linear Algebra PACKage) are widely used libraries for performing basic linear algebra operations and solving linear algebra problems. These libraries have different levels of operations that cater to different types of matrix decompositions and linear algebra operations. BLAS focuses mainly on lower-level matrix and vector operations, such as matrix-matrix multiplication, matrix-vector multiplication, and vector-vector operations. Higher-level decompositions and linear algebra problems are primarily implemented in LAPACK, which builds upon the low-level operations provided by BLAS.
+
+
+Regarding the relative "basicness" of the decompositions in this topic, here is a summary based on the implementation in BlAS and LAPACK.
+
+\begin{itemize}
+
+    \item LU decomposition: LU decomposition is one of the most basic matrix decompositions, used to solve linear systems of equations. It is implemented in LAPACK using the routines with the prefix GETRF (for general matrices) or POTRF (for positive definite matrices).
+
+    \item QR decomposition: QR decomposition is more advanced than LU decomposition, but still a fundamental decomposition in linear algebra. QR decomposition is implemented in LAPACK using routines with the prefix GEQRF (for general matrices), ORGQR (for constructing the orthogonal matrix Q), and UNGQR (for complex matrices).
+
+    \item Eigenvalue decomposition: Eigenvalue decomposition is also a fundamental operation in linear algebra. LAPACK provides routines for symmetric and non-symmetric eigenvalue problems, such as SYEV (for symmetric matrices) and GEEV (for non-symmetric matrices).
+
+    \item Singular Value Decomposition (SVD): SVD is more advanced and computationally intensive compared to the previously mentioned decompositions. SVD is implemented in LAPACK using the routines with the prefix GESVD (for general matrices) and GESDD (for the divide-and-conquer algorithm).
+
+    \item In terms of basicness, the order from most basic to more advanced is: LU decomposition, QR decomposition, Eigenvalue decomposition, and Singular Value Decomposition.
+
+\end{itemize}
+
+\end{comment}
+
+\section{Appendix A}
+Given a real matrix $\bm{A} \in \mathbb{R}^{m \times n}$, we can consider two new matrices: $\bm{A}^T\bm{A} \in \mathbb{R}^{n \times n}$ and $\bm{A}\bm{A}^T \in \mathbb{R}^{m \times m}$. Both of these matrices are symmetric and square.
+
+Eigenvalues of $\bm{A}^T\bm{A}$:
+Since $\bm{A}^T\bm{A}$ is a symmetric matrix, its eigenvalues are real. Let $\lambda_i$ be an eigenvalue of $\bm{A}^T\bm{A}$, and $\bm{x}_i$ be the corresponding eigenvector. Then, we have:
+
+\begin{equation}
+\bm{A}^T\bm{A}\bm{x}_i = \lambda_i\bm{x}_i
+\end{equation}
+
+Note that the eigenvalues of $\bm{A}^T\bm{A}$ are non-negative. This is because for any vector $\bm{x}$, the following holds:
+
+\begin{equation}
+\bm{x}^T\bm{A}^T\bm{A}\bm{x} = (\bm{A}\bm{x})^T(\bm{A}\bm{x}) \geq 0
+\end{equation}
+
+Eigenvalues of $\bm{A}\bm{A}^T$:
+Similarly, since $\bm{A}\bm{A}^T$ is a symmetric matrix, its eigenvalues are also real. Let $\mu_i$ be an eigenvalue of $\bm{A}\bm{A}^T$, and $\bm{y}_i$ be the corresponding eigenvector. Then, we have:
+
+\begin{equation}
+\bm{A}\bm{A}^T\bm{y}_i = \mu_i\bm{y}_i
+\end{equation}
+
+Again, the eigenvalues of $\bm{A}\bm{A}^T$ are non-negative, as for any vector $\bm{y}$:
+
+\begin{equation}
+\bm{y}^T\bm{A}\bm{A}^T\bm{y} = (\bm{A}^T\bm{y})^T(\bm{A}^T\bm{y}) \geq 0
+\end{equation}
+
+Now, let's connect these eigenvalues to the singular values of $\bm{A}$. The singular values of $\bm{A}$ are the square roots of the non-negative eigenvalues of both $\bm{A}^T\bm{A}$ and $\bm{A}\bm{A}^T$. In other words, if $\sigma_i$ is a singular value of $\bm{A}$, then $\sigma_i^2$ is an eigenvalue of both $\bm{A}^T\bm{A}$ and $\bm{A}\bm{A}^T$. Note that there will be $r$ non-zero singular values, where $r$ is the rank of $\bm{A}$.
+
+
+
+
+
+
+
+
+\end{document}
+
+
+
+
+
+
+

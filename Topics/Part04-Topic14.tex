@@ -1,0 +1,412 @@
+\documentclass[12pt]{article}
+ 
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath, amssymb, graphics, setspace}
+\usepackage{graphicx} \graphicspath{ {./figs/} }
+\usepackage{tcolorbox}
+\usepackage{bm}
+\usepackage[framed,numbered,autolinebreaks,useliterate]{mcode}
+\newcommand{\mathsym}[1]{{}}
+\newcommand{\unicode}[1]{{}}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Overleaf Example},
+    pdfpagemode=FullScreen,
+    }
+
+\newcommand*{\I}{\imath} % imaginary unit i
+\def\mathbi#1{\textbf{\em #1}}
+
+\begin{document}
+\doublespacing	
+
+\title{Part 4: Probability and Statistical Estimation \\ \large Topic 14: Statistical Methods}
+\author{Dr. ZhiQiang Chen}
+\date{}
+\maketitle
+
+
+\section{Statistical Methods}
+In this lecture, we will discuss two common methods in statistical analysis for parameter estimation. 
+
+
+\begin{itemize}
+    \item Moment method. The moment method is a technique used to estimate the parameters of a statistical model by equating the theoretical moments of the model to the corresponding sample moments. 
+    \item Maximum likelihood estimation (MLE) method. MLE is an important method for estimating the parameters of a probability distribution given a sample of data. 
+\end{itemize}
+
+\section{Method of Moments}
+
+The moment method is a technique used to estimate the parameters of a statistical model by equating the theoretical moments of the model to the corresponding sample moments. The theoretical moments are functions of the model parameters, while the sample moments are calculated from the data. By solving these equations simultaneously, we can obtain estimates of the parameters.
+
+Let's consider a random variable $X$ with probability density function $f(x;\theta)$, where $\theta$ is a vector of unknown parameters. The $k$th moment of $X$ is defined as $E(X^k)$, where $E$ is the expected value operator. The first moment of $X$ is simply the mean, $\mu$, and the second moment is the variance, $\sigma^2$.
+
+Suppose we have a sample of $n$ independent and identically distributed observations from the distribution of $X$. We can calculate the sample moments as follows:
+
+The first sample moment, denoted by $\bar{y}$, is the sample mean: 
+\begin{equation}
+\bar{y} = \frac{1}{n} \sum_{i=1}^n x_i
+\end{equation}
+
+The second sample moment, denoted by $s^2$, is the sample variance: 
+\begin{equation}
+s^2 = \frac{1}{n-1} \sum_{i=1}^n (x_i-\bar{y})^2 
+\end{equation}
+
+We aim to estimate the parameters $\theta$ of the distribution of $X$ using the sample moments. To do this, we equate the theoretical moments to the corresponding sample moments:
+
+Equating the first theoretical moment to the first sample moment gives us: $E(X) = \bar{y}$, which can be rearranged to give an estimate of the mean: $\hat{\theta}_1 = \bar{y}$.
+Equating the second theoretical moment to the second sample moment gives us: $E(X^2) - (E(X))^2 = s^2$, which can be rearranged to give an estimate of the variance: $\hat{\theta}_2 = s^2 + \bar{y}^2$.
+We have now obtained estimates of the parameters $\theta$ using the moment method. These estimates are unbiased and consistent under certain assumptions about the distribution of $X$.
+
+The moment method can be extended to estimate higher moments and more complex models. However, the method may not work well if the moments do not exist or are difficult to calculate. In such cases, other methods such as the maximum likelihood method or the method of moments may be more appropriate.
+
+Nonetheless, the method of moments has a unique advantage when estimating the variance. Note that in estimating $s^2$ above, the estimation is conducted by dividing by $n-1$, not $n$. This correction accounts for the fact that the sample variance tends to underestimate the population variance, especially for small sample sizes. By dividing by (n-1) instead of n, we are accounting for the loss of one degree of freedom in estimating the sample mean, which helps to reduce the bias in the estimator.
+
+
+\subsection{Example} 
+Suppose we have a sample dataset of 10 observations from a normal distribution with unknown mean and variance. The sample data are:
+\[
+\{ x_i\} = \{5.6, 6.7, 5.9, 7.3, 6.1, 5.2, 6.8, 7.1, 5.9, 6.3\}
+\]
+Estimate the sample mean and variance using the method of moments.
+
+
+First, we need to calculate the first and second sample moments of the dataset. The first sample moment is simply the sample mean, which is given by:
+
+\begin{equation}
+\hat{\mu} = \frac{1}{n}\sum_{i=1}^{n} x_i
+\end{equation}
+
+where $n$ is the sample size and $x_i$ are the individual data points. Plugging in the values from the given data set, we get:
+
+\begin{equation}
+\hat{\mu} = \frac{1}{10}(5.6 + 6.7 + 5.9 + 7.3 + 6.1 + 5.2 + 6.8 + 7.1 + 5.9 + 6.3) = 6.15
+\end{equation}
+
+So the sample mean is $\hat{\mu} = 6.15$.
+
+Next, we need to calculate the second sample moment, which is the sample variance. The sample variance is given by:
+
+\begin{equation}
+\hat{\sigma}^2 = \frac{1}{n}\sum_{i=1}^{n} (x_i - \hat{\mu})^2
+\end{equation}
+
+where $\hat{\mu}$ is the sample mean. Plugging in the values from the given data set, we get:
+
+\begin{align*}
+\hat{\sigma}^2 & = \frac{1}{10} (5.6 - 6.15)^2 + \cdots \\
+& +(6.7 - 6.15)^2 + (5.9 - 6.15)^2 + (7.3 - 6.15)^2 + \cdots\\
+&+ (6.1 - 6.15)^2 + (5.2 - 6.15)^2 + (6.8 - 6.15)^2 + (7.1 - 6.15)^2 + \cdots \\
+&+ (5.9 - 6.15)^2 + (6.3 - 6.15)^2  \\
+& = 0.3525
+\end{align*}
+
+So the sample variance is $\hat{\sigma}^2 = 0.3525$. 
+
+\subsection{Relation to the Law of Large Numbers and Central Limit Theorem}
+
+The consistency of the method of moments rests on the Law of Large Numbers (LLN).  In particular, for i.i.d.\ observations \(X_1,\dots,X_n\) with mean \(\mu\), the Strong LLN states
+\[
+\bar{X} = \frac{1}{n}\sum_{i=1}^n X_i 
+\;\xrightarrow{\text{a.s.}}\; \mu
+\quad(n\to\infty),
+\]
+and more generally each sample moment of the $k$ order:
+
+\[
+\tfrac{1}{n}\sum_i X_i^k \to E[X^k]
+\]
+holds almost surely.  Equating these sample moments to their theoretical counterparts yields estimators that converge to the true parameters.
+
+Moreover, the Central Limit Theorem (CLT) gives the asymptotic distribution of these sample moments.  For the first moment or the sample mean above:
+\[
+\sqrt{n}\,\bigl(\bar{X}-\mu\bigr)
+\;\xrightarrow{d}\;
+\mathcal{N}\bigl(0,\sigma^2\bigr),
+\]
+where \(\sigma^2=Var(X)\).  Hence for large \(n\), 
+\[
+\bar{X}\approx \mathcal{N}\!\bigl(\mu,\;\sigma^2/n\bigr).
+\]
+This approximate normality underlies confidence‐interval and hypothesis‐testing procedures based on the method of moments.
+
+If under the exact assumption \(X_i\sim\mathcal{N}(\mu,\sigma^2)\), the sample mean is exactly
+\[
+\bar{X}\;\sim\;\mathcal{N}\!\bigl(\mu,\;\sigma^2/n\bigr)
+\]
+for any finite \(n\).  More generally, by the CLT, \(\bar X\) is approximately normal for large \(n\) regardless of the parent distribution, with mean \(\mu\) and variance \(\sigma^2/n\).
+
+
+\section{MLE for Distribution Fitting}
+
+Maximum likelihood estimation (MLE) is a popular method used to estimate the parameters of a statistical model. The basic idea of MLE is to find the values of the parameters that maximize the likelihood function, which is the probability of observing the sample data given the parameter values.
+
+The basic assumption about the data is that the data points are independent and identically distributed, the so-called i.i.d. assumption. It is a fundamental assumption made when analyzing data using statistical methods. Specifically,
+
+\begin{itemize}
+    \item Independent means that the measurements or observations are not influenced by each other, and that the outcome of one measurement or observation does not affect the outcome of any other measurement or observation.
+
+    \item Identically distributed means that the measurements or observations come from the same probability distribution, with the same parameters, and that the distribution does not change over time or across different groups.
+\end{itemize}
+
+
+
+
+\subsection{General Formulation}
+Let's consider a general statistical model with unknown parameters $\theta$. The model can be a probability distribution directly, denoted by $f(x|\bm{\theta})$, where $\theta$ includes the distribution parameters (e.g., mean or variance); or the statistical model is defined based on a general mathematical model which depends on the probability distribution of one model parameter \footnote{For example, one can formulate a model $y = a_1 x + a_0 + \epsilon$, where a set of data points $(x,y)$ are observed, and a zero-mean unit-variance distribution is assumed for $\epsilon$. In this case, the model is $f(\epsilon|(a_0, a_1)$.}.
+
+Suppose we have a sample of $n$ independent and identically distributed (i.i.d.) observations from a general model: $x_1, x_2, ..., x_n$. The joint probability density function (pdf) of the sample is denoted by $f(x_1,x_2,...,x_n;\bm{\theta})$.
+
+The basic idea of MLE is to find the values of the parameters that maximize the likelihood function. The likelihood function is the probability of observing the sample data given the values of the unknown parameters, viewed as a function of the parameters. In other words, the likelihood function specifies how likely the observed data are under different possible parameter values.
+
+We must note that the likelihood function does not necessarily satisfy the axioms of a probability distribution, such as non-negativity, normalization, and additivity. Specifically, the likelihood function can take on values greater than 1, and it does not necessarily integrate to 1 over the parameter space.
+
+
+The likelihood function is defined as the joint PDF of the sample data, viewed as a function of the parameters. By taking the i.i.d assumption, we have
+
+\begin{align}
+L(\bm{\theta}|x_1,x_2,...,x_n) & = f(x_1,x_2,...,x_n;\bm{\theta}) \\
+& = \prod_{i = 1}^{n} f(x_i;\bm{\theta})
+\end{align}
+
+Log-likelihood is often adopted when considering product operation. The log-likelihood function is a concave function of the parameters, whereas the likelihood function is a product of potentially many terms, which can be difficult to work with algebraically.
+
+\begin{align}
+LL(\bm{\theta}|x_1,x_2,...,x_n) & =  \ln \left( \prod_{i = 1}^{n} f(x_i;\bm{\theta}) \right) \\
+ & = \sum_{i = 1}^{n} f(x_i;\bm{\theta})
+\end{align}
+
+
+To find the MLEs of the parameters, we seek the values of $\bm{\theta}$ that maximize the likelihood function. This can be done by taking the derivative of the log-likelihood function with respect to each parameter, and setting them equal to zero:
+
+\begin{align}
+    \frac{\partial}{\partial\theta_i} LL(\bm{\theta}|x_1,x_2,...,x_n) & = 0 \Rightarrow \\
+    \sum_{i = 1}^{n} \frac{\partial f(x_i;\bm{\theta})}{\partial \theta_j} & = 0  \qquad j =1,2,...,k
+\end{align}
+where $k$ is the number of parameters. This leads to a system of equations that can be solved numerically to obtain the MLEs of the parameters in the vector $\bm{\theta}$.
+
+
+
+
+
+
+
+
+
+\subsection{MLE for Gaussian Parameters}
+Let's consider a random variable $X$ normally distributed with unknown mean $\mu$ and unknown variance $\sigma^2$. We have a sample of $n$ independent and identically distributed observations from the distribution of $X$: $x_1, x_2, ..., x_n$. The likelihood function for this sample is:
+
+\begin{equation}
+L(\mu,\sigma^2) = \prod_{i=1}^n \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{(x_i-\mu)^2}{2\sigma^2}\right)
+\end{equation}
+
+Our goal is to find the values of $\mu$ and $\sigma^2$ that maximize this likelihood function. To do this, we take the natural logarithm of the likelihood function (called the log-likelihood) and maximize it concerning $\mu$ and $\sigma^2$:
+
+\begin{align}
+LL(\mu,\sigma^2) &= \sum_{i=1}^n \ln\left(\frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{(x_i-\mu)^2}{2\sigma^2}\right)\right) \\
+& = -\frac{n}{2}\ln(2\pi\sigma^2) - \frac{1}{2\sigma^2}\sum_{i=1}^n (x_i-\mu)^2
+\end{align}
+
+To maximize the log-likelihood function $LL(\mu, \sigma^2)$, we take the partial derivatives with respect to $\mu$ and $\sigma^2$ and set them equal to zero:
+
+\begin{align}
+\frac{\partial}{\partial\mu}LL(\mu,\sigma^2) &= \frac{1}{\sigma^2}\sum_{i=1}^n (x_i-\mu) = 0 \\
+\frac{\partial}{\partial\sigma^2}LL(\mu,\sigma^2) &= -\frac{n}{2\sigma^2} + \frac{1}{2\sigma^4}\sum_{i=1}^n (x_i-\mu)^2 = 0
+\end{align}
+which, with some simplification, lead to the following two equations:
+\begin{align}
+\sum_{i=1}^n (x_i-\mu) &= 0 \\
+-n \sigma^2 + \sum_{i=1}^n (x_i-\mu)^2 &= 0
+\end{align}
+
+Solving these equations simultaneously gives us the maximum likelihood estimates (MLEs) for $\mu$ and $\sigma^2$:
+
+\begin{align}
+\hat{\mu}_{\text{MLE}} &= \frac{1}{n}\sum_{i=1}^n x_i \\
+\hat{\sigma}^2_{\text{MLE}} &= \frac{1}{n}\sum_{i=1}^n (x_i-\hat{\mu}_{\text{MLE}})^2
+\end{align}
+
+\subsection{Biased MLE Estimates}
+Using MLE, we estimate the mean $\mu$ and variance $\sigma^2$ as follows:
+
+\begin{align}
+\hat{\mu}{MLE} &= \frac{1}{n}\sum_{i=1}^n x_i \\
+\hat{\sigma}^2_{MLE} &= \frac{1}{n}\sum_{i=1}^n (x_i - \hat{\mu}_{MLE})^2
+\end{align}
+
+The MLE estimate for the mean, $\hat{\mu}_{MLE}$, is unbiased, which means that its expected value is equal to the true mean:
+
+\begin{equation}
+E[\hat{\mu}_{MLE}] = \mu
+\end{equation}
+
+However, the MLE estimate for the variance, $\hat{\sigma}^2_{MLE}$, is biased, as its expected value is not equal to the true variance:
+
+\begin{equation}
+E[\hat{\sigma}^2_{MLE}] \neq \sigma^2
+\end{equation}
+
+In fact, the expected value of the MLE estimate for the variance is:
+
+\begin{equation}
+E[\hat{\sigma}^2_{MLE}] = \frac{n-1}{n}\sigma^2
+\end{equation}
+
+As we can see, the MLE estimate for the variance is biased by a factor of $\frac{n-1}{n}$, which tends to underestimate the true variance. To obtain an unbiased estimator for the variance, we can use the following adjusted formula:
+
+\begin{equation}
+\hat{\sigma}^2_{unbiased} = \frac{1}{n-1}\sum_{i=1}^n (x_i - \hat{\mu}_{MLE})^2
+\end{equation}
+
+This unbiased estimator is known as the sample variance, and it uses a divisor of $n-1$ instead of $n$. The factor $n-1$ is called Bessel's correction, and it accounts for the bias in the MLE estimate for the variance in a Gaussian distribution.
+
+\subsection{Example}
+Suppose we have a sample dataset of 10 observations from a normal distribution with unknown mean and variance. The sample data are:
+\[
+\{ x_i\} = \{5.6, 6.7, 5.9, 7.3, 6.1, 5.2, 6.8, 7.1, 5.9, 6.3\}
+\]
+
+Our goal is to estimate the parameters of the normal distribution using MLE. We can start by writing out the likelihood function for this sample dataset, which is the joint probability density function of the observations:
+
+\begin{equation}
+L(\mu,\sigma^2) = \prod_{i=1}^{10} \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{(x_i-\mu)^2}{2\sigma^2}\right)
+\end{equation}
+
+We can simplify this expression by taking the natural logarithm of the likelihood function:
+
+\begin{align}
+LL(\mu,\sigma^2) &= \sum_{i=1}^{10} \ln\left(\frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{(x_i-\mu)^2}{2\sigma^2}\right)\right) \
+&= -\frac{10}{2}\ln(2\pi\sigma^2) - \frac{1}{2\sigma^2}\sum_{i=1}^{10} (x_i-\mu)^2
+\end{align}
+
+We can now take the partial derivatives of the log-likelihood function with respect to the mean $\mu$ and the variance $\sigma^2$:
+
+\begin{align}
+\hat{\mu}_{MLE} &= \frac{1}{n}\sum_{i=1}^n x_i \\
+\hat{\sigma}^2_{MLE} &= \frac{1}{n}\sum_{i=1}^n (x_i - \hat{\mu}_{MLE})^2
+\end{align}
+
+
+By plugging the numbers defined above, the MLE estimates for the mean and variance of the normal distribution are $\hat{\mu}_{\text{MLE}} = 6.29$ and $\hat{\sigma}^2_{\text{MLE}} = 0.4151$, respectively.
+
+At this point, we can compare this estimate with the moment method for the variance, which is $\hat{\sigma}^2_{\text{m}} = 0.4566$.
+
+Although the parameter estimation assuming a Gaussian distribution is biased, MLE is powerful and flexible.
+
+\section{MLE for Linear Regression}
+
+This section considers a simple linear regression model where the observed data $y$ is related to a set of predictors $\bm{x}$ through a deterministic function plus random noise. Specifically, we assume the following form:
+
+\begin{equation}
+y = f(\bm{x}) + a_0 + \epsilon
+\end{equation}
+where:
+\begin{itemize}
+    \item $\bm{x}$ is a vector of predictors, which can either represent multiple variables $[x_1, x_2, ..., x_{n-1}]$ or a polynomial basis $[x, x^2, ..., x^{n-1}]$ for some input variable $x$.
+    \item $a_0$ is a bias or intercept term.
+    \item $\epsilon$ is a random noise term, which we assume follows a zero-mean Gaussian distribution: $\epsilon \sim \mathcal{N}(0, \sigma^2)$.
+\end{itemize}
+
+Our goal is to use Maximum Likelihood Estimation (MLE) to estimate the unknown parameters, and we will show that this is equivalent to solving a Least Squares problem.
+
+\subsection{Problem Formulation}
+
+Let us define the general linear model more precisely. Suppose we have $n$ observations $\{ (\bm{x}_i, y_i) \}_{i=1}^n$. We model:
+
+\begin{equation}
+y_i = \bm{w}^T \bm{x}_i + a_0 + \epsilon_i
+\end{equation}
+where:
+\begin{itemize}
+    \item $\bm{w}$ is a vector of unknown coefficients (weights) to be estimated.
+    \item $\bm{x}_i$ is the $i$-th input vector (either multivariate or polynomial basis).
+\end{itemize}
+
+Stacking the observations together, we can write the system in matrix form:
+
+\begin{equation}
+\bm{y} = \bm{X}\bm{w} + a_0 \bm{1} + \bm{\epsilon}
+\end{equation}
+where:
+\begin{itemize}
+    \item $\bm{y}$ is an $n \times 1$ vector of observations.
+    \item $\bm{X}$ is an $n \times (n-1)$ matrix of predictors.
+    \item $\bm{1}$ is an $n \times 1$ vector of ones.
+    \item $\bm{\epsilon}$ is an $n \times 1$ vector of Gaussian noise.
+\end{itemize}
+
+\subsection{Likelihood Function}
+
+Given the assumption $\epsilon_i \sim \mathcal{N}(0, \sigma^2)$ and independence across observations, the likelihood function for the parameters $(\bm{w}, a_0)$ is:
+
+\begin{equation}
+L(\bm{w}, a_0 | \{ (\bm{x}_i, y_i) \}) = \prod_{i=1}^{n} \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left( -\frac{(y_i - \bm{w}^T\bm{x}_i - a_0)^2}{2\sigma^2} \right)
+\end{equation}
+
+Taking the natural logarithm, the log-likelihood function becomes:
+
+\begin{align}
+LL(\bm{w}, a_0) &= \sum_{i=1}^{n} \ln\left( \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left( -\frac{(y_i - \bm{w}^T\bm{x}_i - a_0)^2}{2\sigma^2} \right) \right) \\
+&= -\frac{n}{2}\ln(2\pi\sigma^2) - \frac{1}{2\sigma^2} \sum_{i=1}^{n} (y_i - \bm{w}^T\bm{x}_i - a_0)^2
+\end{align}
+
+\subsection{MLE Estimation and Least Squares Equivalence}
+
+Maximizing the log-likelihood with respect to $\bm{w}$ and $a_0$ is equivalent to minimizing the sum of squared residuals:
+
+\begin{equation}
+\text{minimize} \quad \sum_{i=1}^n (y_i - \bm{w}^T\bm{x}_i - a_0)^2
+\end{equation}
+
+Thus, the MLE problem reduces to the classical Least Squares problem.
+
+In matrix form, defining an augmented matrix $\tilde{\bm{X}}$ that incorporates the intercept term:
+
+\begin{equation}
+\tilde{\bm{X}} = 
+\begin{bmatrix}
+1 & \bm{x}_1^T \\
+1 & \bm{x}_2^T \\
+\vdots & \vdots \\
+1 & \bm{x}_n^T
+\end{bmatrix}
+\end{equation}
+
+and letting $\tilde{\bm{w}} = \begin{bmatrix} a_0 \\ \bm{w} \end{bmatrix}$, the least squares solution becomes:
+
+\begin{equation}
+\hat{\tilde{\bm{w}}} = (\tilde{\bm{X}}^T \tilde{\bm{X}})^{-1} \tilde{\bm{X}}^T \bm{y}
+\end{equation}
+
+This provides the MLE estimates for both the intercept $a_0$ and the coefficients $\bm{w}$.
+
+\subsection{Remarks}
+
+In summary:
+\begin{itemize}
+    \item Assuming Gaussian noise leads naturally to a Least Squares minimization problem when performing MLE.
+    \item The least squares estimator $\hat{\tilde{\bm{w}}}$ is the MLE under the assumption of i.i.d Gaussian errors.
+    \item This elegant connection between MLE and least squares justifies the widespread use of least squares methods in regression analysis in engineering and applied sciences.
+\end{itemize}
+
+Additionally, note that if the noise $\epsilon$ were assumed to follow a different distribution (such as Laplace), the corresponding MLE estimator would no longer be least squares, but rather minimize different objective functions, like absolute errors.
+
+\section{Conclusion Remarks}
+
+In this lecture, we introduced two fundamental statistical methods for parameter estimation: the Method of Moments and Maximum Likelihood Estimation (MLE).
+
+The Method of Moments is a straightforward technique that relies on equating theoretical moments to sample moments. It provides simple and often intuitive parameter estimates, particularly when dealing with distributions whose moments are easy to compute. However, its applicability may be limited when moments do not exist or are difficult to derive.
+
+Maximum Likelihood Estimation (MLE), on the other hand, is a general and highly flexible framework based on maximizing the probability (likelihood) of observing the given sample data under the assumed model. By maximizing the likelihood function, we obtain parameter estimates that are consistent and asymptotically efficient under broad conditions. 
+
+We highlighted the i.i.d assumption, a critical requirement for MLE formulation, ensuring that observations are independent and identically distributed. We also discussed the bias of MLE estimates for the variance in the normal distribution case and introduced Bessel's correction to obtain an unbiased estimator.
+
+Finally, we extended MLE concepts to linear regression models. By assuming zero-mean Gaussian noise, we demonstrated that the MLE problem becomes equivalent to the classical Least Squares minimization problem. This equivalence provides a strong theoretical foundation for using Least Squares methods in engineering and applied statistics.
+
+\end{document}

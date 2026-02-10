@@ -1,0 +1,265 @@
+\documentclass[12pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath, amssymb, graphics, setspace}
+\usepackage{graphicx}
+\usepackage{bm}
+\graphicspath{{./figs/}}
+\usepackage{tcolorbox}
+\usepackage[framed,numbered,autolinebreaks,useliterate]{mcode}
+\newcommand{\mathsym}[1]{{}}
+\newcommand{\unicode}[1]{{}}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Overleaf Example},
+    pdfpagemode=FullScreen,
+}
+
+\newcommand*{\I}{\imath} % imaginary unit i
+\def\bm#1{\textbf{\em #1}}
+
+\begin{document}
+\doublespacing	
+
+\title{Part 2: Select Topics on Linear Algebra\\ \large Topic 4: Matrix-Vector Multiplication and Solving the Square System $\bm{Ax}=\bm{b}$}
+\author{Dr. ZhiQiang Chen}
+\date{}
+\maketitle
+
+\section{Review of Vectors and Inner Products}
+
+A vector is a mathematical object that has both magnitude and direction. In linear algebra, vectors are represented as arrays of numbers. For example, a two-dimensional vector $\bm{v}$ can be represented as:
+$$\bm{v} = \begin{bmatrix}v_1 \\ v_2 \end{bmatrix},$$
+where $v_1$ and $v_2$ are the components of the vector. Similarly, a three-dimensional vector $\bm{u}$ can be represented as:
+$$\bm{u} = \begin{bmatrix}u_1 \\ u_2 \\ u_3 \end{bmatrix}.$$
+We can perform operations on vectors, such as addition, subtraction, and scalar multiplication.
+
+The inner product of two vectors $\bm{u}$ and $\bm{v}$ is a scalar value defined as:
+$$\bm{u} \cdot \bm{v} = u_1 v_1 + u_2 v_2 + \dots + u_n v_n = \sum_{i=1}^n u_i v_i,$$
+where $n$ is the dimension of the vectors. Geometrically, the inner product measures the degree of similarity between two vectors. If the inner product is zero, then the vectors are orthogonal.
+
+\section{Matrix-Vector and Matrix-Matrix Multiplication}
+
+Matrix-vector multiplication is a fundamental operation in linear algebra. Given an $m \times n$ matrix $\bm{A}$ and an $n$-dimensional vector $\bm{x}$, the matrix-vector multiplication
+$$\bm{b} = \bm{A}\bm{x}$$
+can be written as
+$$\bm{b} = \begin{bmatrix} a_{11} & a_{12} & \dots & a_{1n} \\ a_{21} & a_{22} & \dots & a_{2n} \\ \vdots & \vdots & \ddots & \vdots \\ a_{m1} & a_{m2} & \dots & a_{mn} \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{bmatrix} = \begin{bmatrix} b_1 \\ b_2 \\ \vdots \\ b_m \end{bmatrix},$$
+where $a_{ij}$ is the element in the $i$-th row and $j$-th column of $\bm{A}$, and $x_i$ and $b_i$ are the $i$-th components of $\bm{x}$ and $\bm{b}$, respectively. In particular,
+$$b_i = \sum_{j=1}^n a_{ij} x_j.$$
+
+A more compact way of defining the matrix-vector product is to use inner product notation. There are two ways of doing so:
+\begin{itemize}
+    \item Using the row vectors of $\bm{A}$ 
+    \[
+    \bm{b} = \bm{A}\bm{x} = \begin{bmatrix} A_1^T  \bm{x} \\ A_2^T \bm{x} \\ \vdots \\ A_m^T \bm{x} \end{bmatrix},
+    \]
+    where $A_1, A_2, \dots, A_m$ are the rows of $\bm{A}$.
+    \item Using the column vectors of $\bm{A}$\footnote{This is an abuse of notation, where non-bold letters are used to denote the row or column vectors of the matrix $\bm{A}$.}:
+    \[
+    \bm{b} = \bm{A}\bm{x} = A_1 x_1 + A_2 x_2 + \cdots + A_n x_n = \sum_{j=1}^{n} A_j x_j,
+    \]
+    where $A_j$ are the column vectors of $\bm{A}$ and $x_j$ is an element of the vector $\bm{x}$. In this case, we say that the product $\bm{b}$ is a linear combination of the column vectors of $\bm{A}$.
+\end{itemize}
+
+\subsection{Matrix-Matrix Multiplication}
+
+Matrix-matrix multiplication generalizes the ideas of inner products and matrix-vector multiplication. Given an $m \times n$ matrix $\bm{A}$ and an $n \times p$ matrix $\bm{B}$, their product is an $m \times p$ matrix $\bm{C}$ defined by
+$$c_{ij} = \sum_{k=1}^{n} a_{ik} b_{kj}.$$
+This definition shows that each entry $c_{ij}$ is the inner product of the $i$-th row of $\bm{A}$ with the $j$-th column of $\bm{B}$. Alternatively, one can view the product $\bm{C} = \bm{A}\bm{B}$ as a sequence of matrix-vector multiplications: each column of $\bm{C}$ is the result of multiplying $\bm{A}$ by the corresponding column of $\bm{B}$. Notice also that matrix-matrix multiplication is associative and distributive, although it is not commutative in general.
+
+\subsection{Geometric Interpretation}
+Geometrically, the effect of the multiplication $\bm{A}\bm{x}$ in $\mathbb{R}^n$ can be interpreted as a projection of the vector $\bm{x}$ onto a new set of basis vectors defined by the columns of $\bm{A}$, followed by a transformation that maps the projected vector to a new vector in the $m$-dimensional space $\mathbb{R}^m$. The matrix $\bm{A}$ acts as a linear transformation mapping the original vector $\bm{x}$ to a new vector; this process can be thought of as a combination of scaling, shearing, rotating, and reflecting the vector in a different coordinate system.
+
+When $m = n$, the transformed vector and the original vector lie in the same space; that is, their dimensionality remains the same. When $\bm{A}$ is non-square (i.e., rectangular), the transformation maps the vector into a different coordinate system, potentially changing its dimension.
+
+The effect of multiplying $\bm{A}$ and $\bm{x}$ is illustrated in Fig.~\ref{mat-vec}.
+\begin{figure}
+\centering
+\includegraphics[scale=0.7]{figs/matrix_vector_mul.png}
+\caption{Matrix-vector multiplication.}
+\label{mat-vec}
+\end{figure}
+
+Consider the following example:
+$$
+A = \begin{bmatrix} 2 & 1 \\ 3 & 4 \\ 1 & 2 \end{bmatrix}, \quad \bm{x} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}.
+$$
+Then the matrix-vector product is
+$$
+\bm{b} = \begin{bmatrix} 2 & 1 \\ 3 & 4 \\ 1 & 2 \end{bmatrix} \begin{bmatrix} 1 \\ 2 \end{bmatrix} = \begin{bmatrix} 4 \\ 11 \\ 5 \end{bmatrix},
+$$
+so the result is a 3-dimensional column vector.
+
+\subsection{Computational Complexity}
+
+The simplest approach to computing the product of two $n \times n$ matrices, $\bm{A}$ and $\bm{B}$, is to compute the arithmetic expressions coming from the definition of matrix multiplication. In pseudocode:
+\begin{verbatim}
+1: input A and B, both n by n matrices
+2: initialize C to be an n by n matrix of all zeros 
+3: for i from 1 to n: 
+4:      for j from 1 to n: 
+5:           for k from 1 to n: C[i][j] = C[i][j] + A[i][k]*B[k][j] 
+6: output C (as A*B)
+\end{verbatim}
+
+This algorithm requires, in the worst case, $n^3$ multiplications and $n^3-n^2$ additions, so its computational complexity is $O(n^3)$ (assuming field operations take constant time).
+
+There have been many attempts to reduce this computational cost. For special matrices, such as sparse ones, specialized techniques have been developed, and this remains an active area of research. For general dense matrix multiplication, the standard approach is Strassen's algorithm.
+
+Strassen's algorithm improves on naive matrix multiplication through a divide-and-conquer approach. The key observation is that multiplying two \(2 \times 2\) matrices can be done with only 7 multiplications (instead of the usual 8), at the expense of additional additions and subtractions (18 in total for the whole process). Treating the input \(n \times n\) matrices as blocks of \(2 \times 2\) matrices, the task reduces to 7 sub-problems of multiplying \(\frac{n}{2} \times \frac{n}{2}\) matrices. Applying this recursively gives an algorithm with complexity \(O(n^{\log_2 7}) \approx O(n^{2.8074})\).
+
+One of the state-of-the-art algorithms for dense matrix multiplication today is the Coppersmith-Winograd algorithm (and its variants), achieving a complexity of $O(n^{2.3728596})$, based on work by Joshua Grochow, Chris Umans, and Le Gall.
+
+\subsection{Practical Implementation}
+The practical implementation of matrix multiplication depends heavily on hardware and programming optimizations. The algorithmic choice in real-world applications is influenced by factors including the size of the matrices, hardware architecture (e.g., CPU, GPU), and specific application requirements (e.g., precision, memory usage).
+
+Strassen's algorithm has been implemented in libraries such as BLAS (Basic Linear Algebra Subprograms), Intel's MKL (Math Kernel Library), AMD's ACML (AMD Core Math Library), and OpenBLAS. These libraries are engineered for high performance on modern hardware and may employ a hybrid approach that uses Strassen's algorithm in specific cases while switching to conventional methods when appropriate.
+
+\section{Gaussian Elimination for $\bm{Ax}=\bm{b}$}
+
+Gaussian elimination is a fundamental method used to solve linear systems of equations by reducing the system's augmented matrix to row-echelon form\footnote{Gaussian Elimination is traditionally named after Carl Friedrich Gauss, the “prince of mathematics,” though the method itself predates him. Gauss’s contribution was in its systematic application and development, especially in the context of astronomical predictions and data analysis.}.
+
+The goal is to find the vector $\bm{x}$ such that $\bm{Ax}=\bm{b}$. Consider the following 3$\times$3 matrix and vector:
+\[
+\bm{A} = \begin{bmatrix}
+2 & -1 & 3 \\
+4 & 2 & 1 \\
+6 & -1 & 1
+\end{bmatrix}, \quad
+\bm{b} = \begin{bmatrix}
+10 \\
+9 \\
+5
+\end{bmatrix}.
+\]
+
+To perform Gaussian elimination for $\bm{Ax}=\bm{b}$, we first augment $\bm{A}$ with $\bm{b}$:
+\[
+\left[\begin{array}{ccc|c}
+  2 & -1 & 3 & 10 \\
+  4 &  2 & 1 &  9 \\
+  6 & -1 & 1 &  5
+\end{array}\right].
+\]
+
+Next, we perform row operations to obtain an upper triangular matrix. First, eliminate the elements below the first pivot (2):
+\[
+R_2 = R_2 - 2R_1 \quad \Rightarrow \quad
+\left[\begin{array}{ccc|c}
+  2 & -1 &  3 &  10 \\
+  0 &  4 & -5 & -11 \\
+  6 & -1 &  1 &   5
+\end{array}\right],
+\]
+\[
+R_3 = R_3 - 3R_1 \quad \Rightarrow \quad
+\left[\begin{array}{ccc|c}
+  2 & -1 &  3 &  10 \\
+  0 &  4 & -5 & -11 \\
+  0 &  2 & -8 & -25
+\end{array}\right].
+\]
+
+Then, eliminate the element below the second pivot (4):
+\[
+R_3 = R_3 - 0.5R_2 \quad \Rightarrow \quad
+\left[\begin{array}{ccc|c}
+  2 & -1 &  3 &  10 \\
+  0 &  4 & -5 & -11 \\
+  0 &  0 & -5.5 & -19.5
+\end{array}\right].
+\]
+
+Now, we use back substitution:
+\begin{itemize}
+    \item From the third row: \(-5.5x_3 = -19.5\) so \(x_3 = 3.5455\).
+    \item From the second row: \(4x_2 - 5(3.5455) = -11 \Rightarrow 4x_2 - 17.7273 = -11\), hence \(4x_2 = 6.7273\) and \(x_2 = 1.6818\).
+    \item From the first row: \(2x_1 - 1.6818 + 3(3.5455) = 10 \Rightarrow 2x_1 - 1.6818 + 10.6365 = 10\), so \(2x_1 = 1.0453\) and \(x_1 = 0.5227\).
+\end{itemize}
+
+Thus, the solution vector is:
+\[
+\bm{x} = \begin{bmatrix} 0.5227\\ 1.6818 \\ 3.5455 \end{bmatrix}.
+\]
+
+\section{Linear Independence and Matrix Rank}
+
+The Gaussian elimination process essentially performs linear combinations of the row vectors of $\bm{A}$. At the end of the elimination, if we expect a unique solution, the resulting upper triangular matrix must not have any zero pivots (i.e., none of the diagonal entries $U_{ii}$ can be zero). In effect, we cannot have a row of zeros resulting from the linear combinations of the original rows of $\bm{A}$. In this case, the row vectors of $\bm{A}$ are said to be linearly independent.
+
+Recall that if the linear system $\bm{Ax} = \bm{b}$ has a unique solution, then $\bm{A}$ is invertible. That is, when all the row vectors of $\bm{A}$ are linearly independent, we also have that $\bm{A}^{-1}$ exists.
+
+In contrast, if there exists a nonzero vector $\pmb{\alpha}$ such that
+\[
+\alpha_1 A_1 + \alpha_2 A_2 +\cdots +\alpha_n A_n = \mathbf{0},
+\]
+then at least one row can be expressed as a linear combination of the others. For example, if
+\[
+A_j = \sum_{i \neq j} \alpha_i A_i,
+\]
+then we can say that the vector of $A_j$ is simply redundant. In other words, the \textit{row space}, which these row vectors \textit{support}, has a dimension less than $n$ (e.g., $n-1$ if only one row is redundant, $n-2$ if two are redundant, etc.).
+
+With such understanding, we can define \textbf{rank}. The rank of a set of $n$ vectors is defined as the maximum number of linearly independent rows in the $n$ vectors, denoted by $n_c$; obviously $n_c \leq n$. If $n_c = n$, the set of vectors has a full rank.
+
+For vectors (rows and columns) in a general matrix $\bm{A}$ (square or rectangular), the Rank Theorem states \footnote{Herein we take a simplified version; for a strict version, it is called the \textbf{Rank-Nullity Theorem:} Let $\bm{A}$ be an $m\times n$ matrix. Then,
+\[
+\mathrm{Rank}(\bm{A}) + \mathrm{Nullity}(\bm{A}) = n,
+\]
+where $\mathrm{Rank}(\bm{A})$ is the dimension of the column space of $\bm{A}$ and $\mathrm{Nullity}(\bm{A})$ is the dimension of the null space of $\bm{A}$.
+} that the row rank of $\bm{A}$ equals its column rank. In other words, if we denote the rank of $\bm{A}$ by $\mathrm{Rank}(\bm{A})$, then $\mathrm{Rank}(\bm{A}) =$ maximum number of linearly independent rows = maximum number of linearly independent columns. 
+
+Or simply:
+\[
+\mathrm{Rank}(\bm{A}) \leq \min\{m, n\},
+\]
+where $m$ is the number of rows and $n$ is the number of columns in $\bm{A}$.
+
+We often define the rank of a matrix based on its column vectors because the column space, the set of all linear combinations of the columns of $\bm{A}$ (as know as the \textit{image} of the linear transformation) associated with $\bm{A}$ from $\bm{A} \bm{x}$). This perspective is particularly useful when analyzing the \textit{solvability} of a general linear system $\bm{Ax} = \bm{b}$; we will discuss more in the next chapter. 
+
+\section{Determinant of a Square Matrix}
+Given the understanding of linear dependence and the interdependency of matrix row/column vectors (and their ranks), we seek a scalar quantity that effectively indicates whether the rows and columns 0of a matrix are independent and whether the matrix is invertible. 
+
+The determinant of a square matrix is such a measure. For a square matrix $\bm{A}$, its determinant is denoted by $\det(\bm{A})$ or $|\bm{A}|$. 
+
+To calculate the determinant:
+\begin{enumerate}
+    \item For a $1 \times 1$ matrix, the determinant is the single entry.
+    \item For a $2 \times 2$ matrix, the determinant is given by:
+    $$\det(\bm{A}) = a_{11}a_{22} - a_{12}a_{21}.$$
+\end{enumerate}
+
+An important insight is that if $\det(\bm{A})=0$, then
+$$a_{11}a_{22} - a_{12}a_{21}=0.$$
+For example, Row~2 of the matrix $[a_{21}, a_{22}]$ can be scaled to match Row~1, $[a_{11}, a_{12}]$, by an appropriate factor. This indicates that Row~2 is not independent but is simply a scaled version of Row~1. Similarly, among the two column vectors, Column~2 is dependent on Column~1.
+
+Using Gaussian elimination, if subtracting a multiple of Row~1 from Row~2 produces a zero row, then during back substitution we might encounter an equation like \(0\cdot x_2 = b^*_2\) with \(b^*_2\neq 0\), meaning there is no solution. Hence, if $\bm{A}^{-1}$ is defined, it does not exist when $\det(\bm{A})=0$.
+
+For matrices larger than $2 \times 2$, we can use the Laplace expansion (a recursive formula) to compute the determinant. Choose any row or column and expand along it:
+$$\det(\bm{A}) = \sum_{j=1}^{n} (-1)^{i+j} a_{ij} \det(A_{ij}),$$
+where $A_{ij}$ is the submatrix obtained by deleting row $i$ and column $j$. When $\bm{A}$ is an upper or lower triangular matrix, the determinant is simply the product of the diagonal entries:
+$$\det(\bm{U}) = \prod_{i} U_{ii}, \quad \det(\bm{L}) = \prod_{i} L_{ii}.$$
+
+Finally, for a square matrix $\bm{A}$ of dimension $n\times n$, the following statements are equivalent if $\det(\bm{A}) \neq 0$:
+\begin{itemize}
+    \item $\bm{A}^{-1}$ exists.
+    \item $\mathrm{Rank}(\bm{A}) = \mathrm{Rank}(\bm{A}^T) = n$.
+    \item Both the row and column vectors of $\bm{A}$ are linearly independent.
+\end{itemize}
+If instead $\det(\bm{A})=\det(\bm{A}^T)=0$, then
+\begin{itemize}
+    \item $\bm{A}^{-1}$ does not exist.
+    \item $\mathrm{Rank}(\bm{A}) = \mathrm{Rank}(\bm{A}^T) < n$.
+    \item Both the row and column vectors of $\bm{A}$ are linearly dependent.
+\end{itemize}
+
+Geometrically, the determinant of a square matrix measures the factor by which the linear transformation associated with the matrix scales the volume of a geometric object. A zero determinant signifies that the transformation collapses the space to a lower dimension, meaning the matrix is not invertible. 
+
+\section{Summary}
+
+This lecture reviewed several key topics in linear algebra. We began by exploring vectors and inner products, laying the foundation for understanding matrix operations. Next, we detailed matrix-vector multiplication, including both its algebraic formulation and geometric interpretation, and extended the discussion to matrix-matrix multiplication along with its computational complexity and practical implementations. The lecture then covered Gaussian elimination for solving the system $\bm{Ax}=\bm{b}$, providing a step-by-step example. Finally, we discussed the determinant of a square matrix, its relation to matrix invertibility, and the concepts of linear independence and matrix rank. Together, these topics form essential tools for solving systems of equations and understanding the structure of linear transformations.
+
+\end{document}

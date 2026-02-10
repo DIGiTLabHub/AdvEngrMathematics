@@ -1,0 +1,217 @@
+%% AMS-LaTeX Created with the Wolfram Language : www.wolfram.com
+
+\documentclass[12pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath, amssymb, graphicx, setspace}
+\usepackage{bm}
+\graphicspath{{./figs/}}
+\usepackage{tcolorbox}
+\usepackage[framed,numbered,autolinebreaks,useliterate]{mcode}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={CE 5516 Homework 04},
+    pdfpagemode=FullScreen
+}
+
+\begin{document}
+\doublespacing	
+
+\title{CE 5516 Homework 04\\[2ex]
+\textbf{Name:} \rule{2in}{0.15mm}}
+\author{}
+\date{}
+\maketitle
+
+\newpage
+
+\section*{Problem 01}
+Given the following matrices and vectors defined as:
+\[
+\bm{A} = 
+\begin{bmatrix}
+16 & 2 & 3 & 1\\[6pt]
+4 & 14 & 15 & 2\\[6pt]
+9 & 7 & 6 & 3
+\end{bmatrix}, \quad
+\bm{B} = 
+\begin{bmatrix}
+16 & 2 & 3 \\
+4 & 14 & 15\\[4pt]
+9 & 7 & 6 
+\end{bmatrix},
+\]
+\[
+\bm{a} = 
+\begin{Bmatrix}
+1\\[4pt]
+2\\[4pt]
+3\\[4pt]
+4
+\end{Bmatrix}, \quad
+\bm{b} = 
+\begin{Bmatrix}
+1\\[4pt]
+2\\[4pt]
+3
+\end{Bmatrix}.
+\]
+Answer the following questions:
+\begin{enumerate}
+    \item Calculate \(\bm{A}\bm{a}\).
+    \item Calculate \(\bm{B}\bm{b}\).
+    \item Calculate \(\bm{A}^T\bm{B}\).
+    \item The result of \(\bm{A}\bm{a}\) shows that it transforms the vector \(\bm{a}\) from the space of \underline{\hspace{2cm}} (using the notation \(\mathbb{R}^n\)) to the space of \underline{\hspace{2cm}}.
+    \item The result of \(\bm{B}\bm{b}\) shows that it transforms the vector \(\bm{b}\) from the space of \underline{\hspace{2cm}} (using the notation \(\mathbb{R}^n\)) to the space of \underline{\hspace{2cm}}.
+    \item If one formulates a linear equation system \(\bm{A}\bm{x} = \bm{b}\), how many equations are there? How many variables (i.e., elements in \(\bm{x}\))? Can we solve for an exact solution for \(\bm{x}\)?
+    \item Conduct Gaussian elimination on the augmented matrix \([\bm{B},\, \bm{b}]\) to solve the linear system \(\bm{B}\bm{x} = \bm{b}\). Write down the upper triangular matrix \(\bm{U}\) and indicate how many nonzero pivot positions (nonzero diagonal elements) there are.
+    \item Calculate the determinant of \(\bm{B}\). Is \(\bm{B}\) invertible?
+    \item Now, comparing the matrices \(\bm{A}\) and \(\bm{B}\), we observe that \(\bm{A} = [\bm{B},\, \bm{b}]\). Based on the Gaussian elimination steps above and the unique solution for \(\bm{x}\), this clearly indicates that the fourth column of \(\bm{A}\) (denoted by \(A4\)) is a linear combination of the first three column vectors \(A1\), \(A2\), and \(A3\). Therefore, we can state the following the equivalent statements:
+    \begin{itemize}
+        \item  \(A4\) is redundant.
+        \item \(A1\), \(A2\) and \(A3\) are linearly \underline{\hspace{2cm}}.
+        \item \(A1\), \(A2\), \(A3\) and  \(A4\) are linearly \underline{\hspace{2cm}}.
+        \item The rank of \(\bm{A}\) is \underline{\hspace{2cm}}.
+    \end{itemize}
+    
+    
+ 
+\end{enumerate}
+
+\newpage
+
+\section*{Problem 02}
+Given the matrix \(\bm{A}\) and the vector \(\bm{b}\) as shown below:
+\[
+\bm{A} = 
+\begin{bmatrix}
+16 & 2 & 3 & 13\\[4pt]
+4 & 14 & 15 & 1\\[4pt]
+9 & 7 & 6 & 12\\[4pt]
+5 & 11 & 10 & 7
+\end{bmatrix}, \quad
+\bm{b} = 
+\begin{Bmatrix}
+1\\[4pt]
+2\\[4pt]
+3\\[4pt]
+4
+\end{Bmatrix}.
+\]
+Using Mathcad, conduct the following experiments:
+\begin{enumerate}
+    \item Perform a P-LU decomposition in Mathcad and verify the following properties:
+    \begin{itemize}
+        \item \(\det(\bm{P}) = -1\)
+        \item \(\det(\bm{P}) \det(\bm{A}) = \det(\bm{L}) \det(\bm{U})\)
+        \item \(\det(\bm{U}) = \prod_j U_{j,j}\)
+    \end{itemize}
+    \item Solve for \(\bm{x}\) in the equation \(\bm{A}\bm{x} = \bm{b}\) using the following methods:
+    \begin{itemize}
+        \item (1) The direct method with \(\bm{x} = \bm{A}^{-1}\bm{b}\).
+        \item (2) Symbolically solve for \(\bm{A}^{-1}\) and compute \(\bm{A}^{-1}\bm{b}\) symbolically. Report whether you obtain an exact answer.
+        \item (3) Define a 'solve' block and solve for \(\bm{x}\).
+        \item (4) Use the LU decomposition from above to solve for \(\bm{x}\).
+    \end{itemize}
+    \item Change the last element of \(\bm{A}\) from \(\bm{A}_{4,4} = 7\) to \(\bm{A}_{4,4} = 8\) and redo parts (1) and (2) above. Describe what happens.
+\end{enumerate}
+
+\newpage
+
+\section*{Problem 03}
+\textbf{Generalized Linear Fitting / Least-Squares Problem}
+
+In class, we learned two ways of formulating linear fitting problems. One approach minimizes the sum of the squared errors, while the other directly solves for the pseudo-inverse of the input matrix \(\bm{A}\) using vectorized expressions and vector calculus. These methods are equivalent in the sense that they both minimize the sum of the squared errors.
+
+In this problem, we will explore a higher-order polynomial regression example. Suppose an experiment collects inputs \(x\) and outputs \(y\). Given \(N\) measurements:
+\[
+\mathcal{D} = \{ (x_j, y_j) \mid j = 1, 2, \ldots, N \},
+\]
+a linear model can be used to fit the data:
+\[
+y = a_1 x + a_0
+\]
+or, equivalently,
+\[
+y = \langle \bm{x}, \bm{a} \rangle,
+\]
+where \(\bm{x} = \begin{bmatrix} x \\ 1 \end{bmatrix}\) and \(\bm{a} = \begin{bmatrix} a_1 \\ a_0 \end{bmatrix}\). In this formulation, the least-squares problem is to minimize the total error:
+\[
+E = \sum_{j = 1}^N \left( y_j - \langle \bm{x}_j, \bm{a} \rangle \right)^2 = \sum_{j = 1}^N \left( y_j - \bm{x}_j^T \bm{a} \right)^2.
+\]
+Denote
+\[
+\bm{X} = \begin{bmatrix}
+\bm{x}_1^T \\
+\vdots \\
+\bm{x}_N^T    
+\end{bmatrix},
+\]
+which is an \(N \times 2\) matrix, and
+\[
+\bm{y} = \begin{bmatrix}
+y_1 \\
+\vdots \\
+y_N 
+\end{bmatrix},
+\]
+an \(N \times 1\) vector. Then the total error is expressed as:
+\[
+E = \|\bm{y} - \bm{X}\bm{a}\|_2^2.
+\]
+By minimizing \(E\) (i.e., setting the gradient equal to zero), we obtain:
+\[
+\bm{a} = \left( \bm{X}^T \bm{X} \right)^{-1} \bm{X}^T \bm{y},
+\]
+where \(\left( \bm{X}^T \bm{X} \right)^{-1} \bm{X}^T\) is the pseudo-inverse of \(\bm{X}\).
+
+Now consider the generalized linear regression problem with a polynomial model of degree \(m\):
+\[
+y = f(x) = a_1 x + a_2 x^2 + \cdots + a_m x^m + a_{m+1}.
+\]
+Although this appears to be a nonlinear regression problem, it is not, because we construct an input feature vector:
+\[
+\bm{x} = \begin{bmatrix}
+x \\
+x^2 \\
+\vdots \\
+x^m \\
+1 
+\end{bmatrix}.
+\]
+Thus, the matrix \(\bm{X}\) becomes an \(N \times (m+1)\) matrix and \(\bm{a}\) is an \((m+1) \times 1\) vector. The estimation for \(\bm{a}\) remains:
+\[
+\bm{a} = \left( \bm{X}^T \bm{X} \right)^{-1} \bm{X}^T \bm{y}.
+\]
+
+With this knowledge, consider a set of five measurements:
+\[
+\{(x_i, y_i)\} = \{(1, 35.1),\, (2, 47.03),\, (3, 74.7),\, (4, 86.09),\, (5, 119.14)\}.
+\]
+The underlying true physical process is \(y = 10 + 20x\). In this problem, we derive predictive models that fit the measurements. Since the true model is unknown, we will fit two models of different orders:
+\[
+f(x) = a_1 x + a_2
+\]
+and
+\[
+g(x) = a_1 x + a_2 x^2 + a_3.
+\]
+
+Using Mathcad, answer the following questions:
+\begin{enumerate}
+    \item Determine the coefficients for the models \(f(x)\) and \(g(x)\) using the pseudo-inverse of \(\bm{X}\). 
+    \item Plot the resulting empirical models \(f(x)\) and \(g(x)\) along with the measured data points (using scatter plots) in one figure.
+    \item Now, consider that one of the measurements is bad:
+    \[
+    \{(x_i, y_i)\} = \{(1, 35.1),\, (2, 47.03),\, (3, 74.7),\, (4, 86.09),\, (5, 1200.0)\}.
+    \]
+    Clearly, the fifth measurement is an outlier. Recalculate the coefficients for the models \(f(x)\) and \(g(x)\) with this contaminated data, and plot the models and data points again.
+    \item For the contaminated data set, which model do you prefer, \(f\) or \(g\)? Justify your answer.
+\end{enumerate}
+
+\end{document}

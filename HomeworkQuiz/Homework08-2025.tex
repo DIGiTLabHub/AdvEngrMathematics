@@ -1,0 +1,165 @@
+%% AMS-LaTeX Created with the Wolfram Language : www.wolfram.com
+
+\documentclass[12pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath, amssymb, graphics, setspace}
+\usepackage{graphicx} \graphicspath{ {./figs/} }
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage[framed,numbered,autolinebreaks,useliterate]{mcode}
+\newcommand{\mathsym}[1]{{}}
+\newcommand{\unicode}[1]{{}}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Overleaf Example},
+    pdfpagemode=FullScreen,
+    }
+
+
+
+\begin{document}
+\doublespacing	
+
+\title{CE 5516 Homework 04\\
+\vspace{2in}
+\pmb{Name: \rule{2in}{0.15mm}}
+\author{}
+}
+\maketitle
+
+\newpage
+\section*{Problem 1}
+Read the lecture notes about the definitions of probabilities, outcomes and events (Section 1 of \href{https://umsystem.instructure.com/courses/279815/files/34160162?module_item_id=9975588}{Topic 12}) and the illustration of Venn diagram in Figure 1. 
+
+Consider again the Venn diagram in Figure 1, and suppose the probabilities of the events are given by
+\[
+  P(A) = 0.6, 
+  \quad
+  P(B) = 0.5,
+  \quad
+  P(A \cup B) = 0.8.
+\]
+
+\begin{itemize}
+
+  \item Compute \(P(C)\).
+  \item Compute \(P(A \cap B)\).
+  \item Compute the conditional probability \(P(A \mid B)\).
+  \item Compute the conditional probability \(P(B \mid A)\).
+\end{itemize}
+
+
+\newpage
+
+
+\section*{Problem 2}
+
+Understand Normal Distribution and answer the following questions. 
+
+Suppose we have two random variables $X \sim N(\mu = 1, \sigma^2 = 5)$ and $Y \sim N(\mu = 2, \sigma^2 = 10)$.
+\begin{enumerate}
+
+\item  Plot the PDFs of the two random variables. 
+
+   \textit{ - Hint: need to write out the density functions, and plot them in Mathcad.}
+
+\item We have two events: 
+\begin{itemize}
+    \item Event 1 defined over the random variable $X$: 
+    \[
+    E1 = \{ 1 < x < 6 \}
+    \]
+
+    \item Event 2 defined over the random variable $Y$: : 
+    \[
+    E2 = \{ 2 < y < a \}
+    \]
+\end{itemize}
+
+\begin{itemize}
+    \item [(1)] Perform standardization for both events based on the distributions of $X$ ad $Y$, and write out the probability expressions for $E1$ and $E2$ in terms of the standard cumulative normal distribution function $\Phi(\cdot)$.
+
+    \item [(2)] Determine the $a$ value such that $\mathbf{P}(E1) = \mathbf{P}(E2)$.
+
+    \item [] Hint: In Mathcad, `cnorm(x)' can be used to calculate a standard normal distribution probability. \href{https://support.ptc.com/help/mathcad/r9.0/en/index.html#page/PTC_Mathcad_Help/normal_distribution.html}{See Mathcad help page.}
+    \[
+    \mathrm{cnorm(0.5)\ or\ } \mathrm{cnorm(0.5, 0, 1)}= \Phi(0.5)
+    \]
+    
+    To solve the $a$ value when you have the probability value of $\Phi(a) = p$, use `qnorm(p, 0, 1)' to solve for $a$.
+\end{itemize}
+
+
+\end{enumerate}
+
+
+\newpage
+
+\section*{Problem 3}
+Given a data sample 
+\[
+\mathcal{S} = \{ x_i | i = 1, 2, \cdots, N; x_i > 0\} 
+\],
+which is collected from a random variable $X$, and the data points are i.i.d. 
+
+It is assumed that the underlying distribution of $x$ obeys an Exponential distribution. And, it is known that an Exponential distribution has the following form:
+
+\begin{align*}
+p(x) = 
+\begin{cases}
+\lambda e^{-\lambda x}, & x > 0\\
+0, & x\leq 0
+\end{cases}
+\end{align*}
+
+\begin{enumerate}
+
+
+    \item Formulate a Maximum Likelihood Estimation (MLE) procedure to estimate the parameter 
+$\lambda$ given the collected dataset $\mathcal{S}$. 
+
+\textit{Hint: consider (1) write out the likelihood function given one data point; then for all the data points considering i.i.d.; (2) write out the total log-likelihood; (3) estimate the parameter $\lambda$ by letting the derivative of the log-likelihood with respect to $\lambda$  equal to zero. (4) solve for $\hat{\lambda}$.}
+
+
+    \item Now assume that 
+
+    \[
+\mathcal{S} = \{0.1, 0.3, 0.5, 0.7, 0.9, 1.1 \} 
+\]
+
+What is the estimated value for $\lambda$ given your answer 
+
+\end{enumerate}
+
+
+\newpage
+
+
+\section*{Problem 4}
+Numerically, we can generate random numbers when a distribution is given. For example, in Mathcad, you can use `\textit{rnorm}' to create a set of normally distributed numbers. Please refer to \href{https://support.ptc.com/help/mathcad/r8.0/en/index.html#page/PTC_Mathcad_Help/normal_distribution.html}{ `rnorm'}.    
+
+Now generate a set of 10 numbers and record them for the next step using this distribution $X \sim N(1, 9)$ (i.e., $\mu = 1$ and $\sigma^2 = 9)$
+
+\[
+\mathcal{D} = \{x_1, x_2, \cdots, x_{10}\}
+\]
+
+\begin{enumerate}
+    \item Use the method of moments to estimate the sample mean and the sample variance. 
+    \item Review the MLE procedure. Use the MLE method (use the resulting solution from the class note directly) to estimate $\mu$ and $\sigma^2$.
+    \item Comment your results by comparing against the true values ($\mu = 1$ and $\sigma^2 = 9$).
+    
+\end{enumerate}
+
+
+    
+\newpage
+
+
+\end{document}

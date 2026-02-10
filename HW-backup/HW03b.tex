@@ -1,0 +1,85 @@
+%% AMS-LaTeX Created with the Wolfram Language : www.wolfram.com
+
+\documentclass{article}
+\usepackage[letterpaper,margin=1.5in]{geometry}
+\usepackage{amsmath, amssymb, graphics, setspace}
+\usepackage{tcolorbox}
+\usepackage{mathtools}
+\usepackage{dirtytalk}
+
+\newcommand{\mathsym}[1]{{}}
+\newcommand{\unicode}[1]{{}}
+\newcommand{\harpoon}{\overset{\rightharpoonup}}
+
+\begin{document}
+\doublespacing	
+
+\title{Part - 1 Math { }Foundation}
+\author{HW03b: Partial Differential Equations (2)}
+\date{}
+\maketitle
+
+\section{Problem 02}
+
+Following the $2^{nd}$ order wave equation example in class, 
+\[
+\frac{\partial^2 u(x, t) }{\partial t^2} = \frac{\partial^2 u(x, t)}{\partial t}
+\]
+subject to \\
+\[
+\textrm{Boundary Values:}
+\begin{array}{cc}
+    u(0, t) = 0 &  \\
+    u(L, t) = 0 & 
+\end{array}
+\\
+\textrm{Initial Values:}
+\begin{array}{cc}
+    u(x, 0) = f(x) &  \\
+    \dot{u}(x, 0) = g(x) & 
+\end{array}
+\]
+
+we have the general solution as
+\begin{align*}
+u(x,t) & =  \sum_{n = 1}^{n = \infty} \sin \left( \frac{n \pi}{L} x \right) \left[A_n \cos \left( \frac{n \pi c}{L} t \right)  + B_n \sin \left( \frac{n \pi c}{L} t\right)   \right] \\
+n & = 1, 2, ..., \infty
+\end{align*}
+where the coefficients are obtained as:
+\begin{align*}
+A_n & = \frac{2} {L} \int_0^L f(x) \sin \left( \frac{n \pi}{L} x \right) \mathrm{d} x\\
+B_n & = \frac{2} {n \pi c} \int_0^L g(x) \sin \left( \frac{n \pi}{L} x \right) \mathrm{d} x\\
+\end{align*}
+Similar to the analogy we mentioned in class, the physical object that can be characterized by the governing equation above can be a guitar string assuming no bending stiffness. At the two boundaries (or the two ends) of the string of $[0, L]$, the string is restrained to be zero-displacement or fixed. The resulting solution is then a 'standing' wave or the vibrating string, which is a function defined over the time $t \in (0, \infty)$ and the space $x \in [0, L]$.   The frequency of the vibration at the $n^{th}$ mode (at a location $x$) is $f_n = \frac{n c}{2 L}$ ($c$ is the wave speed or called a frequency number). 
+
+From the definitions of $A_n$ and $B_n$, they are actually the Fourier coefficients of the initial values of $f(x)$ and $g(x)$, respectively. 
+
+Now we consider an actual 'string' as above defined in the domain if $[0,\pi]$. With the wave number of $c = 1$, the following two different sets of initial values are defined (besides the same boundary conditions of $u(0, t) = u(0, \pi) = 0$):
+
+Condition A: initiated with a displacement only 
+\[
+\begin{array}{lr}
+u(x, 0) = f(x) = x^2(\pi-x) \\
+\dot{u}(x, 0) = g(x) =0
+\end{array}
+\]
+
+Condition B: initiated with a velocity only  
+\[
+\begin{array}{lr}
+u(x, 0) = f(x) = 0 \\
+\dot{u}(x, 0) = g(x) =1
+\end{array}
+\]
+
+\pmb{Questions}: 
+\begin{enumerate}
+\item[(1)] Given Condition A, solve for the general solution, and write out the first four items (i.e. n = 1, 2, 3 and 4).
+\item[(2)] [Requires Matlab]. Plot the profiles given the four terms individually (in four different plots); at each plot, try to draw the ‘snapshot’ of the vibrating strings at the times of $t$ = 0, 1, 2, and 3, respectively. This means that at each mode (e.g. n = 1), you ‘capture’ the vibration at different times ($t$ = 0, 1, 2, and 3). Then plot the summed four terms.
+\item [(3)] By differentiation, write out the velocity solution of the wave. Again write out the first four terms.
+\item[(4)] [Require Matlab]. Plot the vibration given the four terms at the location of $x = \pi / 3, \pi / 2, 2 \pi / 3$ over a time of $t \in [0, 10]$. Then plot the summed vibration over the time of $[0, 10]$.
+\item[(5)] Repeat (1) and (4) for the B condition (Hint: suggest that you code everything in Matlab; then by changing the initial functions (A or B), it would be done automatically).
+ \end{enumerate}
+
+
+\end{document}

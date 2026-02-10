@@ -1,0 +1,130 @@
+%% AMS-LaTeX Created with the Wolfram Language : www.wolfram.com
+
+\documentclass[12pt]{article}
+\usepackage{../ce-em-style}
+
+\begin{document}
+\doublespacing	
+
+\title{CE 5516 Homework 02\\
+\vspace{2in}
+\pmb{Name: \rule{2in}{0.15mm}}
+\author{}
+}
+\maketitle
+
+\newpage
+
+\noindent \pmb{Problem 1.} 
+
+\noindent Review Example 4 and 5 in Topic01 Lecture Notes, which involve two step functions: 
+
+\[
+\color{red}
+f(x)= \left\{
+\begin{array}{ll}
+ -1 & 2n-1\leq x<2n \\
+ 1  & 2n\leq x<2n+1 \\
+\end{array}
+\right.
+\]
+
+
+\[
+\color{red}
+F(x)= \left\{
+\begin{array}{ll}
+ -(x - 2 n) & 2n-1\leq x<2n \\
+ x - 2 n & 2n\leq x<2n+1 \\
+\end{array}
+\right.
+\]
+
+
+\noindent (1) Verify that \[ \frac{\dd F(x)}{\dd x} = f(x)\]
+    and \[ \int f(x) \dd x = F(x) + C \] (this latter proof is tricky - you may attempt to evaluate at a select interval then generalize it.)
+
+\noindent (2) In Example 5, we have determinted that $F(x)$ has the following Fourier Series:
+\[
+\color{red} F(x) =\sum_{k=0}^{\infty } \frac{8 \sin[\frac{\pi x}{2} (2 k + 1) ]^2 }{(2 k + 1)^2 \pi^2}
+\].
+
+Taking $x = 4.5$ (i.e., $n= 2$), and considering one, two, three, and four terms (e.g., to have four terms, sum up with $k = 0, 1, 2, 3$), respectively, compare the FS-based estimates against the true value of $F(4.5)$.
+
+
+
+\newpage
+
+\noindent \pmb{Problem 2.} Having learned both Fourier series (FS) and the continuous Fourier transform (CFT), we have the following basics:
+
+\begin{itemize}
+    \item A periodic function $f(x)$ defined on $\mathbb{R}$ (with a fundamental period of $2l$) can be expanded into a Fourier series. In complex form, the Fourier series coefficients are
+    \[
+    c_n = \frac{1}{2l} \int_{-l}^{l} f(x)\,e^{-\I\frac{n \pi}{l} x}\,\dd x.
+    \]
+
+    Here we define $\omega_n = \frac{n \pi}{l}$ as a discrete (circular) frequency, related to the period $T_n$ by $\omega_n = \frac{2\pi}{T_n}$.
+
+    \item A nonperiodic function $f(x)$ can be treated as having a period $T=2\infty$ (i.e., $l=\infty$). As $l\to\infty$, the spacing between adjacent frequencies, $\Delta\omega = \omega_{n+1}-\omega_n$, approaches zero, and the discrete set $\{\omega_n\}$ becomes a continuous frequency variable $\omega$. This leads to the continuous Fourier transform (CFT) \footnote{We are using the mathematics (harmonic analysis) convetion here of placing $\frac{1}{2\pi}$ in the CFT side to be consistent with the FS coeficients.}.
+
+\begin{equation}
+    F(\omega)=\frac{1}{2\pi}\int_{-\infty}^{\infty} f(x)\,e^{-\I \omega x}\,\dd x.
+    \label{eq:FT}
+\end{equation}
+
+For a nonperiodic $f(x)$, it is reconstructed from $F(\omega)$ by the inverse CFT (ICFT):
+\[
+    f(x) = \int_{-\infty}^{\infty} F(\omega)\,e^{\I \omega x}\,\dd \omega.
+\]
+\end{itemize} 
+
+In this problem, through basic algebraic operations, let's understand the two formulations and the key insight:
+What happens if a function $f(x)$ is periodic---what does its Fourier transform look like?
+
+Given a function of $f(x)$
+   \[
+    f(x) = \sin(\pi x) + 2 \cos(2 \pi x),
+    \]
+
+
+\begin{enumerate}
+    \item What are the periods of this function? What is the fundamental period? Also write them in terms of circular frequencies.
+
+    $T_1 = \blank$, $\omega_1 = \blank$ \\
+
+$T_2 = \blank$, $\omega_2 = \blank$
+
+
+    \item Comparing it with the standard Fourier Series expression, write out directly (by comparing the Real form of Fourier Series):
+
+    $a_0 = \blank$ \\
+    $a_1 = \blank$,  $b_1 = \blank$ \\
+    $a_2 = \blank$,  $b_2 = \blank$ 
+  
+    \item Using the relations between the complex FS coeficients and the Real FS coeficients, compute all $C_n$'s ($n= -2, -1, 0, 1, 2$):
+
+\textit{Hint: recall we have the following relations:}
+\[
+c_n = 
+\begin{cases}
+ \frac{a_n-i b_n}{2} & n>0 \\
+ a_0 & n=0 \\
+ \frac{a_{|n|}+i b_{|n|}}{2} & n<0
+\end{cases} 
+\]
+
+and check if $c_{-n}$ is the conjugate of $c_n$.
+
+\item Use Euler's formula to express $\cos(\omega_2 x)$ and $\sin(\omega_1 x)$ (i.e., $\omega_1 = \pi$ and $\omega_2 = 2\pi$), then write out $f(x)$ in terms of exponentials. \textit{Hint: from this step, we have the reconstruction of $f(x)$ in the complex form.}
+
+\item Using a basic CFT identity (under the convention in Eq.~\eqref{eq:FT}),
+\[
+    \mathcal{F}\bigl[e^{\I \omega_0 x}\bigr]= \delta(\omega- \omega_0),
+\]
+recognize the full-form CFT for the given $f(x)$, based on the Euler-formula expansion you obtained above.
+
+    \item Comment and remarks about: (1) since the given $f(x)$ is continuous and periodic, we have discrete Fourier series coefficients $c_n$; (2) yet, the CFT is typically introduced for nonperiodic signals and produces a function $F(\omega)$. In the end, is the $F(\omega)$ of the given periodic $f(x)$ a continuous function? \textit{Your final answer for $F(\omega)$ should appear as a weighted sum of Dirac delta spikes located at the harmonic frequencies (here at $\omega=\pm\pi$ and $\omega=\pm 2\pi$, plus any $\omega=0$ term if present).}
+
+\end{enumerate}
+
+\end{document}

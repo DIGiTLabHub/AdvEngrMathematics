@@ -1,0 +1,114 @@
+%% AMS-LaTeX Created with the Wolfram Language : www.wolfram.com
+
+\documentclass[12pt]{article}
+\usepackage{../ce-em-style}
+
+\begin{document}
+\doublespacing	
+
+\title{CE 5516 Homework 02\\
+\vspace{2in}
+\pmb{Name: \rule{2in}{0.15mm}}
+\author{}
+}
+\maketitle
+
+\newpage
+
+\noindent \pmb{Problem 1.} 
+
+
+\section*{Problem 1}
+In class, we learned the method of characteristics to solve the 1-D wave equation:  
+\[
+c \frac{\partial u(x,t)}{\partial x} + \frac{\partial u(x,t)}{\partial t} = 0
+\]
+where $c$ is the wave speed constant.
+
+With the method of characteristics, three ODEs are created, which lead to three solutions: 
+\[
+\begin{array} {lll}
+     t & = r & (1) \\
+     x & = ct + x0 & (2a)\\
+     & \textrm{or} & \\
+     t & = \frac{x}{c} + t0 & (2b)\\
+     \textrm{and} \\
+     u(r) & = constant  & (3)
+\end{array}
+\]
+where $r$ is the length metric that is defined along the projected contours of the surface $u(x,t)$ in the $x-t$ plane. The symbols $x0$ indicates the constant that when $t= 0$, $x=x0$; and $t0$ indicates when $x=0$, $t = t0$. 
+
+Eq. $u(r) = constant$ prescribes that the shape of the wave $u(x, t)$, when following the contour in the $x-t$ plane, does not change. When the problem is an initial-value problem (IVP), at $t = 0$, from Eq. (2a), we have $x = x0$; at this \textit{moment}, if $u(x, t=0) = f(x)$ as the initial value, then $f(x) = f(x0)$. This means that we know the shape value of the wave is $f(x0)$. For example, if $f(x) = \sin(x)$, then $f(x0) = \sin(x0)$. When $r$ varies (implying $(x(r), t(r))$ changes along the characteristic, which is Equation 2a), then the wave equation (the solution) is obtained by replacing $x0$ by $x - ct$ based on Eq. (2a). 
+
+Let's explore an initial-boundary-value problem (IBVP), we need to have two sub-domains as divided by the line $x = c \times t$ in the $x-t$ plane. In the $\{R1 |  x - c\ t >= 0 \}$ sub-domain, it is an IVP problem; the process, featuring the replacement of $x0$ by $x - c t$, is given above. 
+
+In the $\{R2 |  x - c\ t < 0 \}$ subdomain, we recognize that  when $x = 0$, the wave is defined as $t = t0$ from Eq. (2b). Similarly, at this \textit{location}, if $u(x = 0, t) = g(t)$ is given as a boundary value, then $g(t0)$ is obtained. After the wave leaves this boundary location, the wave remains its shape values too. In this subdomain, the solution $u(x, t)$) is obtained by replacing $t0$ in $g(t0)$ by $t - x / c$. 
+
+
+
+In this problem, we exercise on a real IBVP problem.
+
+\begin{tcolorbox}
+\pmb{Solve} \\
+\[ 
+\frac {\partial u(x, t)} {\partial x} + 5 \frac{\partial u(x, t)}{\partial t} = 0
+\]
+\\
+subject to
+\[
+\begin{array}{lr}
+x > 0, t > 0 & \\
+u(x, 0) = \sin(2 \pi x) & \\
+u(0, t) = \exp(-t^2)
+\end{array}
+\]
+\end{tcolorbox}
+
+\begin{itemize}
+    \item[(1)] Using the Method of Characteristics, and convert the PDE into ODEs (\textit{Hint: check the coefficients of the PDEs; what is the wave velocity term?}).
+    \item[(2)] Using the initial-value and boundary-value functions, solve the unknown wave equation $u(x,t)$. 
+    \textit{Hint: you don't need to provide the reasoning process above, and simply use the `replacement' rules above}.
+    
+    \item[(3)] Please learn and run the following Matlab code. \textcolor{red}{There is one line in the code that is wrong}. Please correct it after you understand it.
+    
+    \item [(4)] Print out the surface plots with contour. 
+    
+    \item[(5)] Explain if the surface and the contour plots are consistent with what you expect (you can use the rotation tool in the figure of Matlab and inspect it).
+
+\newpage
+
+\begin{lstlisting}
+% homework 3 P2 plot
+close all; clc;
+c = 1/5; % the wave speed; note - it is 1/5.
+x_ = 0:0.02:2;
+t_ = x_ / c;
+% in order to plot a surface function u(x, t), need to define the base grids of (x, t)
+[x, t] = meshgrid(x_, t_); 
+
+% create a matrix to contain u(x, t) of the same size of x or t
+u = zeros(size(x)); 
+
+% extract the positions of (x - c * t > 0)
+ix0 = x - c * t >= 0;
+% extract the positions of (t - x / c > 0)
+it0 = t - x / c > 0;
+
+% at x - c * t > 0
+u(ix0) = sin(2 * pi * (x(ix0) - c * t(ix0))); % note that only the 'ix0' values are calculated 
+
+% at x - c * t < 0
+u(it0) = sin(2 * pi * (x(it0) - c * t(it0))); % note that only the 'it0' values are calculated 
+
+% surfce plot
+figure; % conduct the surface plot with contour
+surfc(x, t, u);
+xlabel('x'); ylabel('t'); zlabel('u(x, t)');
+\end{lstlisting}
+    
+    
+\end{itemize}
+
+
+
+\end{document}

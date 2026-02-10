@@ -1,0 +1,943 @@
+%% AMS-LaTeX Created with the Wolfram Language : www.wolfram.com
+
+\documentclass[12pt]{article}
+\usepackage{../ce-em-style}
+
+
+\begin{document}
+\doublespacing	
+
+\title{Part - 1: Engineering Math Foundation\\ \large Topic 1: Functions and Series}
+\author{}
+\date{}
+\maketitle
+
+\section{Functions}
+We start with defining \textit{function} in Mathematics. A function can be treated as a mapping that converts a number in one domain (or set) to a number in another domain (set). More formally, it is written as $f: X \mapsto Y$. Given a number $x$ in $X$ (formally, $x \in X$), formally calling it an independent \textit{variable}, by carrying out the function, one obtains another variable $y$ ($y \in Y$). This leads to a mathematical definition of the function: $ y = f(x)$, which is a function of a single variable. 
+
+In Calculus, we have learned the following basic concepts that are defined in a real-number set $\mathbb{R}$ or part of it (e.g., $\mathbb{R}^+$). 
+ \begin{itemize}
+     \item Continuity
+     \item Limit
+     \item Derivative and differentiation
+     \item Integral and integration
+ \end{itemize}
+We will assume that you have such prerequisite knowledge. For a quick refresh, please refer to Appendices A-C. 
+
+\begin{alert-box}
+Among many basic rules for differentiation and integration, the product rule for differentiation and the integration by parts are two of the (extrinsically equivalent) basic methods.
+
+The product rule:
+\[
+% Product rule (differentiation)
+\frac{d}{\dd x}\big(u(x)v(x)\big)=u'(x)v(x)+u(x)v'(x).
+\]
+
+The integration by parts rule:
+\[
+% Integration by parts (indefinite)
+\int u(x)\,v'(x)\,\dd x = u(x)v(x) - \int u'(x)\,v(x)\,\dd x.
+\]
+which are equivalent since:
+\[
+\frac{d}{\dd x}\big(u v\big)=u'v+uv'
+\;\Longrightarrow\;
+uv=\int u'v\,\dd x+\int uv'\,\dd x
+\;\Longrightarrow\;
+\int u\,v'\,\dd x = uv-\int u'v\,\dd x.
+\]
+
+\end{alert-box}
+
+\begin{ex-box}
+\example Using the integration by parts method to solve this integral:
+\[
+I = \int e^{-5x}\,\sin(2\pi f x)\,dx 
+\]
+
+We want to compute
+\[
+I=\int e^{-5x}\sin(2\pi f x)\,dx .
+\]
+
+Apply integration by parts the first time:
+\[
+I
+= -\frac{1}{5}e^{-5x}\sin(2\pi f x)
++ \frac{2\pi f}{5}\int e^{-5x}\cos(2\pi f x)\,dx .
+\]
+
+Introduce a second integral:
+\[
+J=\int e^{-5x}\cos(2\pi f x)\,dx .
+\]
+
+Apply integration by parts again:
+\[
+J
+= -\frac{1}{5}e^{-5x}\cos(2\pi f x)
+- \frac{2\pi f}{5}\int e^{-5x}\sin(2\pi f x)\,dx
+= -\frac{1}{5}e^{-5x}\cos(2\pi f x)
+- \frac{2\pi f}{5}I .
+\]
+
+Substitute \(J\) back into the expression for \(I\):
+\[
+I
+= -\frac{1}{5}e^{-5x}\sin(2\pi f x)
++ \frac{2\pi f}{5}
+\left(
+-\frac{1}{5}e^{-5x}\cos(2\pi f x)
+- \frac{2\pi f}{5}I
+\right).
+\]
+
+Collect terms involving \(I\):
+\[
+\left(1+\frac{(2\pi f)^2}{25}\right)I
+= -\frac{1}{5}e^{-5x}\sin(2\pi f x)
+- \frac{2\pi f}{25}e^{-5x}\cos(2\pi f x).
+\]
+
+Solve for \(I\):
+\[
+I
+= -\frac{e^{-5x}}{25+(2\pi f)^2}
+\Big(5\sin(2\pi f x)+2\pi f\cos(2\pi f x)\Big)
++ C .
+\]
+
+\end{ex-box}
+
+
+Given a function $f(x)$ or $g(x)$ defined in $\mathbb{R} \mapsto \mathbb{R}$, one basic characteristic of the function is its symmetry, which includes two types.
+\begin{itemize}
+    \item   Even function: a function is even when   $f(-x) = f(x) $
+    \item   Odd function: a function is odd when   $f(-x)=-f(x) $
+\end{itemize}
+
+The properties of even/odd functions include:
+\begin{enumerate}
+    \item Most functions are neither even nor odd (such as   $f(x)=2x+1 $,   $f(x) = e^x $).
+    \item  Any function is a summation of an even function and an odd function.
+
+\begin{alert-box}
+   Proof:   $f(x) = f_{\text{even}}(x) + f_{\text{odd}}(x)= [f(x)+f(-x)]/2+[f(x)-f(-x)]/2 $, where   $f_{\text{even}}(x) =[f(x)+f(-x)]/2 $
+and   $f_{\text{odd}}(x) =[f(x)-f(-x)]/2 $ 
+\end{alert-box}
+
+ \item Identities: 
+    \begin{itemize}
+          \item even $\pm $ even = even, odd $\pm $ odd = odd,
+
+        \item  even   $\cdot $ even = even, { }odd   $\cdot $ odd = even, { }even   $\cdot $ odd = odd
+
+         \item $\int_0^x \text{even}\  \mathrm{d}t $ = odd,   $\int_0^x \text{odd}\  \mathrm{d}t $ = even,
+
+        \item  (even){'} = odd, (odd){'} = even
+
+          \item $\int_{-A}^A \text{even}\ \mathrm{d}t = 2\int _0{}^A\text{even}\ \mathrm{d}t $
+          \item $\int_{-A}^A \text{odd}  \ \mathrm{d}t=0 $ 
+    \end{itemize} 
+\end{enumerate}
+
+
+
+
+\section{Periodic Functions}
+\subsection{Definition and Properties}
+Given a function $f(x)$, if  $f(x+T) = f(x) $ for a constant $T>0$, then $f(x)$ is periodic, and $T$ is called a period. When the function $f(x) $ is plotted, it shows a characteristic pattern that $f(x)$ repeats itself every $T$ in its $x$ axis. The common periodic functions include harmonic functions (e.g.   $\sin (x), \cos (2x-1), \tan (10x) $ etc.)
+
+Properties:
+\begin{enumerate}
+ \item If $T$ is a period of   $f(x) $, then 2T, 3T, nT are also periods of   $f(x) $. Therefore, $T$ is usually called a fundamental period.
+
+ \item  If   $f(x) $ is periodic with a period T, then 
+ \begin{itemize}
+     \item Its derivative   $f'(x) $ has a period of T too. 
+     \item $\int_0^x f(t)\mathrm{d}t $ is not a periodic function in general except when  $\int _0{}^T f(t) \mathrm{d}t=0 $. 
+     
+     For example,   $f(x)=\sin(x)$ is periodic  with 2 $\pi $ in $\mathbb{R}$,  $\int_0^x \sin(x')  \mathrm{d}x'= -\cos(x) + 1 $ is periodic, since $\int _0^{2\pi} \sin(x) \mathrm{d}x=0 $. 
+     
+     However, given $f(x)=\sin(x) + 1$ is still periodic with 2 $\pi $ in $\mathbb{R}$,   $\int_0^x [\sin(x')+1]  \mathrm{d}x'=-\cos(x)+x+1 $ is not periodic, since $\int _0^{2\pi} [\sin(x)+1] \mathrm{d}x \neq 0 $. 
+ \end{itemize}
+\end{enumerate}
+
+\begin{ex-box}
+\pmb{\example}:
+
+Determine the periods and even/odd of the following functions
+
+  (1) $\sin (5x), \cos (2 \pi  x), \tan (\pi /2 x) $ { }
+
+ Hint: A simple rule to obtain the period of a harmonic function is: given   $\sin (\alpha  x) $ or   $\cos (\alpha  x) $, then its period is
+simply   $2\pi /\alpha $; given   $\tan (\alpha  x) \text{or} \text{ctan}(\alpha  x) $, then its period is   $\pi /\alpha $.
+
+  (2) Given the piece-wise function:
+\[
+f(x) = \left\{ 
+\begin{array}{ll}
+ -1 & 2n-1\leq x<2n \\
+ 1 & 2n\leq x<2n+1 \\
+\end{array}
+\right.
+\]
+
+Hint: Given such a function, the simplest approach can be (1) plot the functions and see the patterns; (2) just let n = 1 and n =2, and it
+will be found that the function repeats {`}-1{'} or {`}1{'} every 2 line segments. Therefore, $T = 2$.
+
+\end{ex-box}
+
+\subsection{Harmonic Functions}
+A special group of periodic functions that are key to Fourier analysis with a period of   $2l, l, l/2, l/4\text{  }\text{...} $, which are called harmonic functions. 
+
+\begin{enumerate}
+
+     \item   $\sin \left(\frac{\pi  x}{l}\right) $,   $\cos \left(\frac{\pi  x}{l}\right) $:   $T = 2 l $
+
+      \item   $\sin \left(\frac{2\pi  x}{l}\right) $,   $\cos \left(\frac{2\pi  x}{l}\right) $:   $T = l $
+
+     \item    $\sin \left(\frac{n \pi  x}{l}\right) $,   $\cos \left(\frac{n \pi  x}{l}\right): T = 2l / n $
+
+\end{enumerate}
+we see that the general functions of $\sin \left(\frac{n \pi  x} {l} \right)$ or $\cos\left(\frac{n \pi  x} {l} \right)$ with their fundamental periods of $T_n = \frac{2l}{n}$; yet, they share the common period of $T = n \times \frac{2l}{n} = 2l$.
+
+\begin{alert-box}
+
+\pmb{Period and Frequency} 
+\begin{itemize}
+
+    \item The $\sin$ and $\cos$ functions are called harmonic
+ functions because they appear in the harmonic oscillator. The term "harmonic" comes from a point on a taut string that is undergoing harmonic motion. In mathematics, general harmonic functions are functions that satisfy Laplace's equation. We will introduce Laplace's equation in Part 2.
+
+    \item Given the sequence of periods of $T = 2l, T = l, \cdots, T= \frac{2l}{n}$, we can follow physics and define the frequency numbers using the formula $f_z = \frac{1}{T}$ or $\omega = \frac{2\pi}{T} = 2\pi f_z$, termed \textit{frequency} and \textit{circular frequency}. Then, we have an increasing sequence of frequencies for the functions of $\sin(\frac{n\pi}{l}x)$ or $\cos(\frac{n\pi}{l}x)$.
+
+\end{itemize}
+
+\end{alert-box}
+
+Basically, by introducing the coefficient of $n \pi /l$, the $\sin$ and $\cos$ functions have decreasing periods from $2l$, $l$ and in general to $2l/n$ now, and $l$ can be any real value (including $\pi$). Equivalently, these basic functions (later on, they are called `basis functions') have increasing frequencies of $\frac{1}{2l}$, $\frac{1}{l}$ to $\frac{n}{2l}$), as $n$ takes a larger integer. Geometrically, if one plots these functions (or signals), as $n$ increases, the signals display closer (more compressed) shapes (peaks are closer); in other words, as $n$ increases, they have higher frequency contents. 
+
+
+
+This is the starting point that we can start thinking that for any function defined in time or space ($t$ or $x$), there are two lenses to look at a signal: (1) through the time or space axis as it is defined; and (2) through its frequency-domain contents (indexed by $n$), which relates to Fourier series and Fourier transform later.
+
+
+Note that, if $n = 0$, then $\sin(0 \frac{\pi x}{l}) = 0$ and $\cos(0 \frac{\pi x}{l}) = 1$ with $T = \inf$ and $f = 0$, which indicates a constant function without `oscillation' or with a zero-frequency. This is significant too as a signal can have zero-frequency contents.
+
+
+Properties of these harmonic functions:
+\begin{enumerate}
+
+    \item    $\int_{-l}^l \sin \left(\frac{n \pi  x}{l}\right)  \mathrm{d}x =\int_{-l}^l \cos \left(\frac{n \pi  x}{l}\right)  \mathrm{d}x =0 $ for   $n \neq  0 $
+
+    \item   $\int _{-l}^l\sin \left(\frac{n \pi  x}{l}\right)\cos \left(\frac{m \pi  x}{l}\right) \mathrm{d}x =0 $ for all   $n$ \text{and} $m$ (this implies that the   $\sin (n \pi  x/ l) $and   $\cos (n \pi  x/ l) $ are always \textit{orthogonal}; recall the dot product of two orthogonal vectors as rays is equal to zero, and the orthogonal concept here is similar).
+
+    \item $\int _{-l}^l\sin \left(\frac{n \pi  x}{l}\right)\sin \left(\frac{m \pi  x}{l}\right) \mathrm{d}x =0 $ and $\int _{-l}^l\cos \left(\frac{n \pi x}{l}\right)\cos \left(\frac{m \pi  x}{l}\right)\mathrm{d}x =0 $ for   $n $ $\neq $   $m $ (this implies   $\sin (n \pi  x/ l) $and   $\sin (n \pi  x/ l) $ will be also orthogonal if   $m \neq n $). The Kronecker delta notation is introduced below.
+
+     \item  $\int _{-l}^l\sin \left(\frac{n \pi  x}{l}\right)\sin \left(\frac{n \pi  x}{l}\right)\mathrm{d}x =l $ and   $\int _{-l}^l\cos \left(\frac{n \pi  x}{l}\right)\cos \left(\frac{n \pi  x}{l}\right)\mathrm{d}x =l $ for $m = n$
+\end{enumerate}
+
+\begin{alert-box}
+\pmb{Orthogonality as an inner product (optional).}
+A clean way to formalize the orthogonality statements above is to define an inner product on functions over $[-l,l]$:
+\[
+\langle f, g \rangle = \int_{-l}^{l} f(x)\,g(x)\,\mathrm{d}x.
+\]
+Then two functions are called \emph{orthogonal} on $[-l,l]$ if $\langle f,g\rangle=0$.
+This viewpoint will later connect Fourier series/transform with vector spaces, norms, and projections.
+\end{alert-box}
+
+An interesting notation can be introduced to capture orthogonality in a compact way: the \textit{Kronecker delta}
+\[
+\delta_{m,n} = \begin{cases} 
+1 & \text{if } m = n, \\
+0 & \text{if } m \neq n.
+\end{cases}
+\]
+
+The Kronecker delta is a simple yet powerful tool in mathematics, particularly in linear algebra and tensor calculus. We will use it many times in this class.
+
+\begin{alert-box}
+\pmb{Remark (Kronecker vs Dirac delta).}
+$\delta_{m,n}$ is a \emph{discrete} object (for integers $m,n$). The \emph{Dirac delta} $\delta(x)$ is a different (continuous) object used in integral identities. They play similar roles (discrete vs continuous), but they are not the same.
+\end{alert-box}
+
+At this moment, the orthogonality properties between two $\sin$ functions at different integer frequencies (of $\frac{n}{2l}$) can be written as:
+\[\frac{1}{l}
+\int _{-l}^l\sin \left(\frac{n \pi  x}{l}\right)\sin \left(\frac{m \pi  x}{l}\right) \,\mathrm{d}x = \delta_{m,n}
+\]
+and
+\[
+\frac{1}{l} \int _{-l}^l\cos \left(\frac{n \pi  x}{l}\right)\cos \left(\frac{m \pi  x}{l}\right) \,\mathrm{d}x = \delta_{m,n}.
+\]
+
+\section{Series}
+
+\subsection{Taylor Series}
+
+To study Taylor series, we will start with power series. Power series is a linear combination of polynomials of the variable $x$ weighted by a set of constant variables (as coefficients):
+\[
+\sum a_nx^n= a_0+ a_1x+a_2x^2+ \text{...} 
+\]
+
+Given a function \( f(x) \), if it is indefinitely differentiable at $x=a$, it can be expressed as an infinite sum based on its derivatives at $x=a$. The Taylor series of a function \( f(x) \) about a point \( a \) is given by:
+\[
+f(x) = f(a) + f'(a)(x-a) + \frac{f''(a)}{2!}(x-a)^2 + \cdots + \frac{f^{(n)}(a)}{n!}(x-a)^n + \cdots
+\]
+Using summation notation, the series is
+\[
+f(x) = \sum_{n=0}^{\infty} \frac{f^{(n)}(a)}{n!}(x - a)^n.
+\]
+
+The Taylor series can be expanded about any point $a$. If $a = 0$ is assumed (Maclaurin series), then we have
+\[
+f(x)= f(0)+f'(0)x+\frac{f''(0)}{2!}x^2+\cdots+\frac{f^{(n)}(0)}{n!}x^n+\cdots
+= \sum_{n=0}^{\infty} \frac{f^{(n)}(0)}{n!}x^n.
+\]
+
+Therefore, in terms of the power series, one sees that $a_0= f(0)$ and   $a_n=\frac{f^{(n)}(0) }{n!} $. The Taylor series defines a way of representation for expanding a continuous function. If the function is infinitely differentiable at a select point $x_0 $, it is expressed as an infinite sum of terms that are calculated from the values of the function{'}s derivatives at the point.
+
+Utilizing the Taylor series, many common functions can be expanded as power series, e.g., for $(1-x)^{-1}$, at $x = 0$, which yields:
+\[
+(1-x)^{-1} = 1+x+x^2+x^3+x^4+x^5+x^6+x^7+x^8+x^9+x^{10}+O(x^{11}) 
+\]
+which is called the geometric series. Also,
+
+\[
+\log (1-x) = -x - 1/2x^2-1/3x^3-\text{...}
+\]
+
+\[
+e^x= 1+ x/1!+\left.x^2\right/2!+\left.x^3\right/3!+\text{..}
+\]
+
+In general, many common functions admit a convergent Taylor expansion about a point $a$ within some radius of convergence, including polynomials, exponential
+functions ($e^x$), and the $\sin$ or $\cos$ functions. Some functions fail to have a Taylor series at a point (e.g., $|x|$ at $0$ is not differentiable), and some are infinitely differentiable but their Taylor series may not represent the function (e.g., $e^{-1/x^2}$ about $x=0$).
+
+\begin{alert-box}
+
+\noindent \pmb{Convergence of Taylor Series}
+
+The Taylor series of a function does not always converge to the function itself. The convergence depends on several factors, including the function being expanded and the point around which the expansion is made. The series can converge under the following scenarios:
+\begin{itemize}
+
+    \item \textit{Analytic Functions}: If the function \( f(x) \) is analytic at point \( a \), then the Taylor series converges to \( f(x) \) in some neighborhood around \( a \). A function is analytic at a point if it is \underline{infinitely differentiable} at that point and the series converges to the function.
+
+    \item \textit{Radius of Convergence}: For a given point \( a \), there often exists a radius of convergence within which the Taylor series converges. This radius can be found using various criteria, such as the ratio test.
+
+    \item \textit{Point of Expansion}: The convergence can be different for different points of expansion. For example, the Taylor series of \( \frac{1}{1-x} \) about \( x=0 \) converges for \( |x| < 1 \) but diverges outside this interval.
+\end{itemize}
+
+
+Several other relevant concepts: 
+\begin{itemize}
+    \item \textit{Type of Convergence}: It's important to distinguish between point-wise convergence (where the series converges to \( f(x) \) at each individual point) and uniform convergence (where the convergence is uniform in a certain interval).
+
+    \item \textit{Special Cases}: For some functions, the Taylor series may not converge to the function at any point other than the expansion point, even though the function is infinitely differentiable. A classic example is \( e^{-1/x^2} \), whose Taylor series around 0 is identically zero.
+
+    \item \textit{Periodic and Even/Odd Functions}: For periodic functions, or functions that are even or odd, the convergence properties can sometimes be more easily analyzed.
+\end{itemize}
+\end{alert-box}
+
+\begin{ex-box}
+\noindent \pmb{\example: Application of Taylor Series}
+
+A projectile motion with air resistance is governed by the following equations:
+\[
+\frac{dv_x}{dt} = -\frac{c}{m}v_x, \quad \frac{dv_y}{dt} = -g - \frac{c}{m}v_y,
+\]
+where:
+\begin{itemize}
+    \item \(v_x, v_y\) are the velocity components,
+    \item \(c\) is the drag coefficient,
+    \item \(m\) is the mass of the projectile,
+    \item \(g\) is the acceleration due to gravity.
+\end{itemize}
+Consider conditions: 
+\begin{itemize}
+    \item \(x(0) = 0, y(0) = 0\),
+    \item \(v_x(0) = 20 \, \text{m/s}, v_y(0) = 30 \, \text{m/s}\),
+    \item \(c = 0.1 \, \text{kg/s}, m = 2 \, \text{kg}, g = 9.8 \, \text{m/s}^2\).
+\end{itemize}
+
+Question: estimate the projective motion function as a $[x(t), y(t)]$.
+
+\pmb {Solution}
+To simplify, we use the Taylor series to approximate the position of the projectile as a function of time, \(x(t)\) and \(y(t)\), to the first few terms.
+
+
+The Taylor series expansion for the position is:
+\[
+x(t) = x(0) + v_x(0)t + \frac{1}{2}a_x(0)t^2 + \cdots,
+\]
+\[
+y(t) = y(0) + v_y(0)t + \frac{1}{2}a_y(0)t^2 + \cdots,
+\]
+where \(a_x(0)\) and \(a_y(0)\) are the initial accelerations.
+
+\end{ex-box}
+\begin{ex-box}
+
+Using the equations of motion:
+\[
+a_x(0) = -\frac{c}{m}v_x(0), \quad a_y(0) = -g - \frac{c}{m}v_y(0).
+\]
+
+
+Substituting into the Taylor series, we get:
+\[
+x(t) \approx x(0) + v_x(0)t - \frac{1}{2}\frac{c}{m}v_x(0)t^2,
+\]
+\[
+y(t) \approx y(0) + v_y(0)t - \frac{1}{2}gt^2 - \frac{1}{2}\frac{c}{m}v_y(0)t^2.
+\]
+
+
+
+The approximate positions are:
+\[
+x(t) \approx 20t - 0.5 \cdot \frac{0.1}{2} \cdot 20 \cdot t^2 = 20t - 0.5t^2,
+\]
+\[
+y(t) \approx 30t - 0.5 \cdot 9.8 \cdot t^2 - 0.5 \cdot \frac{0.1}{2} \cdot 30 \cdot t^2 = 30t - 4.9t^2 - 0.75t^2.
+\]
+
+Simplify:
+\[
+x(t) \approx 20t - 0.5t^2,
+\]
+\[
+y(t) \approx 30t - 5.65t^2.
+\]
+
+\end{ex-box}
+
+\subsection{Fourier Series}
+
+Before introducing Fourier series, it is worth stating why we care in civil and mechanical engineering: many measured signals (e.g., structural acceleration from an accelerometer, strain-gauge readings, wind/load time histories, machinery vibrations) are approximately periodic over a window of time or can be analyzed locally as if they were. Fourier series provides a principled way to \emph{project} a signal onto harmonic components (sines and cosines), so that the dominant frequencies and their amplitudes can be identified, compared, filtered, and connected to physical behavior (e.g., resonance and modal response).
+
+
+\subsubsection{Definition}
+% First of all,  Fourier series and its extension Fourier Transform are one of the cornerstones for modern engineering mathematics and analysis. Let's start with Fourier Series. 
+
+A Fourier series is an expansion of a \textit{periodic function} $f(x)$ in terms of an infinite sum of sines and cosines. The computation and study of Fourier series is known as \textit{Harmonic Analysis} and is extremely useful as a way to break up an arbitrary periodic function into a set of simple terms that can be plugged in, solved individually, and then recombined to obtain the solution to the original problem or an approximation to it to whatever accuracy is desired or practical.
+
+Less strictly speaking, the Fourier Series states that given any periodic function defined on Real $f(x) $ with a period of   $2l $, it can
+be decomposed into a sum of (possibly infinite) set of simple harmonic functions, namely sines and cosines. The resulting series is called Fourier Series:
+\[
+f(x) = a_0+ \sum _{n=1}^{\infty } \left[a_n \cos \left(\frac{n \pi  x}{l}\right) + b_n\sin \left(\frac{n \pi
+ x}{l}\right)\right] 
+\]
+where $2l $ is the fundamental period of the function   $f(x) $. When expending this series, it means that the original function is a summation
+of sinusoidal (including sin and cos) functions with decreasing periods ($2l, l, l/ 2, \text{...})$.
+
+Using the identities for the $\sin \left(\frac{n \pi  x}{l}\right) $ and $\cos \left(\frac{n \pi  x}{l}\right) $, the coefficients in the
+above Fourier series can be easily obtained. For the coefficient of $a_n$, we can multiple both sides by $\cos \left(\frac{n \pi  x}{l}\right)$ and take integral in the periodic interval of $[-l, l]$.
+\begin{align*}
+    \int_{-l}^l \cos \left(\frac{m \pi  x}{l}\right) f(x) \,\mathrm{d}x  & = \\
+    & = \int_{-l}^l a_0 \cos \left(\frac{m \pi  x}{l}\right) \,\mathrm{d}x +\\
+    &\quad + \sum _{n=1}^{\infty } \int_{-l}^l a_n \cos \left(\frac{n \pi  x}{l}\right) \cos \left(\frac{m \pi  x}{l}\right) \,\mathrm{d}x  \\
+    &\quad + \sum _{n=1}^{\infty } \int_{-l}^l b_n  \sin \left(\frac{n \pi x}{l}\right) \cos \left(\frac{m \pi  x}{l}\right)\,\mathrm{d}x  \\
+ & = 0 + l \sum_{n = 1}^\infty a_n \delta_{m,n} + 0 \\
+ & = l a_m.
+\end{align*}
+This gives the solution $a_m = \frac{1}{l}\int _{-l}^l f(x)\cos \left(\frac{m \pi x}{l}\right) \,\mathrm{d}x$.
+To sum, we have
+\begin{itemize}
+    \item $a_0 = \frac{1}{2l}\int_{-l}^l f(x)  \mathrm{d}x$  (implying $a_0$ is the average {`}height{'} of the function within a period segment of $[-l, l]$).
+
+    \item $a_n = \frac{1}{l}\int _{-l}^lf(x)\cos \left(\frac{n \pi x}{l}\right) \mathrm{d}x $ (recall the previous orthogonality between sin and cos)
+
+    \item $b_n = \frac{1}{l}\int _{-l}^lf(x)\sin \left(\frac{n \pi  x}{l}\right) \mathrm{d}x $ (recall the previous orthogonality between sin and cos)
+\end{itemize}
+
+These three expressions serve as the {`}templates{'} for determining the coefficients in a Fourier series. 
+
+% There exist some special cases: from the definitions of $a_0$, $a_n$ and $b_n$, it is easy to see that given a function $f(x)$,
+
+% \begin{itemize}
+% \item if $f(x)$ is odd, its Fourier's series has only $\sin$ terms and all $a_n$ =0. 
+% \[
+% f(x) = \sum _{n=1}^{\infty } \left[b_n\sin \left(\frac{n \pi
+%  x}{l}\right)\right] 
+% \]
+% \item if $f(x)$ is even, its Fourier's series has only $\cos$ terms and all $b_n$ =0. 
+% \[
+% f(x) = \frac{a_0}{2} + \sum _{n=1}^{\infty } \left[a_n\cos \left(\frac{n \pi
+%  x}{l}\right)\right] 
+% \]
+% \end{itemize}
+
+
+\subsubsection{Convergence}
+For engineering use, it is often enough to know that Fourier series approximates a periodic signal increasingly well as more terms are included, with special behavior near discontinuities (see the example below).
+
+\begin{alert-box}
+\pmb{Convergence theorem (optional rigor for completeness).}
+Suppose $f(x)$ is a periodic function with $T = 2l$ and $f(x)$ and $f'(x)$ are piecewise continuous on $[-l, l]$. Its Fourier series
+\[
+a_0+ \sum _{n=1}^{\infty } \left[a_n\cos \left(\frac{n \pi  x}{l}\right) + b_n\sin \left(\frac{n \pi  x}{l}\right)\right]
+\]
+converges to $f(x)$ at points where $f$ is continuous. At a discontinuity, the series converges to the midpoint value
+\[
+\frac{f(x^-)+f(x^+)}{2}.
+\]
+\end{alert-box}
+
+In most applications, measured signals are treated as continuous in the measured domain; however, discontinuities appear frequently in idealized models (e.g., step or pulse functions), which motivates the following example.
+
+\begin{ex-box}
+\pmb{\example} 
+
+Consider the analytical step function defined before
+\[
+f(x)=
+\left\{
+\begin{array}{ll}
+-1 & 2n-1\leq x< 2n \\
+ 1 & 2n\leq x< 2n+1 \\
+\end{array}
+\right.
+\]
+and determine its Fourier coefficients.
+
+\pmb{Solution}
+From before, the period of the function is  $T = 2 l $ and hence $l = 1 $
+\[ a_0=\frac{1}{2l}\int_{-l}^l f(x)  \mathrm{d}x= \frac{1}{2}\int_{-1}^1 f(x)  \mathrm{d}x=\text{             }= \frac{1}{2}\int_{-1}^0 -1 \ 
+\mathrm{d}x+ \frac{1}{2}\int_0^1 1  \mathrm{d}x=0 
+\]
+
+\begin{align*}
+    a_n & = \frac{1}{l}\int _{-l}^lf(x)\cos \left(\frac{n \pi  x}{l}\right) \mathrm{d}x  \\
+    & = \int _{-1}^0-\cos \left(\frac{n \pi  x}{l}\right) \mathrm{d}x+\int _0^1\cos \left(\frac{n \pi  x}{l}\right) \mathrm{d}x\\
+    & = -\sin (n \pi  x) / (n \pi )|_{-1}^0+ \sin (n \pi  x) / (n \pi )|_0^1\\
+    & =0+0 = 0
+\end{align*}
+\begin{align*}
+    b_n &= \frac{1}{l}\int _{-l}^lf(x)\sin \left(\frac{n \pi  x}{l}\right) \mathrm{d}x \\
+    & = \int _{-1}^0-\sin \left(\frac{n \pi  x}{l}\right) \mathrm{d}x+\int _0{}^1\sin \left(\frac{n \pi  x}{l}\right) \mathrm{d}x \\
+    & =  \cos (n \pi  x) / (n \pi )|_{-1}^0- \cos (n \pi  x) / (n \pi )|_0^1\\
+    & = \frac{2}{n \pi }[1-\cos (n \pi )] 
+\end{align*}
+$b_n$ then can be expressed as:
+\[
+b_n = 
+ \left\{ 
+\begin{array}{ll}
+ 0 & n = 2 k \\
+ \frac{4}{n \pi } & n = 2k + 1 \\
+\end{array}
+\right.
+\]
+where $k = 0, 1, 2 ...$
+\end{ex-box}
+
+\begin{ex-box}
+Therefore, the Fourier series for the function is 
+\begin{align*}
+a_0+ \sum _{n=1}^{\infty } \left[a_n\cos \left(\frac{n \pi  x}{l}\right) + b_n\sin \left(\frac{n \pi  x}{l}\right)\right] = \\
+\sum_{k=0}^{\infty } \frac{4}{(2k+1)\pi }\sin [(2k+1)\pi  x] =
+\\
+\frac{4}{\pi }\left[\frac{\sin (\pi  x) }{1}+ \frac{\sin(3\pi  x)}{3}+\frac{\sin (5\pi  x)}{5}+\text{...}\right] 
+\end{align*}
+
+\end{ex-box}
+
+
+% \begin{ex-box}
+% \pmb{Example 3} Matlab programming.
+
+
+% \textit{Matlab programming is considered OPTIONAL in this course. Nonetheless, many of you, if feel convenient that Matlab is a good tool for working on homework, you can go ahead and use Matlab. In the class, we will focus on the use of Mathcad.}
+
+
+
+% Plot the above series using the first, the first five, and the first ten terms, and compare with the plot of the original function. The following is a snippet of Matlab codes.
+% \end{ex-box}
+
+% \begin{lstlisting}
+% clc; close all; clear all;
+% % define a plotting interval (from -10 to 10)
+% n1 = -3; 
+% n2 = 3;
+% % define a container for x / u(x)
+% ux = []; 
+% x =  [];
+
+% % code for defining the step function
+% % pls understand the matlab functions: size and ones
+% for n = n1 : n2
+%     x_ = (2 * n - 1 : 0.01 : 2 * n)'; % note I define it as a column vector
+%     ux = [ux; -1 * ones(size(x_))];  % fx and x are column vectors as well
+%     x = [x; x_];
+    
+%     x_ = (2 *n : 0.01 : 2 * n+1)';
+%     ux = [ux; 1 * ones(size(x_))];
+    
+%     x = [x; x_];
+% end
+
+% % now given x, we will define different fx estimated by the Fourier series
+% % use only one term
+
+% fx1 = (4 / pi ) * (sin(pi * x) / 1);
+% % use only two terms
+% fx2 = (4 / pi ) * (sin(pi * x) / 1 + sin(3 * pi * x) / 3);
+% % define approximate fx using higher-order FS terms 
+% % use only three terms
+% fx3 = (4 / pi ) * (sin(pi * x) / 1 + sin(3 * pi * x) / 3 + sin(5 * pi * x) / 5); 
+
+% % use 10 terms
+% fx10 = 0;
+% for i = 0 : 9
+%     k = 2 * i + 1;
+%     fx10 = fx10 + sin(pi * x * k) / k;
+% end
+% fx10 = 4 / pi * fx10;
+
+% figure; 
+% plot(x, ux, 'k-', 'linewidth', 2); grid on; hold on;
+% plot(x, fx1, 'r-', 'linewidth', 1); 
+% plot(x, fx2, 'g-', 'linewidth', 1);
+% plot(x, fx3, 'b-', 'linewidth', 1);
+% plot(x, fx10, 'm-', 'linewidth', 1);
+
+% legend('Step function', 'one-term FS', 'two-term FS', 'three-term FS', '10-terms FS');
+
+
+% \end{lstlisting}
+
+% % $\pmb{f[\text{x$\_$}] \text{:=}\text{Piecewise}[\{\{-1,x\geq 1 \&\& x <2\},\{1,x\geq 0 \&\& x<1\}\}];\text{g0}[\text{x$\_$}]\text{:=}(4/\pi )\sin[\pi  x] ;\text{g1}[\text{x$\_$}]\text{:=}(4/\pi )\sin[\pi  x] + 4/(3 \pi ) \sin[3 \pi  x] ;}\\ \pmb{\text{g2}[\text{x$\_$}]\text{:=}(4/\pi )\sin[\pi  x] + 4/(3 \pi ) \sin[3 \pi  x] + 4/(5 \pi ) \sin[5 \pi  x];}\\ \pmb{g[\text{x$\_$},\text{n$\_$}]\text{:=}\text{Sum}[(4/(2k+1)/\pi )\sin[(2k+1)\pi  x],\{k,0,n\}];}\\ \pmb{\text{Plot}[\{f[x],\text{g0}[x],\text{g2}[x],g[x,10]\}, \{x, 0, 10\}]} $
+
+\begin{figure}[ht]
+\caption{Illustrations of approximating a piecewise function using Fourier Series.}
+\centering
+\includegraphics[width=1.0\textwidth]{../figs/Part01Topic01_01.png}
+\end{figure}
+
+Note: near jump discontinuities, partial Fourier series sums typically show oscillatory overshoot/undershoot that does not disappear (it only localizes) as more terms are added; this is known as the \textit{Gibbs phenomenon}.
+
+\subsubsection{Properties of the Fourier Series}
+\begin{enumerate}
+
+     \item  If   $f(x) $ is an even function (and periodic), then   $b_n=0 $ for all   $n $. Then the Fourier series reduces to   $\sum _{n=1}^{\infty
+} a_n\cos \left(\frac{n \pi  x}{l}\right) $
+
+     \item  If   $f(x) $ is an odd function (and periodic), then   $a_n=0 $ for all   $n $. Then the Fourier series reduces to   $\sum _{n=1}^{\infty
+} b_n\sin \left(\frac{n \pi  x}{l}\right) $
+
+     \item  If   $f(x) $ is continuous and   $f'(x) $ is piecewise continuous, let  $f(x) = $
+     
+     $a_0+ \sum _{n=1}^{\infty } \left[a_n\cos \left(\frac{n
+\pi  x}{l}\right) + b_n\sin \left(\frac{n \pi  x}{l}\right)\right] $, then
+
+   (a)   $f'(x) =\text{  }\sum _{n=1}^{\infty } \left[-\frac{n \pi }{l}a_n\sin \left(\frac{n \pi  x}{l}\right) + b_n\frac{n \pi }{l}\cos
+\left(\frac{n \pi  x}{l}\right)\right] $
+
+   (b)   $F(x) = \int_0^x f(t)  \mathrm{d}t = $  $\sum _{n=1}^{\infty } \left[a_{n }\frac{l }{n \pi }\sin \left(\frac{n \pi  x}{l}\right) - b_n\frac{l
+}{n \pi }\cos \left(\frac{n \pi  x}{l}\right)\right]+a_0x $
+
+  Both are obtained through term-wise differentiation or integration. 
+
+     \item  Parseval{'}s Identity:
+
+     $\frac{1}{l}\int_{-l}^l [f(x)]^2  \mathrm{d}x= 2 a_0{}^2+\sum _{n=1}^{\infty } \left(a_n{}^2+b_n{}^2\right) $. 
+
+
+\end{enumerate}
+
+In digital signal processing (e.g., when processing sensor data from a machine or a civil structure), the Parseval{'}s theorem is very important. Consider  $f(t) $ denotes a signal, then the
+summation (integration) of squared   $f(x) $ represents the {`}energy{'} of the signal. This energy is limited by a constant value in terms of the
+summation of the signal{'}s squared Fourier coefficients. Another implication is that the Fourier coefficients, when squared, indicate the {`}energy{'} of the signal at different period/frequency contents in the signal!
+
+\newpage
+
+\begin{ex-box}
+\pmb{\example}
+
+Let's consider the integral function of $f(x)$ given in Examples 2 and 4, which is $F(x) = \int f(x') \mathrm{d} x'$ \footnote{It will be an interesting practice to integrate $f(x)$.}. This function has the following form:
+
+\[
+\color{red}
+F(x)= \left\{
+\begin{array}{ll}
+ -(x - 2 n) & 2n-1\leq x<2n \\
+ x - 2 n & 2n\leq x<2n+1 \\
+\end{array}
+\right.
+\]
+
+Without plotting, still it is easy to see that $F(x)$ is continuous at the intervals ($x = 2 n -1$, $x = 2n$, and $x = 2 n + 1$).
+
+
+Now determine its Fourier series.
+\end{ex-box}
+
+\begin{ex-box}
+\pmb{Solution}: since the Fourier series of $f(x)$ (the derivative of   $F(x) $) is known. The Fourier series of $F(x) $ is obtained from integrating the $f(x)${'}s Fourier series
+\begin{equation*}
+    \begin{split}
+    F(x) & =\int _0^x\sum _{k=0}^{\infty } \frac{4}{(2k+1) \pi }\sin [(2k+1)\pi  t] \mathrm{d} t \\
+    & =\sum _{k=0}^{\infty } \int _0^x \frac{4}{(2k+1) \pi }\sin [(2k+1)\pi  t]   \mathrm{d} t\\
+     & =\sum _{k=0}^{\infty } \frac{-4}{(2k+1)^2 \pi^2} \cos [(2k+1)\pi t] \Bigg|_0^x \\
+    & =\sum _{k=0}^{\infty } \frac{-4}{(2k+1)^2 \pi^2}\{\cos [(2k+1)\pi t]-1\}\\
+    & = \color{red} \frac{8}{\pi^2} \sum_{k=0}^{\infty } \frac{ \sin[\frac{\pi x}{2} (2 k + 1) ]^2 }{(2 k + 1)^2 }
+\end{split}
+\end{equation*}
+
+Note that in this case since $F(x) $ is continuous at 1, and $F(1) = 1 $ and   $\sin [(2k+1)\frac{\pi}{2} ] = -1 $, then obtains $1 = \frac{8}{\pi ^2} \left(1 + \frac{1}{3^2}+\frac{1}{5^2}+\frac{1}{7^2}+\text{...}.\right) $
+
+One can use this expression to calculate $\pi$.
+\end{ex-box}
+
+\section{Fourier Series in Complex Forms}
+Recall the Euler{'}s formula: 
+
+\[
+e^{i t}= \cos (t)+i \sin (t)
+\]This provides a way to {`}compact{'} the Fourier series:
+
+\[ 
+f(x)= a_0+ \sum _{n=1}^{\infty } \left[a_n\cos \left(\frac{n \pi  x}{l}\right) + b_n\sin \left(\frac{n \pi  x}{l}\right)\right]
+\]
+
+To start, one can introduce a complex exponential: $e^{i n \pi  x / l}=\cos \left(\frac{n \pi  x}{l}\right)+i \sin \left(\frac{n \pi  x}{l}\right) $.
+Since the   $\cos \left(\frac{n \pi  x}{l}\right) $ and   $\sin \left(\frac{n \pi  x}{l}\right) $ have a period of   $2l $, the complex exponential
+  $e^{i n \pi  x / l} $ has a period of $2l $ as well. 
+
+The derived two forms are useful when transforming the trigonometric Fourier series to complex-exponential \textit{series}.
+\[
+ \cos \left( \frac{n \pi  x}{l} \right) =\frac{1}{2} \left( e^{i n \pi  x / l}+e^{-i n \pi  x / l} \right)
+\]
+
+\[
+ \sin \left( \frac{n \pi  x}{l} \right) =\frac{1}{2i} \left( e^{i n \pi  x / l} - e^{-i n \pi  x / l} \right)
+\]
+
+
+Then, substitute them into the Real Fourier Series: Replace the cosine and sine terms in the real Fourier series with their exponential equivalents above. Then we can combine Terms by rearranging based on the exponential terms, denoting as $ e^+ = e^{i n \pi  x / l}$ and $e^- = e^{-i n \pi  x / l}$. We will have
+\[
+f(x) = a_0 + \sum _{n=1}^{\infty} \frac{1}{2} ( a_n - b_n i) e^+ + \sum _{n=1}^{\infty} \frac{1}{2} ( a_n + b_n i) e^-.
+\]
+We can further unify the two summation terms by introducing the negative integer $-m = n$; this way, the exponential term $e^-$ becomes $e^+$:
+\[
+f(x) = a_0 + \sum _{n=1}^{\infty} \frac{1}{2} ( a_n - b_n i) e^+ + \sum _{m=-1}^{-\infty} \frac{1}{2} ( a_{-m} + b_{-m} i) e^+.
+\]
+This leads to the following unified and equivalent definition or the so-called Complex-coefficient Fourier Series. 
+
+\pmb{Definition.} The Fourier series of $f(x)$ in terms of the complex exponential is
+\[
+   f(x)=\sum _{n=-\infty }^{n=\infty } \left(c_ne^{i n \pi  x / l}\right)
+\]
+where
+\[
+c_n = \frac{1}{2 l}\int _{-l}^lf(x)e^{-i n \pi  x / l}\ \mathrm{d}x 
+\]
+
+\begin{alert-box}
+\pmb{Coefficient convention (important).}
+In these notes we write the real Fourier series as
+\(f(x)=a_0+\sum_{n=1}^{\infty}[a_n\cos(\frac{n\pi x}{l})+b_n\sin(\frac{n\pi x}{l})]\),
+so $a_0$ is the mean value $a_0=\frac{1}{2l}\int_{-l}^l f(x)\,\mathrm{d}x$. In the complex form, this implies $c_0=a_0$.
+\end{alert-box}
+
+Particularly, the following relations exist for $c_n$, $a_n $ and $b_n$:
+\[
+c_n = 
+\begin{cases}
+ \frac{a_n-i b_n}{2} & n>0 \\
+ a_0 & n=0 \\
+ \frac{a_{|n|}+i b_{|n|}}{2} & n<0
+\end{cases} 
+\]
+The coefficients $c_n $ are complex numbers defined in $\mathbb{C}$ with an important property: 
+\begin{itemize}
+\item $c_{-n} $ is the conjugate of  $c_n $.
+\end{itemize}
+
+Last, we can make the classic statement (which without the formulation above seems counter-intuition) in signal processing and many other fields: any Real periodic function (or signal) can be represented as a sum of weighted complex exponentials. The weights of $c_n$'s are complex numbers, encapsulating both the amplitude and phase information of the original signal.
+
+\begin{ex-box}
+\pmb{\example}
+
+Lets consider the step function again   
+\[
+f(x)=
+\begin{cases}
+ -1 & 2n-1\leq x<2n \\
+ 1 & 2n\leqslant x<2n+1 \\
+\end{cases}
+\]
+whose Fourier series is
+\begin{align*}
+  \sum _{k=0}^{\infty } \frac{4}{(2k+1) \pi }\sin [(2k+1)\pi  x]  & = \\
+& = \sum _{k=0}^{\infty } \frac{4}{(2k+1) \pi }\frac{1}{2}\left(e^{i (2k+1) \pi  x}-e^{-i (2k+1) \pi  x}\right) \\
+& = \sum _{-\infty }^{\infty } \frac{2}{(2k+1) \pi }\text{sgn}(2k+1)e^{i (2k+1) \pi  x} \\
+\end{align*}
+
+A direct solution procedure is to obtain  $c_n $ directly from  $c_n = \frac{1}{2 l}\int _{-l}^lf(x)e^{-i n \pi  x / l}\ \mathrm{d}x $, which will yield $c_k=\frac{2}{(2k+1) \pi }\text{sgn}(2k+1) $. 
+
+\end{ex-box}
+
+\newpage
+
+% \section{Exercise}
+
+% \noindent 1. Try to expand $\sin ^2 (x)$ using Taylor series and at least write out the first three terms. Using \href{https://www.wolframalpha.com/}{WolframAlpha} to verify your results.
+
+% \noindent 2. Test the orthogonality of the following functions by conducting the integration of the product of the two functions (hint: what is their common period $T$?)
+% \[
+% f(x) = \sin(\frac{\pi x} {2})
+% \]
+% and 
+% \[
+% g(x) = \cos(\frac{\pi x} {4})
+% \]
+
+% \noindent 3. Going back to Example 2 and given the Fourier series for the step function, evaluate the function value of $f(x)$ at $x = 1/2$ by taking the first one, two, three, four and five terms, and observe if it converges to 1.
+% \[
+% f(x) = \frac{4}{\pi }\left[\frac{\sin (\pi  x) }{1}+ \frac{\sin(3\pi  x)}{3}+\frac{\sin (5\pi  x)}{5}+\text{...}\right] 
+% \]
+
+\appendix
+
+\section*{Appendix A: Differentiation}
+Given function handles $f$ and $g$ which are defined as $f, g: \mathbb{R} \longrightarrow \mathbb{R}$. 
+
+\textbf{Basic Rules:}
+\begin{itemize}
+    \item Constant Rule: \( \frac{d}{\dd x}c = 0 \)
+    \item Power Rule: \( \frac{d}{\dd x}x^n = nx^{n-1} \)
+    \item Sum Rule: \( \frac{d}{\dd x}(f + g) = f' + g' \)
+    \item Difference Rule: \( \frac{d}{\dd x}(f - g) = f' - g' \)
+\end{itemize}
+
+\textbf{Advanced Rules:}
+\begin{itemize}
+    \item Product Rule: \( \frac{d}{\dd x}(fg) = f'g + fg' \)
+    \item Quotient Rule: \( \frac{d}{\dd x}\left(\frac{f}{g}\right) = \frac{f'g - fg'}{g^2} \)
+    \item Chain Rule: \( \frac{d}{\dd x}f(g(x)) = f'(g(x))g'(x) \)
+    \item Implicit Differentiation
+\end{itemize}
+
+\textbf{Derivatives of Trigonometric Functions:}
+\begin{itemize}
+    \item \( \frac{d}{\dd x}\sin(x) = \cos(x) \)
+    \item \( \frac{d}{\dd x}\cos(x) = -\sin(x) \)
+    \item \( \frac{d}{\dd x}\tan(x) = \sec^2(x) \)
+\end{itemize}
+
+\textbf{Derivatives of Logarithmic and Exponential Functions:}
+\begin{itemize}
+    \item \( \frac{d}{\dd x}e^x = e^x \)
+    \item \( \frac{d}{\dd x}\ln(x) = \frac{1}{x} \)
+\end{itemize}
+
+\textbf{Derivatives of Special Functions:}
+\begin{itemize}
+    \item \( \frac{d}{\dd x}\sqrt{x^2 + a^2} = \frac{x}{\sqrt{x^2 + a^2}} \)
+    \item \( \frac{d}{\dd x}\frac{1}{\sqrt{x^2 + a^2}} = -\frac{x}{(x^2 + a^2)^{3/2}} \)
+\end{itemize}
+
+\section*{Appendix B: Integration}
+\textbf{Basic Rules}
+\begin{itemize}
+    \item \( \int k \, \dd x = kx + C \) for constant \( k \)
+    \item \( \int x^n \, \dd x = \frac{x^{n+1}}{n+1} + C \) for \( n \neq -1 \)
+    \item \( \int \frac{1}{x} \, \dd x = \ln|x| + C \)
+\end{itemize}
+
+\textbf{Integration of Trigonometric Functions:}
+\begin{itemize}
+    \item \( \int \sin(x) \, \dd x = -\cos(x) + C \)
+    \item \( \int \cos(x) \, \dd x = \sin(x) + C \)
+    \item \( \int \sec^2(x) \, \dd x = \tan(x) + C \)
+\end{itemize}
+
+\textbf{Integration Techniques:}
+\begin{itemize}
+    \item Substitution
+    \item Integration by Parts: \( \int u \, dv = uv - \int v \, du \)
+    \item Partial Fractions
+    \item Trigonometric Substitution
+\end{itemize}
+
+\textbf{Integrals of Special Functions:}
+\begin{itemize}
+    \item \( \int \sqrt{x^2 + a^2} \, \dd x = \frac{x}{2}\sqrt{x^2 + a^2} + \frac{a^2}{2} \ln|x + \sqrt{x^2 + a^2}| + C \)
+    \item \( \int \frac{1}{\sqrt{x^2 + a^2}} \, \dd x = \ln|x + \sqrt{x^2 + a^2}| + C \)
+\end{itemize}
+
+\section*{Appendix C: Common Tables}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Function \( f(x) \)} & \textbf{Derivative \( f'(x) \)} & \textbf{Notes} \\
+\hline
+Constant \( c \) & \( 0 \) & The derivative of a constant is always zero. \\
+\hline
+\( x^n \) (Power Rule) & \( nx^{n-1} \) & \( n \) is a real number. \\
+\hline
+\( e^x \) & \( e^x \) & The derivative of \( e^x \) is \( e^x \). \\
+\hline
+\( a^x \) & \( a^x \ln(a) \) & \( a > 0 \) and \( a \neq 1 \). \\
+\hline
+\( \ln(x) \) & \( \frac{1}{x} \) & \( x > 0 \). \\
+\hline
+\( \log_a(x) \) & \( \frac{1}{x \ln(a)} \) & \( a > 0 \) and \( a \neq 1 \). \\
+\hline
+\( \sin(x) \) & \( \cos(x) \) & \\
+\hline
+\( \cos(x) \) & \( -\sin(x) \) & \\
+\hline
+\( \tan(x) \) & \( \sec^2(x) \) & \\
+\hline
+\( \sec(x) \) & \( \sec(x)\tan(x) \) & \\
+\hline
+\( \csc(x) \) & \( -\csc(x)\cot(x) \) & \\
+\hline
+\( \cot(x) \) & \( -\csc^2(x) \) & \\
+\hline
+\( \sqrt{x^2 + a^2} \) & \( \frac{x}{\sqrt{x^2 + a^2}} \) & Derivative obtained using the chain rule. \\
+\hline
+\( \frac{1}{\sqrt{x^2 + a^2}} \) & \( -\frac{x}{(x^2 + a^2)^{3/2}} \) & Derivative obtained using the quotient or chain rule. \\
+\hline
+\end{tabular}
+
+
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Function \( f(x) \)} & \textbf{Integral \( \int f(x) \ , \dd x \)} & \textbf{Notes} \\
+\hline
+Constant \( c \) & \( cx + C \) & \( C \) is the constant of integration. \\
+\hline
+\( x^n \) (Power Rule) & \( \frac{x^{n+1}}{n+1} + C \) & \( n \neq -1 \). \\
+\hline
+\( \frac{1}{x} \) & \( \ln|x| + C \) & \\
+\hline
+\( e^x \) & \( e^x + C \) & \\
+\hline
+\( a^x \) & \( \frac{a^x}{\ln(a)} + C \) & \( a > 0 \) and \( a \neq 1 \). \\
+\hline
+\( \sin(x) \) & \( -\cos(x) + C \) & \\
+\hline
+\( \cos(x) \) & \( \sin(x) + C \) & \\
+\hline
+\( \tan(x) \) & \( -\ln|\cos(x)| + C \) & \\
+\hline
+\( \sec^2(x) \) & \( \tan(x) + C \) & \\
+\hline
+\( \sec(x)\tan(x) \) & \( \sec(x) + C \) & \\
+\hline
+\( \csc^2(x) \) & \( -\cot(x) + C \) & \\
+\hline
+\( \csc(x)\cot(x) \) & \( -\csc(x) + C \) & \\
+\hline
+\( \sqrt{x^2 + a^2} \) & \( \frac{x}{2}\sqrt{x^2 + a^2} + \frac{a^2}{2} \ln|x + \sqrt{x^2 + a^2}| + C \) &  trigonometric substitution. \\
+\hline
+\( \frac{1}{\sqrt{x^2 + a^2}} \) & \( \ln|x + \sqrt{x^2 + a^2}| + C \) & trigonometric  substitution. \\
+\hline
+\end{tabular}
+
+
+\end{document}

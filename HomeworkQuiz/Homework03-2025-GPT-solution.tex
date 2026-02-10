@@ -1,0 +1,308 @@
+\documentclass[12pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,graphics,setspace}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=cyan,
+}
+
+\begin{document}
+\doublespacing
+
+\title{Solutions to CE 5516 Homework 03}
+\author{ }
+\date{}
+\maketitle
+
+\newpage
+
+\section*{Problem 1}
+Given the vector 
+\[
+\bm{x} = \begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}
+\]
+and the transformation
+\[
+f(\bm{x}) = \begin{bmatrix}
+x_1 + 2 x_2 \\
+x_1 - 5 x_2 + 7 x_3\\[1mm]
+- x_2 + 2 x_3 
+\end{bmatrix},
+\]
+we observe that the coefficients of the components of $\bm{x}$ yield the matrix
+\[
+\bm{A} = \begin{bmatrix}
+1 & 2 & 0\\[1mm]
+1 & -5 & 7\\[1mm]
+0 & -1 & 2
+\end{bmatrix}.
+\]
+
+\subsection*{(a) Writing the Matrix}
+By inspection, note that:
+\begin{itemize}
+    \item The first component is $x_1 + 2 x_2 + 0\,x_3$, corresponding to the row vector $[1 \quad 2 \quad 0]$.
+    \item The second component is $x_1 - 5 x_2 + 7 x_3$, corresponding to $[1 \quad -5 \quad 7]$.
+    \item The third component is $0\,x_1 - 1\,x_2 + 2 x_3$, corresponding to $[0 \quad -1 \quad 2]$.
+\end{itemize}
+
+\subsection*{(b) Matrix-Vector Multiplication}
+For 
+\[
+\bm{x} = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix},
+\]
+we compute:
+\[
+\bm{A}\bm{x} = 
+\begin{bmatrix}
+1 & 2 & 0\\[1mm]
+1 & -5 & 7\\[1mm]
+0 & -1 & 2
+\end{bmatrix}
+\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}
+=
+\begin{bmatrix}
+1(1) + 2(2) + 0(3) \\[1mm]
+1(1) + (-5)(2) + 7(3) \\[1mm]
+0(1) + (-1)(2) + 2(3)
+\end{bmatrix}
+=
+\begin{bmatrix}
+1 + 4 \\[1mm]
+1 - 10 + 21 \\[1mm]
+-2 + 6
+\end{bmatrix}
+=
+\begin{bmatrix}
+5 \\[1mm]
+12 \\[1mm]
+4
+\end{bmatrix}.
+\]
+
+\vspace{0.2in}
+
+\newpage
+
+\section*{Problem 2}
+Given the vector
+\[
+\bm{a} = \begin{bmatrix} -1 \\ 1 \\ -1 \end{bmatrix},
+\]
+and the rotation matrix
+\[
+\bm{R} = \begin{bmatrix}
+\frac{1}{2} & -\frac{\sqrt{3}}{2} & 0\\[1mm]
+\frac{\sqrt{3}}{2} & \frac{1}{2}  & 0 \\[1mm]
+0 & 0 & 1
+\end{bmatrix},
+\]
+we address the following:
+
+\subsection*{(a) Constructing $\bm{b}$}
+We need to find a vector $\bm{b}$ such that
+\[
+\langle \bm{a}, \bm{b} \rangle = 0.
+\]
+One simple choice is 
+\[
+\bm{b} = \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix},
+\]
+since
+\[
+\langle \bm{a}, \bm{b} \rangle = (-1)(1) + (1)(1) + (-1)(0) = -1 + 1 + 0 = 0.
+\]
+
+\subsection*{(b) Applying the Rotation Operator}
+Define
+\[
+\bm{c} = \bm{R}\bm{a} \quad \text{and} \quad \bm{d} = \bm{R}\bm{b}.
+\]
+\vspace{0.1in}
+
+\noindent \textbf{(1) Angle between $\bm{a}$ and $\bm{b}$:} \\
+Since 
+\[
+\langle \bm{a}, \bm{b} \rangle = 0,
+\]
+the angle between $\bm{a}$ and $\bm{b}$ is \(90^\circ\).
+
+\vspace{0.1in}
+
+\noindent \textbf{(2) Angle between $\bm{c}$ and $\bm{d}$:} \\
+Rotation matrices are orthogonal, meaning they preserve inner products. Hence,
+\[
+\langle \bm{c}, \bm{d} \rangle = \langle \bm{R}\bm{a}, \bm{R}\bm{b} \rangle = \langle \bm{a}, \bm{b} \rangle = 0.
+\]
+Thus, the angle between $\bm{c}$ and $\bm{d}$ is also \(90^\circ\).
+
+\vspace{0.1in}
+
+\noindent \textbf{(3) Conclusion:} \\
+The angles remain identical because the rotation operator $\bm{R}$ preserves lengths and angles (i.e., it is an isometry).
+
+\vspace{0.2in}
+
+\newpage
+
+\section*{Problem 3}
+We are given
+\[
+\bm{A} = \begin{bmatrix}
+1 & 1 & 1\\[1mm]
+1 & 2 & 1\\[1mm]
+1 & 1 & 1
+\end{bmatrix}, \quad
+\bm{a} = \begin{bmatrix} 1 \\ \sqrt{2} \\ \sqrt{3} \end{bmatrix}, \quad
+\bm{b} = \begin{bmatrix} 1 \\ 2 \\ 4 \end{bmatrix}.
+\]
+
+\subsection*{(a) Testing the Self-Adjoint Property}
+First, we compute the transformed vectors.
+
+\paragraph{Compute \(\bm{A}\bm{a}\):}
+\[
+\bm{A}\bm{a} = 
+\begin{bmatrix}
+1\cdot1 + 1\cdot\sqrt{2} + 1\cdot\sqrt{3}\\[1mm]
+1\cdot1 + 2\cdot\sqrt{2} + 1\cdot\sqrt{3}\\[1mm]
+1\cdot1 + 1\cdot\sqrt{2} + 1\cdot\sqrt{3}
+\end{bmatrix}
+=
+\begin{bmatrix}
+1 + \sqrt{2} + \sqrt{3}\\[1mm]
+1 + 2\sqrt{2} + \sqrt{3}\\[1mm]
+1 + \sqrt{2} + \sqrt{3}
+\end{bmatrix}.
+\]
+
+\paragraph{Compute \(\bm{A}\bm{b}\):}
+\[
+\bm{A}\bm{b} = 
+\begin{bmatrix}
+1\cdot1 + 1\cdot2 + 1\cdot4\\[1mm]
+1\cdot1 + 2\cdot2 + 1\cdot4\\[1mm]
+1\cdot1 + 1\cdot2 + 1\cdot4
+\end{bmatrix}
+=
+\begin{bmatrix}
+1+2+4\\[1mm]
+1+4+4\\[1mm]
+1+2+4
+\end{bmatrix}
+=
+\begin{bmatrix}
+7\\[1mm]
+9\\[1mm]
+7
+\end{bmatrix}.
+\]
+
+Now, compute the inner products:
+\[
+\langle \bm{A}\bm{a}, \bm{b} \rangle = (1+\sqrt{2}+\sqrt{3})(1) + (1+2\sqrt{2}+\sqrt{3})(2) + (1+\sqrt{2}+\sqrt{3})(4).
+\]
+Let us denote \( S = 1+\sqrt{2}+\sqrt{3} \) and note the second component is \(1+2\sqrt{2}+\sqrt{3}\). Then:
+\[
+\langle \bm{A}\bm{a}, \bm{b} \rangle = S + 2(1+2\sqrt{2}+\sqrt{3}) + 4S.
+\]
+Calculating term by term:
+\[
+S = 1+\sqrt{2}+\sqrt{3},
+\]
+\[
+2(1+2\sqrt{2}+\sqrt{3}) = 2 + 4\sqrt{2} + 2\sqrt{3},
+\]
+\[
+4S = 4 + 4\sqrt{2} + 4\sqrt{3}.
+\]
+Adding these, we have:
+\[
+\langle \bm{A}\bm{a}, \bm{b} \rangle = (1+2+4) + (\sqrt{2}+4\sqrt{2}+4\sqrt{2}) + (\sqrt{3}+2\sqrt{3}+4\sqrt{3}) 
+= 7 + 9\sqrt{2} + 7\sqrt{3}.
+\]
+
+Next, compute
+\[
+\langle \bm{a}, \bm{A}\bm{b} \rangle = 1\cdot7 + \sqrt{2}\cdot9 + \sqrt{3}\cdot7 = 7 + 9\sqrt{2} + 7\sqrt{3}.
+\]
+
+Since 
+\[
+\langle \bm{A}\bm{a}, \bm{b} \rangle = \langle \bm{a}, \bm{A}\bm{b} \rangle,
+\]
+this confirms that \(\bm{A}\) is self-adjoint (i.e., symmetric).
+
+\subsection*{(b) Common Feature in the Transformed Vectors}
+Observe that both \(\bm{A}\bm{a}\) and \(\bm{A}\bm{b}\) have identical first and third components:
+\[
+\bm{A}\bm{a} = \begin{bmatrix} S \\ 1+2\sqrt{2}+\sqrt{3} \\ S \end{bmatrix}, \quad \bm{A}\bm{b} = \begin{bmatrix} 7 \\ 9 \\ 7 \end{bmatrix},
+\]
+where \(S = 1+\sqrt{2}+\sqrt{3}\). Thus, the transformed vectors are of the form
+\[
+(\alpha,\, \beta,\, \alpha)^T.
+\]
+This means that when projected onto the \(x_1\)-\(x_3\) plane (i.e., the subspace where the first and third coordinates reside), the points lie on the line defined by
+\[
+x_1 = x_3.
+\]
+
+\subsection*{(c) Geometric Interpretation and Generalization}
+\begin{itemize}
+    \item \textbf{Observation:} From the transformation, any vector \(\bm{v} \in \mathbb{R}^3\) when acted upon by \(\bm{A}\) yields a vector whose first and third components are equal. Thus, the projection onto the \(x_1\)-\(x_3\) subspace always lies on the line \(x_1=x_3\).
+    \item \textbf{System Space:} Although \(\bm{A}\) is defined on a 3-dimensional space, its range (or image) is a 2-dimensional subspace (a plane). In physical terms, this is indicative of \emph{degeneracy} --- the system “lives” in a lower-dimensional space than originally defined.
+\end{itemize}
+
+\subsection*{(d) Eigenvalues and the Third Eigenvalue}
+Using Mathcad commands such as \texttt{eigenvec(A)} and \texttt{eigenvals(A)}, one would obtain the eigenvalues of the matrix
+\[
+\bm{A} = \begin{bmatrix}
+1 & 1 & 1\\[1mm]
+1 & 2 & 1\\[1mm]
+1 & 1 & 1
+\end{bmatrix}.
+\]
+The characteristic polynomial is found by solving
+\[
+\det(\bm{A}-\lambda\bm{I}) = 0.
+\]
+A brief calculation shows:
+\[
+\det\begin{bmatrix} 1-\lambda & 1 & 1 \\[1mm] 1 & 2-\lambda & 1 \\[1mm] 1 & 1 & 1-\lambda \end{bmatrix} = -\lambda\bigl(\lambda^2 - 4\lambda + 2\bigr) = 0.
+\]
+Thus, the eigenvalues are:
+\[
+\lambda_1 = 0, \quad \lambda_{2,3} = 2 \pm \sqrt{2}.
+\]
+The \textbf{third eigenvalue} is \(0\). This eigenvalue indicates that the operator \(\bm{A}\) has a nontrivial nullspace, which is consistent with our earlier observation that the range of \(\bm{A}\) is a 2-dimensional plane in \(\mathbb{R}^3\).
+
+\vspace{0.2in}
+
+\noindent \textbf{Summary:}
+\begin{itemize}
+    \item For Problem 1, the matrix is
+    \[
+    \bm{A} = \begin{bmatrix}
+    1 & 2 & 0\\[1mm]
+    1 & -5 & 7\\[1mm]
+    0 & -1 & 2
+    \end{bmatrix}
+    \]
+    and \(\bm{A}\bm{x} = \begin{bmatrix} 5 \\ 12 \\ 4 \end{bmatrix}\) for \(\bm{x}=\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}\).
+    
+    \item For Problem 2, with \(\bm{b} = \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix}\), the angle between \(\bm{a}\) and \(\bm{b}\) is \(90^\circ\) and remains \(90^\circ\) after applying the rotation \(\bm{R}\) because rotations preserve angles.
+    
+    \item For Problem 3, we confirmed that
+    \[
+    \langle \bm{A}\bm{a},\bm{b}\rangle = \langle \bm{a},\bm{A}\bm{b}\rangle,
+    \]
+    showing that \(\bm{A}\) is self-adjoint. Both \(\bm{A}\bm{a}\) and \(\bm{A}\bm{b}\) have identical first and third entries, meaning their projection onto the \(x_1\)-\(x_3\) subspace lies on the line \(x_1=x_3\). Geometrically, the range of \(\bm{A}\) is a plane (a 2-D space) in \(\mathbb{R}^3\). Finally, the eigenvalues of \(\bm{A}\) are \(0\), \(2+\sqrt{2}\), and \(2-\sqrt{2}\), with the third eigenvalue being \(0\).
+\end{itemize}
+
+\end{document}

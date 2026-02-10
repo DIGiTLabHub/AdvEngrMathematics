@@ -1,0 +1,316 @@
+\documentclass[12pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath, amssymb, graphics, setspace}
+\usepackage{graphicx} \graphicspath{ {./figs/} }
+\usepackage{tcolorbox}
+\usepackage{bm}
+\usepackage[framed,numbered,autolinebreaks,useliterate]{mcode}
+\newcommand{\mathsym}[1]{{}}
+\newcommand{\unicode}[1]{{}}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Overleaf Example},
+    pdfpagemode=FullScreen,
+    }
+
+\newcommand*{\I}{\imath} % imaginary unit i
+\def\mathbi#1{\textbf{\em #1}}
+
+\begin{document}
+\doublespacing	
+
+\title{Part 4: Probability and Statistical Estimation \\ \large Topic 15: Introduction to Reliability}
+\author{Dr. ZhiQiang Chen}
+\date{}
+\maketitle
+
+\section{Introduction to Reliability Theory}
+
+Reliability theory deals with the probability of a system or component operating with success or without failure. Denoting reliability as a probability measure $R$, we have
+\begin{equation}
+    R = Pr(success) = 1 - Pr(failure)
+\end{equation}
+
+It is a crucial concept in engineering, particularly in designing and maintaining complex systems.
+
+\subsection{Component and System Reliability}
+
+For systems with multiple components, we need to consider the reliability of each component and the system's overall architecture to compute the system's reliability. Two common architectures are series and parallel systems.
+
+\textbf{Series System:} In a series system, all components must function properly for the system to operate. The overall reliability of a series system is the product of the reliabilities of its individual components:
+
+\begin{equation}
+R_S = \prod_{i=1}^n R_i
+\end{equation}
+
+\textbf{Parallel System:} In a parallel system, the system operates as long as at least one component functions properly. The overall reliability of a parallel system is given by:
+
+\begin{equation}
+R_P = 1 - \prod_{i=1}^n (1 - R_i)
+\end{equation}
+
+\subsection{Types of Reliability }
+In this lecture, we study two types of reliability:
+\begin{itemize}
+    \item \textbf{Reliability as a Function of Time:} In this case, the reliability is defined over a system operating over time, denoted as $R(t)$, which defines the probability that  the system continues to operate without failure up to a given time $t$. 
+    
+    \item \textbf{Structural Reliability:} We study the reliability of engineering structures under uncertain loads and material properties by defining a limit state function $g(\bm{x})$. The system is considered safe if $g(\bm{x})>0$ and failed if $g(\bm{x})\leq 0$. The probability of failure, $F$ is determined by integrating the probability density over the failure domain; hence the reliability is then $R = 1 - F$; or equivalently, $R$ is obtained by integrating over the `success' domain. 
+\end{itemize}
+
+Both perspectives provide complementary tools for evaluating and designing reliable engineering systems under uncertainty.
+
+\section{Reliability as a Function of Time}
+
+\subsection{Definitions}
+
+This approach treats the time of failure, $T$, as a random variable. The probability that the system fails by time $t$ is given by:
+
+\[
+F(t) = P(T \leq t)
+\]
+
+The corresponding probability density function (PDF) is denoted by $f(t)$, and the relationship between $F(t)$ and $f(t)$ is:
+
+\[
+F(t) = \int_0^t f(\tau) \, \mathrm{d}\tau
+\]
+
+Correspondingly, the reliability function, representing the probability that the system survives beyond time $t$, is defined as:
+
+\begin{equation}
+R(t) = 1 - F(t)
+\end{equation}
+
+In other words, the reliability function represents the probability that the time to failure exceeds the specified time $t$. It is sometimes referred to as the \textit{survival probability} or \textit{probability of exceedance}. 
+
+It is important to note that at $t=0$, we have:
+
+\[
+R(0) = 1
+\]
+which physically makes sense: at the beginning, the system is \textit{fully reliable}.
+
+Defining the failure probability and the reliability over time gives rise to an important concept — the \textit{failure rate} or \textit{hazard rate}. At time $t$, we consider two probabilistic events:
+
+\begin{itemize}
+    \item \textbf{Event A:} The system has survived up to time $t$, with probability $R(t)$.
+    \item \textbf{Joint Event A and B:} With the system survives up to time $t$, then it fails within the small interval $[t, t+\Delta t]$. This is a \textit{joint event}: its probability is
+    \[
+    Pr( t< T < t++\Delta t) =     f(t)\Delta t
+    \]
+\end{itemize}
+
+Given the two events, we can define the conditional probability that the system fails within $[t, t+\Delta t]$ \textit{given} the survival up to $t$ as:
+
+\[
+H(t) = \frac{f(t) \Delta t}{R(t)}
+\]
+
+Dividing by $\Delta t$ and taking the limit as $\Delta t \to 0$ leads to the definition of the \textbf{failure rate} (hazard rate) $h(t)$:
+
+\begin{equation}
+h(t) = \lim_{\Delta t \to 0} \frac{H(t)}{\Delta t} = \frac{f(t)}{R(t)}  
+\end{equation}
+
+Thus, the failure rate $h(t)$ can be interpreted as the instantaneous conditional probability density of failure at time $t$, given that the system has survived up to $t$. In Reliability Engineering, $h(t)$ describes the instantaneous rate at which failures are occurring — it is a measure of how fast or frequently failures happen over time, analogous to a `speed' of failure occurrence.
+
+
+\subsection{Constant Failure Rate and Exponential Distribution}
+
+To understand the definitions above, we consider a representative and simplest case: a system operating over time with a constant failure rate $\lambda$.
+
+Using the earlier definitions, the failure rate can be expressed as:
+
+\[
+\lambda = \frac{f(t)}{R(t)} = \frac{-R'(t)}{R(t)}
+\]
+where $R(t)$ is the reliability function and $f(t)$ is the probability density function (PDF) of the failure time $T$. Recognizing that $f(t) = -R'(t)$, and applying the initial condition that the system is fully reliable at the beginning:
+
+\[
+R(0) = 1
+\]
+
+we can solve the ordinary differential equation:
+
+\[
+R'(t) = -\lambda R(t)
+\]
+
+The solution is:
+
+\begin{equation}
+R(t) = e^{-\lambda t}.
+\end{equation}
+
+Thus, the cumulative distribution function (CDF) of the time to failure $T$ is:
+
+\begin{equation}
+F(t) = 1 - R(t) = 1 - e^{-\lambda t}
+\end{equation}
+and the probability density function (PDF) is:
+
+\begin{equation}
+f(t) = \frac{d}{dt} F(t) = \lambda e^{-\lambda t}.
+\end{equation}
+
+The resulting distribution is called the \textit{Exponential Distribution}, characterized by the constant failure rate $\lambda$.
+
+The mean time to failure, or expected value of $T$, is:
+
+\begin{equation}
+E[T] = \int_0^\infty t f(t) \, \mathrm{d}t = \frac{1}{\lambda}
+\end{equation}
+
+Thus, the average time to failure is the reciprocal of the constant failure rate.
+
+\subsubsection{Memoryless Property}
+
+An important and unique property of the exponential distribution is the \textbf{memoryless property}. Specifically, for any $s, t \geq 0$, the exponential distribution satisfies:
+
+\begin{equation}
+P(T > t + s \,|\, T > s) = P(T > t)
+\end{equation}
+
+That is, the probability that the system survives an additional $t$ units of time, given that it has already survived $s$ units of time, is independent of $s$. The future survival probability depends only on the length of the additional time period $t$, not on how long the system has already been operating.
+
+Mathematically, this can be verified directly using the reliability function:
+
+\[
+P(T > t+s \,|\, T > s) = \frac{P(T > t+s)}{P(T > s)} = \frac{e^{-\lambda (t+s)}}{e^{-\lambda s}} = e^{-\lambda t} = P(T > t)
+\]
+
+This memoryless behavior is a distinguishing characteristic of the exponential distribution and reflects the idea that "the system has no aging effect" — the likelihood of imminent failure does not increase (or decrease) as the system ages.
+
+
+
+\section{Structural Reliability Analysis}
+
+Structural reliability analysis provides a probabilistic framework to assess the likelihood that a structure will perform satisfactorily under uncertain conditions throughout its intended service life. Instead of treating loads and resistances deterministically, random variables are introduced to model inherent uncertainties in material properties, geometric dimensions, and applied loads.
+
+\subsection{Failure Surface and Probability of Failure}
+
+The core concept of structural reliability is based on defining a limit-state function or called \textit{failure surface} or \textit{response surface}, denoted by $g(\bm{x})$, where $\bm{x}$ is a vector of structural variables (e.g., loads, strengths, dimensions, aging related variables, or even sociotechnical variables). 
+
+The structure is considered safe when:
+
+\begin{equation}
+g(\bm{x}) \geq 0
+\end{equation}
+and failure occurs when:
+\begin{equation}
+g(\bm{x}) < 0
+\end{equation}
+
+Considering that the structural variables of $\bm{x}$ as random variables, we can introduce the notation $\bm{X}$, and define its density function as $f_{\bm{X}} (\bm{x})$, then the probability of failure $P_f$ is computed by integrating the joint probability density function $f_{\bm{x}}(\bm{x})$ over the failure domain:
+
+\begin{equation}
+P_f = P(g(\bm{x}) \leq 0) = \int_{g(\bm{x}) < 0} f_{\bm{X}}(\bm{x}) \, d\bm{x}
+\end{equation}
+Reliability of the system is then
+\begin{equation}
+R = 1 - \int_{g(\bm{x}) < 0} f_{\bm{X}}(\bm{x}) \, d\bm{x}
+\end{equation}
+
+In general, however, the integration is complex, especially when $\bm{X}$ is high-dimensional or $g(\bm{x})$ itself, as a deterministic function expressing the limit state, is a highly complex nonlinear function. In Reliability Engineering practice, this leads to the development of approximate methods such as FORM (First Order Reliability Method) and sampling-based simulation approaches. 
+
+
+\subsection{Simple Case Study: Bar under Axial Load}
+
+Let us now consider a simple example of a structural component subjected to axial loading, where uncertainties exist in both material strength and applied load.
+
+\subsubsection{Resistance and Load Modeling}
+
+The structural resistance $R$ and the load effect $S$ are defined as:
+
+\begin{align}
+R &= A \times f_y \\
+S &= \alpha \times s
+\end{align}
+where:
+\begin{itemize}
+    \item $A$ is the cross-sectional area (assumed deterministic).
+    \item $f_y$ is the material yield strength, modeled as a normally distributed random variable.
+    \item $s$ is the nominal applied load, modeled as a normally distributed random variable.
+    \item $\alpha$ is a load factor accounting for uncertainties and load variability.
+\end{itemize}
+
+\subsubsection{Limit State Function}
+
+The limit state function $g(f_y, s)$, describing the boundary between safe and failure conditions, is formulated as:
+
+\begin{equation}
+g(f_y, s) = R - S = A f_y - \alpha s
+\end{equation}
+
+The structure is safe when $g(f_y, s) > 0$ and fails when $g(f_y, s) \leq 0$.
+
+\subsubsection{Distribution of Limit State Function}
+
+Since both $f_y$ and $s$ are modeled as independent normal random variables, the limit state function $g(f_y, s)$ is also normally distributed. The mean and variance of $g(f_y, s)$ are given by:
+
+\begin{align}
+\mu_g &= A \mu_{f_y} - \alpha \mu_s \\
+\sigma_g^2 &= A^2 \sigma_{f_y}^2 + \alpha^2 \sigma_s^2
+\end{align}
+where:
+\begin{itemize}
+    \item $\mu_{f_y}$ and $\sigma_{f_y}$ are the mean and standard deviation of the yield strength.
+    \item $\mu_s$ and $\sigma_s$ are the mean and standard deviation of the nominal load.
+\end{itemize}
+
+\subsection{Reliability Index $\beta$}
+
+The reliability index $\beta$ is a standardized measure of the safety margin and is defined as:
+
+\begin{equation}
+\beta = \frac{\mu_g}{\sigma_g}
+\end{equation}
+
+where $\mu_g$ and $\sigma_g$ are the mean and standard deviation of the limit state function $g(f_y, s)$, respectively.
+
+Substituting the expressions for $\mu_g$ and $\sigma_g$ obtained earlier, we have:
+
+\begin{equation}
+\mu_g = A \mu_{f_y} - \alpha \mu_s
+\end{equation}
+
+\begin{equation}
+\sigma_g = \sqrt{A^2 \sigma_{f_y}^2 + \alpha^2 \sigma_s^2}
+\end{equation}
+
+Thus, the explicit formulation of the reliability index $\beta$ becomes:
+
+\begin{equation}
+\beta = \frac{A \mu_{f_y} - \alpha \mu_s}{\sqrt{A^2 \sigma_{f_y}^2 + \alpha^2 \sigma_s^2}}
+\end{equation}
+
+This formula clearly shows how $\beta$ depends on the properties of the material (through $\mu_{f_y}$ and $\sigma_{f_y}$), the properties of the applied load (through $\mu_s$ and $\sigma_s$), the geometry ($A$), and the load factor ($\alpha$).
+
+A higher value of $\beta$ indicates a more reliable design with a lower probability of failure.
+
+\subsection{Impact of Load Factor and Link to LRFD}
+
+The choice of the load factor $\alpha$ directly affects the reliability index $\beta$. Specifically:
+\begin{itemize}
+    \item Increasing $\alpha$ increases the load effect $S$, thus reducing the mean safety margin $\mu_g$ and consequently lowering $\beta$.
+    \item By properly selecting $\alpha$, engineers can control the reliability level $\beta$ to meet specific safety targets.
+\end{itemize}
+
+This leads to the foundation of the Load and Resistance Factor Design (LRFD) methodology. LRFD calibrates load and resistance factors to achieve target reliability indices across different structural components and load scenarios. By probabilistically considering the variability in both loads and material strengths, LRFD provides a more consistent and rational basis for structural safety compared to traditional deterministic approaches.
+
+Understanding the relationship between load factors, material variability, and reliability indices is essential for modern structural design practices.
+
+\section{Conclusion}
+In this lecture, we introduced the fundamental concepts of structural reliability analysis. We defined the idea of a limit state function $g(\bm{x})$ to separate safe and failure domains and explained that the probability of failure is obtained by integrating the probability density function over the failure region.
+
+We then considered a simple case of a bar under axial load, where both the material yield strength and the applied load were treated as normally distributed random variables. We derived the limit state function $g(f_y, s)$ and showed that it is also normally distributed.
+
+An important quantity, the reliability index $\beta$, was introduced as a measure of structural safety. We explicitly formulated $\beta$ in terms of the statistics of material strength and load, showing that $\beta$ decreases as the load factor $\alpha$ increases. We emphasized how the selection of $\alpha$ is critical for achieving desired reliability targets, which forms the basis of the modern Load and Resistance Factor Design (LRFD) methodology. 
+
+\end{document}

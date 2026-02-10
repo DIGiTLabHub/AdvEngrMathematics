@@ -1,0 +1,251 @@
+%% AMS-LaTeX Created with the Wolfram Language : www.wolfram.com
+
+\documentclass[12pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath, amssymb, graphics, setspace}
+\usepackage{graphicx}
+\graphicspath{{./figs/}}
+\usepackage{tcolorbox}
+\usepackage[framed,numbered,autolinebreaks,useliterate]{mcode}
+\newcommand{\mathsym}[1]{}
+\newcommand{\unicode}[1]{}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Overleaf Example},
+    pdfpagemode=FullScreen,
+}
+
+\begin{document}
+\doublespacing	
+
+\title{CE 5516 Homework 7: Solving ODE and PDEs}
+\author{\textbf{Name:} \rule{2in}{0.15mm}}
+\date{}
+\maketitle
+
+\newpage
+
+\section*{Problem 1}
+
+Solve the Initial Value Problem (IVP) with
+\[
+y''(t) + 0.1\, y'(t) + y(t) = 0,
+\]
+with the initial values
+\[
+y(0) = 1.0,
+\]
+\[
+y'(0) = -10.0.
+\]
+
+\textbf{Requirements:}
+\begin{enumerate}
+    \item Define and solve the characteristic polynomial equation.
+    \item Show the solving process for the constants in the solution \(y(t)\).
+    \item (Using Mathcad) If \(t\) is in seconds and \(y(t)\) in inches, plot the solved function \(y(t)\) using a time duration of \(t \in [0, 10]\) sec. 
+    \begin{itemize}
+        \item Observe the plot at \(t = 0\) to verify that \(y(0) = 1.0\) inch and \(y'(0) = -10\) inch/sec.
+        \item Confirm that the solution exhibits a decaying trend.
+    \end{itemize}
+    \item Next, solve this ODE using Mathcad's \texttt{resolve} function. Please refer to this page \url{https://support.ptc.com/help/mathcad/r9.0/en/index.html#page/PTC_Mathcad_Help/solving_ODEs.html#} for a quick reference. After solving it using the SolveBlock, plot \(y(t)\) against \(t\) using the same interval as above, and confirm that it matches your manual solution.
+\end{enumerate}
+
+\newpage
+
+\section*{Problem 2}
+
+Solve the Cauchy-Euler problem 
+\[
+2 x^2 y'' + 4 x y' + 5 y = 0,
+\]
+where \(y(x)\) is defined over the interval \([1, e]\) (note, \(e = e^{1}\)). The boundary values on \([1, e]\) are:
+\[
+y(1) = 0,
+\]
+\[
+y(e) = 1.
+\]
+
+\textbf{Requirements:}
+\begin{enumerate}
+    \item Define and solve the characteristic equation. \textit{Hint: Refer to the standard Cauchy-Euler equation form and recognize \(\alpha\) and \(\beta\).} See \href{https://umsystem.instructure.com/courses/279815/files/33778667?module_item_id=9896100}{Pg. 11 of Topic 8.}
+    \item Show the solution and solve for the constants using the boundary values. \textit{Hint: To solve for the constants in the solution function, you may need Mathcad's \texttt{find} function (SolveBlock).} See Reference \url{https://support.ptc.com/help/mathcad/r9.0/en/index.html#page/PTC_Mathcad_Help/example_solv_nonlin_syst_of_eq.html}.
+\end{enumerate}
+
+
+\newpage 
+
+\section*{Problem 3}
+\textit{For this problem, please refer to the example in \href{https://umsystem.instructure.com/courses/279815/files/33778667?module_item_id=9896100}{Pg. 13 of Topic 08}. For the constants in the particular solution, there is a process we didn't cover in class, but it is easy to grasp. More hints are provided below.}
+
+Given the following second-order non-homogeneous equation for \(y(x)\)
+\[
+y''(x) - 5y'(x) + 6y(x) = x^2 + \sin(x),
+\]
+subject to the initial values
+\[
+y(0) = 1,
+\]
+\[
+y'(0) = 2.
+\]
+Solve for \(y(x)\).
+
+\textbf{Requirements:}
+\begin{enumerate}
+    \item Solve for \(A0\), \(A1\), and \(A2\) for the first particular solution corresponding to the RHS \(x^2\).
+    \item Solve for \(B1\) and \(B2\) for the second particular solution corresponding to the RHS \(\sin(x)\).
+    \item Solve for the constants \(C1\) and \(C2\) based on the initial values for the homogeneous solution.
+    \item Attempt to plot the solutions using Mathcad. First, plot the homogeneous solution, then the summed particular solution, and finally the complete solution. You can overlay them in one plot or plot them separately.
+    \item By changing the range of \(x\) (e.g., from \(x \in [0, 10]\) to \(x \in [0, 100]\)), determine at what \(x\)-value the homogeneous solution dominates the total solution.
+\end{enumerate}
+
+\textbf{Hint:}
+\begin{itemize}
+    \item (1) Following the class example, denote the particular solution corresponding to \(x^2\) as 
+    \[
+    Y_1(x) = A2\, x^2 + A1\, x + A0,
+    \]
+    and the particular solution corresponding to \(\sin(x)\) as 
+    \[
+    Y_2(x) = B1\, \sin(x) + B2\, \cos(x).
+    \]
+    \item (2) Part of the answers provided were: \(A0 = \frac{19}{108}\), \(B1 = \frac{1}{10}\), and \(C1 = \frac{11}{20}\).
+\end{itemize}
+
+
+\newpage
+\section*{Problem 4}
+
+Follow the class example for the Method of Characteristics and solve the following Initial-Value PDE problem (see the reference here: \href{https://umsystem.instructure.com/courses/279815/files/33778549?module_item_id=9929368}{Pg. 4 of the additional content for Topics 9 and 10.})
+\[
+\sin(2\pi t)\frac{\partial u(x,t)}{\partial x} + \frac{\partial u(x,t)}{\partial t} = 0,
+\]
+subject to
+\begin{align}
+    x &\in \mathbb{R}, \quad t > 0, \\
+    u(x, 0) &= e^{(x-1)}.
+\end{align}
+
+\textbf{Tasks:}
+\begin{itemize}
+    \item [(1)] Use the Method of Characteristics to convert the PDE into a system of ODEs.
+    \item [(2)] Derive the characteristic curve equation and plot the curve in the \(t\)-\(x\) plane (using Mathcad if desired).
+    \item [(3)] Present the solution \(u(x,t)\).
+\end{itemize}
+
+\newpage
+
+\section*{Problem 5}
+
+Following the $2^{nd}$ order wave equation example in class, 
+\[
+\frac{\partial^2 u(x, t) }{\partial t^2} =c^2  \frac{\partial^2 u(x, t)}{\partial x^2}
+\]
+subject to \\
+\[
+\textrm{Boundary Values:}
+\begin{array}{cc}
+    u(0, t) = 0 &  \\
+    u(L, t) = 0 & 
+\end{array}
+\]
+\[
+\textrm{Initial Values:}
+\begin{array}{cc}
+    u(x, 0) = f(x) &  \\
+    \dot{u}(x, 0) = g(x) & 
+\end{array}
+\]
+
+we have the general solution as
+\begin{align*}
+u(x,t) & =  \sum_{n = 1}^{n = \infty} \sin \left( \frac{n \pi}{L} x \right) \left[D_n \cos \left( \frac{n \pi c}{L} t \right)  + E_n \sin \left( \frac{n \pi c}{L} t\right)   \right] \\
+n & = 1, 2, ..., \infty
+\end{align*}
+where the coefficients are obtained as:
+\begin{align*}
+D_n & = \frac{2} {L} \int_0^L f(x) \sin \left( \frac{n \pi}{L} x \right) \mathrm{d} x\\
+E_n & = \frac{2} {n \pi c} \int_0^L g(x) \sin \left( \frac{n \pi}{L} x \right) \mathrm{d} x\\
+\end{align*}
+
+
+As we mentioned in class, the physical object is a vibrating string assuming no bending stiffness. At the two boundaries (or the two ends) of the string of $[0, L]$, the string is restrained to be zero-displacement or fixed. The resulting solution is then a 'standing' wave for the vibrating string, which is a function defined over the time $t \in (0, \infty)$ and the space $x \in [0, L]$.  
+
+The frequency of the vibration at the $n^{th}$ mode (at a location $x$) is
+\[
+f_n = \frac{n c}{2 L}
+\]
+where $c$ is the wave speed.
+
+
+Now we consider 
+\[
+L = \pi 
+\]
+\[
+c = 1
+\]
+Namely, the actual 'string' is defined in the domain of $[0,\pi]$ and the wave number equals to 1. The following two different sets of initial values are defined (besides the same boundary conditions of $u(0, t) = u(0, \pi) = 0$):
+
+Condition A: initiated with a displacement only 
+\[
+\begin{array}{lr}
+u(x, 0) = f(x) = x^2(\pi-x) \\
+\dot{u}(x, 0) = g(x) =0
+\end{array}
+\]
+
+Condition B: initiated with a velocity only  
+\[
+\begin{array}{lr}
+u(x, 0) = f(x) = 0 \\
+\dot{u}(x, 0) = g(x) =1
+\end{array}
+\]
+
+Condition C: with both prescribed initial displacement and velocity.
+\[
+\begin{array}{lr}
+u(x, 0) = f(x) = x^2(\pi-x) \\
+\dot{u}(x, 0) = g(x) =1
+\end{array}
+\]
+
+\pmb{Questions}: 
+\begin{enumerate}
+\item[(1)] Given Conditions A, B, and C, solve for the general solutions $u(x,t)$, and write out the first four items (i.e. $n$ = 1, 2, 3 and 4).
+
+\item [(2)] By differentiation, write out $\dot{u}(x,t)$ under the three conditions. 
+
+
+\textit{Hint: You can use Mathcad to compute $D_n$ and $E_n$ for $n$ = 1, 2, 3, and 4.}
+
+\item [(3)] Now, use the Mathcad's \href{https://support.ptc.com/help/mathcad/r10.0/en/index.html#page/PTC_Mathcad_Help/example_PDE_in_solve_blocks.html#wwID0EFFL6}{solving block} with the solver 'pdesolve' to confirm the result.
+
+
+\item [(4)] Considering Condition C only. Plot the profiles given the four terms individually (in four different plots); at each plot, try to draw the ‘snapshot’ of the vibrating strings at the times of $t$ = 0, 1, 2, and 3, respectively. This means that at each mode (e.g. n = 1), you ‘capture’ the vibration at different times ($t$ = 0, 1, 2, and 3). 
+
+Then repeat the above plot the snapshots at $t$ = 1, 2, and 3 of the summed four terms.
+
+Plot the vibration given the four terms at the location of $x = \pi / 3, \pi / 2, 2 \pi / 3$ over a time of $t \in [0, 10]$. Then plot the summed vibration over the time of $[0, 10]$.
+
+
+
+\end{enumerate}
+
+
+
+
+
+
+
+
+\end{document}

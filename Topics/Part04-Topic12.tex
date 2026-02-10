@@ -1,0 +1,303 @@
+\documentclass[12pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath, amssymb, graphics, setspace}
+\usepackage{graphicx} \graphicspath{ {./figs/} }
+\usepackage{tcolorbox}
+\usepackage[framed,numbered,autolinebreaks,useliterate]{mcode}
+\newcommand{\mathsym}[1]{{}}
+\newcommand{\unicode}[1]{{}}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Overleaf Example},
+    pdfpagemode=FullScreen,
+    }
+
+\newcommand*{\I}{\imath} % imaginary unit i
+
+\begin{document}
+\doublespacing	
+
+\title{Part 4: Probability and Statistical Estimation \\ \large Topic 12: Probability and Distributions}
+\author{Dr. ZhiQiang Chen}
+\date{}
+\maketitle
+
+
+\section{Randomness and Probability Measure}
+\subsection{Source of Randomness}
+\emph{Randomness} denotes unpredictability that cannot be ascribed to deterministic laws, whether because the underlying process is genuinely stochastic or because our knowledge is fundamentally incomplete. 
+
+The main sources of randomness are then categorized as:
+The sources of randomness are the various factors that introduce uncertainty or variability beyond what a fully deterministic model can predict. Philosophers commonly distinguish two main types:
+
+\begin{itemize}
+  \item \textbf{Aleatory uncertainty} stems from inherent variability within a process or system, such as thermal noise in electronics or quantum fluctuations at the subatomic scale.
+  \item \textbf{Epistemic uncertainty} arises from incomplete knowledge or understanding of a process or system, due to limited data, unmodeled effects, or simplifying assumptions.
+\end{itemize}
+
+A few common sources of randomness are:
+
+\begin{itemize}
+  \item \textbf{Inherent variability (aleatory uncertainty)}  
+    Randomness built into the system itself cannot be reduced by better knowledge or measurement.  
+    \emph{Examples:} thermal noise in electronics; quantum indeterminacy.
+
+  \item \textbf{Measurement error (epistemic uncertainty)}  
+    Variability arising from imperfect observations or instruments can be reduced with improved techniques.  
+    \emph{Example:} sensor noise or limited resolution.
+
+  \item \textbf{Model uncertainty (epistemic uncertainty)}  
+    Randomness due to incomplete understanding, simplifications, or unmodeled effects—mitigated by gathering more data or refining models.  
+    \emph{Example:} neglecting minor physical forces in a simulation.
+
+  \item \textbf{Chaotic dynamics in practice (mixed uncertainty)}  
+    First of all,  mathematically, randomness excludes deterministic chaos, which, despite being unpredictable in practice, follows precise laws with unique outcomes for each set of initial conditions. In practice, systems that are deterministic in theory but exhibit extreme sensitivity to initial conditions may exhibit unpredictability, which may stem from both measurement limits (aleatory) and incomplete knowledge (epistemic).  
+    \emph{Example:} weather systems or double pendulums.
+
+  \item \textbf{Aggregation of factors (mixed uncertainty)}  
+    When multiple random or poorly understood processes combine, some components contribute inherent variability (aleatory), others reflect gaps in knowledge (epistemic).  
+    \emph{Example:} forecasting economic indicators that depend on both market volatility and unknown policy decisions.
+\end{itemize}
+
+\subsection{Outcome and Events}
+
+Randomness comes from physical systems or systems of other types (e.g., biological ones), which are random in nature. In Mathematical Probability theories, we avoid calling out these different systems; instead, we call it an experiment that generates outcomes. 
+
+
+\begin{itemize}
+
+    \item The outcome of an experiment can be countable or uncountable, which leads to the definition of random variables: Discrete RV and Continuous RV.
+    \item Given the randomness in the experiment, an outcome is treated as a random variable; in general, we can use an upper-case letter to denote it, for example $X$ or $Y$. A realized outcome is often denoted by a lower-case variable, e.g., $x$ or $y$. 
+    \begin{itemize}
+        \item If countable, a single outcome or a set of outcomes can be treated as an \textit{event}; for example, $X = x$.
+        \item If uncountable, an outcome cannot form an \textit{event}. By mapping such uncountable outcomes as real numbers, say $x\in \mathbb{R}$, intervals can be used to define an event (e.g., Event A: $x>2$; Event B: $x \in [-3, 5]$). 
+    \end{itemize}
+\end{itemize}
+
+Based on the description, we can see that events defined based on outcomes of a random experiment are always countable. 
+
+\subsection{Mathematical Definition}
+Probability is a mathematical description of the likelihood of different outcomes in a random experiment or process. It assigns a probability to each possible outcome, such that the sum (or integral) of the probabilities of all possible outcomes is equal to 1.
+
+In measure theory, a probability can be defined using the concept of a \textit{measure}. The following provides a rigorous definition. 
+
+Let $(\Omega, \mathcal{F}, P)$ be a probability space, where $\Omega$ is the sample space, which contains all possible \textit{outcomes} of a random experiment, $\mathcal{F}$ is a $\sigma$-algebra set based on $\Omega$ containing all possible \textit{events} (including the empty or Null set and the complete space $\Omega$)\footnote{Without using a rigorous definition; here is an example: If $\Omega$ = \{1, 2, 3]\}, a $\sigma$-algebra is the power set of $\Omega$ (all possible subsets), $\{\phi, \{1\}, \{2\}, \{3\}, \{1,2\}, \{1,3\}, \{2,3\}, \{1,2,3\}\}$}, and $P$ is a probability measure that assigns a probability quantity to an outcome in $\Omega$.
+
+The probability measure $P$ must satisfy the following axioms:
+
+\textbf{Non-negativity}: For any outcome $\alpha \in \Omega$, $P(\alpha) \geq 0$.
+
+\textbf{Normalization}: The probability of the entire sample space equals 1, i.e., $P(\Omega) = 1$.
+
+\textbf{Countable additivity}: For any countable sequence of pairwise disjoint events $(A_1, A_2, \ldots) \in \mathcal{F}$, the probability of their union is equal to the sum of their probabilities, i.e., $P(\bigcup_{i=1}^{\infty} A_i) = \sum_{i=1}^{\infty} P(A_i)$.
+
+\subsection{Venn Diagrams for Probability of Events}
+Probability assigned to events can be described by Venn diagrams, including single events, joint events, and complementing events. Understanding this is crucial for the development of understanding random variables and reliability.  Fig.~\ref{fig:venn_event} illustrates a generic situation, where three single events and their derived events:
+
+\begin{itemize}
+    \item Event A, B, and C
+    \item Event A $\cup$ B, which is a union of Event A and B, meaning either A, B, or both A and B occur.
+    \item Event C complements A $\cup$ B, meaning the rest of the events/outcomes.
+    \item Event A $\cap$ B, which is a joint of Event A and B, meaning A and B simultaneously occur.
+\end{itemize}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{figs/venn_prob_events.pdf}
+    \caption{Venn diagram for three events: A, B, and C.}
+    \label{fig:venn_event}
+\end{figure}
+
+Given these definitions, the following specific probability properties based on the axioms of the probability measure can be derived:
+\begin{equation}
+      P(A \cup B) = P(A) + P(B) - P(A \cap B).
+\end{equation}
+\begin{equation}
+    P(A \cup B) = 1 - P(C)
+\end{equation}
+
+\begin{equation}
+P(A|B) = \frac{P(A \cap B)}{P(B)} 
+\end{equation}
+The latter is called the conditional probability theorem, further underlying the Bayes' theorem.
+
+One can derive that:
+\[
+P(B|A) = \frac{P(A \cap B)}{P(A)} 
+\]
+Combining both, we have the Bayes' theorem.
+
+\begin{equation}
+P(A|B) = \frac{P(B|A) P(A)}{P(B)}
+\end{equation}
+
+
+
+
+
+\section{Random Variables}
+
+A \textbf{random variable} is a function that maps the outcomes of a random experiment to real numbers. We can classify random variables into two categories: \textit{discrete} and \textit{continuous}.
+
+\subsubsection{Discrete Random Variables}
+
+A discrete random variable can take on a finite or countably infinite set of possible values. In this case, each outcome or a set of outcomes can form an event. A probability \textit{mass} can then be assigned to such an event. 
+
+Examples include the number of heads when flipping a coin or the roll of a die. The probability mass function (PMF) describes the probabilities associated with each value of a discrete random variable, $X$, and is denoted as $P(X = x_i)$.
+
+\textbf{Example:} Consider a fair six-sided die. The random variable $X$ represents the outcome of a single roll. The PMF for $X$ is given by $P(X = x) = \frac{1}{6}$, for $x \in {1, 2, 3, 4, 5, 6}$.
+
+\subsubsection{Continuous Random Variables}
+
+A continuous random variable can take on an uncountable infinite set of possible values over a continuous interval or range. Examples include the height of a person or the time it takes for a chemical reaction to occur. The probability density function (PDF) describes the probabilities associated with a continuous random variable, $X$. Since continuous random variables have infinite possible values, we cannot assign a probability to a single value. Instead, we can assign a probability mass to an event by defining an interval in the form:
+\begin{itemize}
+    \item Subceeding\footnote{Subceeding is often used; as seen below, an event of subceeding a value of $x$ is an accumulating event. The reason for using this word choice is that exceed or exceedance is often used to define probability of exceedance or PoE in engineering.} or Exceeding Event: $X < b$ or $X \geq a$; or generally with a variable $x$, we can define $X < x$ or $X \geq x$
+    \item Interval event:  $ a \geq X < b$ 
+\end{itemize}
+Given such events, a probability mass can be assigned. 
+
+\textbf{Example:} The height of a person is a continuous random variable. Suppose the height follows a normal distribution with a mean of 1.7 m and a standard deviation of 0.1 m. The probability that a person's height is between 1.6 m and 1.8 m is given by $P(1.6 \leq X \leq 1.8)$. However, we cannot assign a probability to any height; for example, $P(X = 1.9) $ is not defined. 
+
+\section{Probability Distribution}
+
+A probability distribution can be represented in various forms depending on the nature of the random variable: Discrete Probability Distribution and Continuous Probability Distribution.
+
+In this section, we will discuss the distribution functions for both discrete and continuous random variables.
+
+
+\subsection{Discrete RVs}
+
+For discrete random variables, the probability mass function (PMF) is described earlier, which assigns a probability to an outcome.
+
+Given a discrete RV, $X$ and its variable $x$, we then have its PMF as
+\[
+P(X = x) = m_x, \forall  x \in \Omega
+\]
+
+Given $P(x)$, a cumulative distribution function (CDF) can be defined, which is essentially defined over a general event of $X < x$, which infers all events that accumulate until an $x$ value:
+\begin{equation}
+F_X(x) = P(X \leq x) = \sum_{x_i \leq x} P(X = x_i)
+\end{equation}
+
+
+\noindent \textbf{Continuous RVs}
+
+For continuous random variables, we stated earlier that we cannot assign a probability value to a value; rather, we have define an interval. This becomes much clearer if we define such an event:
+\[
+ x \leq X < x + \Delta x, \forall x\in \Omega
+\]
+with a probability mass $P( x \leq X < x + \Delta x)$. Using basic calculus, if one takes limits of $\Delta x$ approaching zero, which gives rise to a derivative:
+\[
+f_X(x) = \lim_{\Delta x \rightarrow 0} \frac{P( x \leq X < x + \Delta x)}{\Delta x}
+\]
+If we call $P( x \leq X < x + \Delta x)$ a \textit{mass}, further calling $\Delta x$ a `volume' (actually a linear segment, the derivative $f_X(x)$ defines a probability \textit{density}. In Mathematical probability theory, we call $f_X(x)$ a probability density function (PDF) for a continuous RV $X$. 
+
+
+The cumulative distribution function (CDF) can be defined similarly as in the case of a discrete RV, which represents the probability that a random variable $X$ takes on cumulative values up to $x$.
+
+\begin{equation}
+F_X(x) = P(X \leq x) = \int_{-\infty}^x f_X(t) dt
+\end{equation}
+The relation between a CDF and a PDF for a continuous RV can be written in a differential form.
+\begin{equation}
+f_X(x) = \frac{\mathrm{d} F_X(x)}{\mathrm{d} x}
+\end{equation}
+
+\noindent \textbf{Properties of CDFs}
+
+One important property about $F(x)$ is that it is always a monotonically increasing function with values ranging from $0$ to $1$ inherently due to the probability axioms.
+
+With the definition of a CDF, we can calculate the probability for an event other than $X < x$. Often we have two common events
+\begin{itemize}
+\item Event $X > x$, $P(X>x) = 1 - F_x(x)$, since $P(X\leq x) + P(X>x) = 1$ must hold.
+\item An event defined using an interval, for example $a < X < b$. Using the Venn diagram shown earlier, if we define an event $ X\geq b \cup X \leq a$, which is the complement of the event of $a < X < b$, then the probability of this event is
+\[
+P(a<X<b) = 1 - \left( P(X>b) + P(x<a) \right) = 1 - \left(1-P(x<b) + P(x<a) \right) 
+\]
+Then we have
+\[
+P(a<X<b) = P(x<b) - P(x<a) = F(b) - F(a)  
+\]
+ 
+\end{itemize}
+
+
+\section{Probability Expectation and Moments}
+
+\subsection{Discrete RV}
+The expectation, denoted by E[X], measures the central tendency in terms of the average value of a random variable. It is defined as the sum of the products of each possible value of $X$ with its corresponding probability:
+
+\begin{equation}
+E[X] = \sum_{i} x_i P(x_i)
+\end{equation}
+where the sum is taken over all possible values of $X$, and $P(x_i)$ is the probability mass function at the $i^{th}$ value.
+
+In other words, the expectation is the weighted average of all possible values of $X$, where the weights are given by the probabilities of each value.
+
+The variance, denoted by $Var(X)$, is a measure of the spread or the dispersion of a random variable around its expected value. It is defined as the expected value of the squared deviation of x from its mean:
+
+\begin{equation}
+Var(X) = E[X-E[X])^2] = \sum_{i} (x_i - E[X])^2 P(x_i)
+\end{equation}
+where the sum is taken over all possible values of x, and $P(x_i)$ is the probability mass function of x at the ith value.
+
+In other words, the variance of $x$ is the weighted average of the squared deviations of all possible values of x from their mean, where the weights are given by the probabilities of each value.
+
+The square root of the variance, denoted by standard deviation (SD), is also commonly used as a measure of the spread of the random variable around its mean.
+
+\subsection{Continuous RV}
+For a continuous random variable x with probability density function $f(x)$, the expectation and variance (moments) are defined as follows:
+
+The expectation of x, denoted by $E[X]$, is the weighted average of all possible values of $x$, where the weights are given by the density function:
+
+\begin{equation}
+E[X] = \int_{-\infty}^{\infty} x f(x) dx
+\end{equation}
+
+In other words, the expectation of $x$ is the integral of the product of $x$ and the density function f(x) over the entire range of possible values of $x$.
+
+The variance of x, denoted by $Var(X)$, is a measure of the spread or the dispersion of $x$ around its expected value. It is defined as the expected value of the squared deviation of $x$ from its mean:
+
+\begin{equation}
+Var(X) = E[(x-E[X])^2] = \int_{-\infty}^{\infty} (x - E[X])^2 f(x) dx
+\end{equation}
+
+In other words, the variance of $x$ is the integral of the squared deviation of $x$ from its mean, multiplied by the density function $f(x)$, over the entire range of possible values of $x$.
+
+Similarly, the square root of the variance, denoted by standard deviation (SD), is also commonly used as a measure of the spread of the random variable around its mean.
+
+\subsection{Linearity of Expectation}
+ The expectation $E[X]$ is a linear operator given a distribution $f(\cdot))$. This means that for any two random variables $x$ and $y$, and any two constants a and b, we have:
+
+\begin{equation}
+E(a\ x + b\ y) = a\ E[X] + b\ E(y)
+\end{equation}
+
+This property is known as the linearity of expectation and is a consequence of the properties of the integral. We need to be aware that the linear property is with respect to the given distribution $f(\cdot)$, where $x$ and $y$ may have different distributions. 
+
+Using the linearity of expectation, we can express the variance $\sigma^2 = Var(X)$ as (note that $\mu = E[X]$ is a constant; and the expectation of a constant is itself):
+
+\begin{equation}
+    \begin{split}
+    Var(X) & = E[(x-E[X])^2] \\
+    & = E[x^2 - 2 x E[X] + E[X]^2]\\
+    & = E[x^2] + E[-2 x E[X]] + E[X]^2 \\
+    & = E[x^2] - 2 E[X] E[X] + E[X]^2\\
+    & = E[x^2] - E[X]^2\\
+    & = E[x^2] - \mu^2
+    \end{split}
+\end{equation}
+
+This formulation can have $\sigma^2 + \mu^2 = E(x^2)$. Again, we need to be aware that $x^2$ is a different random variable from $x$, since they definitely have distributions; yet $E(x^2)$ as an expectation is with respect to the distribution of $x$.  
+
+\section{Summary}
+In this lecture, we introduced the fundamental concepts of probability theory, beginning with sources of randomness and the critical distinction between outcomes and events. We defined probability spaces and measures, illustrated event operations via Venn diagrams, and differentiated discrete versus continuous random variables. We covered distribution functions (PMF, PDF, CDF), properties of CDFs, and key probabilistic identities, including Bayes’ theorem. Finally, we explored expectation and variance as measures of central tendency and dispersion, emphasizing the linearity property of expectation. These foundations prepare us for statistical estimation and inference in subsequent topics.
+
+\end{document}

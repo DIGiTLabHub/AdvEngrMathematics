@@ -1,0 +1,209 @@
+%% AMS-LaTeX Created with the Wolfram Language : www.wolfram.com
+
+\documentclass[12pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,setspace}
+\usepackage{bm}
+\graphicspath{{./figs/}}
+\usepackage{tcolorbox}
+\usepackage[framed,numbered,autolinebreaks,useliterate]{mcode}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={CE 5516 Homework 04},
+    pdfpagemode=FullScreen
+}
+
+\begin{document}
+\doublespacing	
+
+\title{CE 5516 Homework 05\\[2ex]
+\textbf{Name:} \rule{2in}{0.15mm}}
+\author{}
+\date{}
+\maketitle
+
+\newpage
+
+\section*{Problem 01}
+Given a rectangular matrix $\bm{A}$ of size $m \times n$, we have defined its pseudo inverse (see \href{https://umsystem.instructure.com/courses/279815/files/33180324?module_item_id=9845409}{Topic 6}) as follows:
+\begin{itemize}
+    \item If $m>n$, the left pseudo inverse is expressed as
+    \[
+    \bm{A}^{-L} = (\bm{A}^T \bm{A})^{-1}\bm{A}^T,
+    \]
+    such that $\bm{A}^{-L}\bm{A} = \bm{I}$, where $\bm{I}$ is the $n\times n$ identity matrix.
+    \item If $m< n$, the right pseudo inverse is expressed as
+    \[
+    \bm{A}^{-R} = \bm{A}^T(\bm{A}\bm{A}^T)^{-1},
+    \]
+    such that $\bm{A}\bm{A}^{-R} = \bm{I}$, where $\bm{I}$ is the $m \times m$ identity matrix.
+\end{itemize}
+Note that the underlying assumption is that $\bm{A}$ has linearly independent columns for defining $\bm{A}^{-L}$ or linearly independent rows for defining $\bm{A}^{-R}$.
+
+Now, using the property that for a square matrix $\bm{C}$, 
+\[
+\left(\bm{C}^{-1}\right)^T = \left(\bm{C}^T\right)^{-1},
+\]
+if $\bm{B} = \bm{A}^T$ with $\bm{A}$ of size $m \times n$ and $m>n$, prove that
+\[
+\bm{A}^{-L} = \bm{B}^{-R}.
+\]
+
+\newpage
+\section*{Problem 02 - Mathcad Problem}
+
+A \emph{magic} matrix of size $5\times 5$ is defined as:
+\[
+\bm{A} =
+\begin{pmatrix}
+17 & 24 & 1  & 8  & 15 \\
+23 & 5  & 7  & 14 & 16 \\
+4  & 6  & 13 & 20 & 22 \\
+10 & 12 & 19 & 21 & 3  \\
+11 & 18 & 25 & 2  & 9
+\end{pmatrix}.
+\]
+
+We will use this matrix to explore the pseudo inverse and its applications.
+
+\begin{itemize}
+    \item Check the determinant of $\bm{A}$ and its rank to ensure it is invertible. Then, using Mathcad, calculate the inverse of $\bm{A}$.
+    \item Denote the matrix rows as $A1, A2, \cdots, A5$. Define a new matrix $\bm{B}$ of size $7\times 5$ such that the first five rows of $\bm{B}$ are the rows of $\bm{A}$, and the sixth and seventh rows of $\bm{B}$ are given by:
+    \[
+    B6 = 1\cdot A1 + 2\cdot A2,
+    \]
+    \[
+    B7 = 2\cdot A2 - 1\cdot A3.
+    \]
+    \item Use the \href{https://support.ptc.com/help/mathcad/r10.0/en/index.html#page/PTC_Mathcad_Help/rank_and_linear_sys_prop_of_matrices.html#wwID0EIMCFB}{\texttt{geninv}} function to compute the left pseudo inverse of $\bm{B}$. Check your answer against the inverse of $\bm{A}$.
+    \item Define $\bm{C} = \bm{B}^T$ and determine whether you can use \texttt{geninv} again. Based on the proof in Problem 1, explain how to obtain the right pseudo inverse of $\bm{C}$.
+    \item Now, assume that all the rows of $\bm{A}$ and $\bm{B}$ are measurements (each row is a $1\times 5$ data point), and the corresponding measured responses of all rows form a column vector. The following scenarios are considered:
+    \begin{itemize}
+        \item When $\bm{A}$ is measured, the responses form the vector 
+        \[
+        \bm{y} = \begin{pmatrix}
+            1\\
+            2\\
+            3\\
+            4\\
+            5
+        \end{pmatrix}.
+        \]
+        \item When $\bm{B}$ is measured, there are two cases for the response vector $\bm{y}$:
+           \begin{itemize}
+              \item Case 1:
+          \[
+          \bm{y} = \begin{pmatrix}
+          1\\2\\3\\4\\5\\5\\1
+          \end{pmatrix};
+          \]
+              \item Case 2:
+           \[
+          \bm{y} = \begin{pmatrix}
+          1\\2\\3\\4\\5\\6\\7
+          \end{pmatrix}.
+          \]
+           \end{itemize}
+    \end{itemize}
+
+    Now, consider these scenarios to fit the measurements with the model
+    \[
+    y = a_1 x_1 + a_2 x_2 + a_3 x_3 + a_4 x_4 + a_5 x_5,
+    \]
+    that is, solve the linear systems:
+    \[
+    \bm{A}\bm{a} = \bm{y}
+    \]
+    and
+    \[
+    \bm{B}\bm{a} = \bm{y}.
+    \]
+    Report and comment on your results. In particular, discuss why you obtain different results for the two cases of measured responses for $\bm{B}$.
+\end{itemize}
+
+\newpage
+\section*{Problem 03 - An Exploration Problem: Generalized Linear Fitting/Least-Square Problem}
+
+In class, we learned two ways of formulating linear fitting problems (see Topic 6 notes, sections 1.1 and 2). One method is based on minimizing the sum of squared errors, and the other is to solve the pseudo inverse of the input matrix $\bm{A}$. These approaches are equivalent in that they both minimize the sum of squared error terms.
+
+Consider a polynomial model that is linear in terms of its coefficients:
+\[
+y = f(x) = a_0 + a_1 x + a_2 x^2 + \cdots + a_n x^n,
+\]
+to fit the measurements from $m$ experiments. The goal is to estimate the model parameter vector 
+\[
+\bm{a} = (a_0, a_1, \cdots, a_n)^T.
+\]
+
+With the $m$ measurements $\{ (x_i, y_i) \mid i = 1, 2, \cdots, m \}$, the measurement matrix $\bm{A}$ and vector $\bm{y}$ can be defined as:
+\begin{equation*}
+\bm{A} = 
+\begin{bmatrix}
+1 & x_1 & x_1^2 & \cdots & x_1^n\\[1mm]
+1 & x_2 & x_2^2 & \cdots & x_2^n\\[1mm]
+\vdots & \vdots & \vdots & \ddots & \vdots\\[1mm]
+1 & x_m & x_m^2 & \cdots & x_m^n
+\end{bmatrix}
+\end{equation*}
+
+\begin{equation*}
+\bm{y} = 
+\begin{pmatrix}
+y_1\\
+y_2\\
+\vdots\\
+y_m
+\end{pmatrix}.
+\end{equation*}
+
+These measurements form the linear system $\bm{A}\bm{a} = \bm{y}$. In most situations, $m \gg n$, and a least-squares solution exists which minimizes the squared error in the form:
+\[
+R = (\bm{A}\bm{a} - \bm{y})^T(\bm{A}\bm{a} - \bm{y}).
+\]
+
+As shown in class, the least-squares estimate for $\bm{a}$ is given by
+\[
+\bm{a} = (\bm{A}^T\bm{A})^{-1}\bm{A}^T\bm{y},
+\]
+where $(\bm{A}^T\bm{A})^{-1}\bm{A}^T$ is the pseudo left-inverse of $\bm{A}$.
+
+Using the knowledge above, we will use Mathcad to solve the following problem. Consider the set of five measurements
+\[
+\{(x_i, y_i)\} = \{(1, 35.1),\,(2, 47.03),\,(3, 74.7),\,(4, 86.09),\,(5, 119.14)\}.
+\]
+It is noted that the underlying true physical process is 
+\[
+y = 10 + 20x,
+\]
+although this ``ground-truth'' model is not known \textit{a priori}.
+
+We wish to derive predictive models that fit the measurements. Specifically, we will fit two models with different orders:
+\[
+y = f(x) = a_0 + a_1 x
+\]
+and
+\[
+y = g(x) = a_0 + a_1 x + a_2 x^2.
+\]
+The questions are:
+\begin{enumerate}
+    \item Determine the coefficients for the models $f(x)$ and $g(x)$, respectively. Define the measurement matrix $\bm{A}$ for each model and solve for the coefficients using 
+    \[
+    \bm{a} = (\bm{A}^T\bm{A})^{-1}\bm{A}^T\bm{y}.
+    \]
+    \item Plot the resulting empirical models $f(x)$ and $g(x)$ along with the measured data points (scatter plot) in one figure.
+    \item Now, consider that one of the measurements is erroneous. The new set of measurements is:
+    \[
+    \{(x_i, y_i)\} = \{(1, 35.1),\,(2, 47.03),\,(3, 74.7),\,(4, 86.09),\,(5, 1200.0)\}.
+    \]
+    Clearly, the fifth measurement is an outlier. Recalculate the coefficients for the empirical models $f(x)$ and $g(x)$ and plot the models and the data points again.
+    \item For this contaminated (``bad'') data set, which model would you prefer, $f(x)$ or $g(x)$? Justify your answer.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,81 @@
+%% AMS-LaTeX Created with the Wolfram Language : www.wolfram.com
+
+\documentclass{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath, amssymb, graphics, setspace}
+\usepackage{tcolorbox}
+\usepackage{mathtools}
+
+\newcommand{\mathsym}[1]{{}}
+\newcommand{\unicode}[1]{{}}
+\newcommand{\harpoon}{\overset{\rightharpoonup}}
+
+\begin{document}
+\doublespacing	
+
+\title{Part - 1 Math { }Foundation}
+\author{HW02b: Linear Operators and Analytical Eigenvalue Problem}
+\date{}
+\maketitle
+
+\section{Problem 01}
+
+In class we defined a linear operator $\mathfrak{L} = -\frac{d^2}{d x^2}$, and we accepted that it is a self-adjoint operator when the boundary conditions are \textit{suitable}. Therefore, we can formulate an Eigen-value problem to find the basis functions of the space that the operator constructs (sometimes called the domain of the operator, which is a subspace of the Hilbert space $\mathbb{H}$ \footnote{Note in class we roughtly said that it is an extension of the finite-dimension Euclidean space of $\mathbb{R}^N$ to an infinite-dimensional space $\mathbb{R}^{\inf}$. Formally, it is called the Hibert space, where a function is treated as a point. Similar to vectors in a Euclidean space, each point (a function) can be projected to the coordinates (of orthogonal basis functions) of the space $\mathbb{H}$. Second, any two points (functions) posses the property of inner products; hence length and angles are measurable. Given a linear self-adjoint operator $\mathfrak{L}$ with a boundary condition, the domain or subspace constructed  $\mathfrak{L}$, can be denoted as $Dom(\mathfrak{L})$, with $Dom(\mathfrak{L}) \subset \mathbb{H}$.}). Herein we supplement that how we can prove it is self-adjoint. 
+
+The property of being self-adjoint is that given an operator $\mathfrak{L}$, it satisfies this $<\mathfrak{L}{f}, g> = <f, \mathfrak{L}g>$, where $< , >$ defines the inner product operation and $f$ and $g$ are two arbitrary functions defined in $C_p[a, b]$. To proceed, we apply 'Integration by Parts':
+
+\begin{align*}
+LHS = <f, \mathfrak{L}g> & =  \int -\frac{\mathrm{d}^2f(x)}{\mathrm{d} x^2} g(x) \mathrm{d} x \\
+& =  \int -f''(x) g(x) \mathrm{d} x \\
+& = \int -g(x) \mathrm{d} f'(x) \\
+& = -g(x) f'(x) + \int f'(x) \mathrm{d} g(x) \\
+& = -f'(x) g(x) + \int f'(x) g'(x) \mathrm{d} x\\ 
+\end{align*}
+\begin{align*}
+RHS = <f, \mathfrak{L}g> & =  \int f(x) (-\frac{\mathrm{d}^2g(x)}{\mathrm{d} x^2}) \mathrm{d} x \\
+& =  \int -f(x) g''(x) \mathrm{d} x \\
+& = \int -f(x) \mathrm{d} g'(x) \\
+& = -f(x) g'(x) + \int g'(x) \mathrm{d} f(x) \\
+& = -f(x) g'(x) + \int f'(x) g'(x) \mathrm{d} x\\ 
+\end{align*}
+Now to evaluate the inner products above in the domain of $[a, b]$, it is clear that to have 'LHS = RHS', one needs to have 
+\begin{align*}
+-f'(x) g(x) \vert_a ^b + \int_a ^b f'(x) g'(x) \mathrm{d} x &= -f(x) g'(x) \vert_a ^b + \int_a^b f'(x) g'(x) \mathrm{d} x \Rightarrow \\
+f'(x) g(x) \vert_a ^b &= f(x) g'(x) \vert_a ^b \Rightarrow\\
+f'(a)g(a) - f'(b)g(b) & = f(a) g'(a) - f(b) g'(b') \\
+\end{align*}
+This indicates that if the above boundary condition is met, then the aforementioned operator $\mathfrak{L} = \frac{d^2}{dx^2}$ is self-adjoint. One instance of such boundary conditions is that all functions defined in $C_p[a, b]$ equal to zero at the boundaries, i.e., $f(a) = f(b) = g(a) = g(b) = 0$. 
+
+With $\mathfrak{L}$ being self-adjoint, one can then define the eigenvalue problem (to find the basis functions for the subspace that is determined by the operator)
+
+\[
+ \begin{dcases}
+        -y''(x) = \lambda y(x) & \\
+        y(a) = y(b) = 0 \\
+    \end{dcases}
+\]
+
+\begin{tcolorbox}
+In the following, we define a specific linear operator $\mathfrak{L} = -\frac{d^2} {d x^2}$ within the domain of $C_p[0, \pi]$. The group of functions in the space of $\mathfrak{L}$ satisfy $y'(0) = 0$ and $y'(\pi) = 0$. The eigenvalue problem is 
+
+\[
+ \begin{dcases}
+        -y''(x) = \lambda y(x) & \\
+        y'(0) = y'(\pi) = 0 \\
+    \end{dcases}
+\]
+
+Note that the boundary conditions are different. Please make an attempt to 
+\begin{itemize}
+    \item[(1)] Prove that $\mathfrak{L} = -\frac{d^2} {d x^2}$ for these functions is self-adjoint [hint: follow the above procedure and define $f$ and $g$ as two arbitrary functions in $C_p[0, \pi]$.
+    \item[(2)] Solve for the eigenvalues and eigen-functions.
+\end{itemize}
+
+
+
+\end{tcolorbox}
+
+
+
+
+\end{document}

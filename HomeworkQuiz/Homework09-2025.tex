@@ -1,0 +1,100 @@
+%% AMS-LaTeX Created with the Wolfram Language : www.wolfram.com
+
+\documentclass[12pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath, amssymb, graphics, setspace}
+\usepackage{graphicx} \graphicspath{ {./figs/} }
+\usepackage{tcolorbox}
+\usepackage[framed,numbered,autolinebreaks,useliterate]{mcode}
+\newcommand{\mathsym}[1]{{}}
+\newcommand{\unicode}[1]{{}}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Overleaf Example},
+    pdfpagemode=FullScreen,
+    }
+
+
+
+\begin{document}
+\doublespacing	
+
+\title{CE 5516 Homework 04\\
+\vspace{2in}
+\pmb{Name: \rule{2in}{0.15mm}}
+\author{}
+}
+\maketitle
+
+\newpage
+
+\section*{Problem 1}
+Numerically we can generate random numbers when a distribution is given. For example, n Mathcad, you can use `rnorm' to generate a set of Normal numbers. Please \href{https://support.ptc.com/help/mathcad/r8.0/en/index.html#page/PTC_Mathcad_Help/normal_distribution.html}{learn the function `rnorm'}.    
+
+Now generate a set of 10 numbers and record them for the next step using this distribution $X \sim N(1, 9)$ (i.e., $\mu = 1$ and $\sigma^2 = 9)$
+
+\[
+\mathcal{D} = \{x_1, x_2, \cdots, x_{10}\}
+\]
+
+\begin{enumerate}
+    \item Use the method of moment to estimate the sample mean and the sample variance. 
+    \item Review the MLE procedure, Use the MLE method (use the resulting solution from the class note directly) to estimate $\mu$ and $\sigma^2$ (Eq. 19 and 20).
+    \item Comment your results by comparing against the true values ($\mu = 1$ and $\sigma^2 = 9$).
+    
+\end{enumerate}
+
+\begin{comment}
+    
+
+\newpage
+
+\section*{Problem 3}
+Given a data sample 
+\[
+\mathcal{S} = \{ x_i | i = 1, 2, \cdots, N; x_i > 0\} 
+\]
+that is collected from a random variable $X$, and the data points are i.i.d. 
+
+It is assumed that the underlying distribution of $x$ obeys an Exponential distribution. And, it is known that an Exponential distribution has the following form:
+
+\begin{align*}
+p(x) = 
+\begin{cases}
+\lambda e^{-\lambda x}, & x > 0\\
+0, & x\leq 0
+\end{cases}
+\end{align*}
+
+\begin{enumerate}
+
+
+    \item Formulate a Maximum Likelihood Estimation (MLE) procedure to estimate the parameter 
+$\lambda$ given the collected dataset $\mathcal{S}$. 
+
+\textit{Hint: consider (1) write out the likelihood function given one data point; then for all the data points consideirng i.i.d; (2) write out the total log-likelihood; (3) estimate the parameter $\lambda$ by let the derivative of the log-likelihood with respect to $\lambda$  equal to zero. (4) solve for $\hat{\lambda}$.}
+
+
+    \item Now assume that 
+
+    \[
+\mathcal{S} = \{0.1, 0.3, 0.5, 0.7, 0.9, 1.1 \} 
+\]
+what is the estimated value for $\lambda$ given your answer above. Rewrite the the PDF above given the estimate. 
+
+\end{enumerate}
+
+
+
+\newpage
+
+\end{comment}
+
+
+\end{document}
