@@ -1,0 +1,313 @@
+\documentclass[12pt]{article}
+\usepackage{ce-em-style}
+\graphicspath{{../figs/}}
+
+\begin{document}
+\doublespacing	
+
+
+\title{Part 3: Differential Equations\\ \large Topic 11: Numerical Methods for Differential Equations}
+\author{}
+\date{}
+\maketitle
+
+Analytical solutions are invaluable when they exist, but many engineering differential equations cannot be solved in closed form or efficiently for realistic data. Numerical methods replace derivatives by algebraic approximations on a grid and then advance the solution in time or solve a discrete system. In this topic, the emphasis is on the basic ideas behind \textbf{finite differences} and \textbf{time-stepping methods} for ODEs and PDEs. The goal is not to catalog every algorithm, but to understand how discrete approximations are built, what distinguishes explicit and implicit schemes, and why stability and convergence matter.
+
+\section{Differencing Methods}
+
+Suppose a smooth function $u=u(x)$ is sampled at grid points
+\[
+x_i = x_0 + i\,h, \qquad i=0,1,2,\dots,
+\]
+where $h$ is the grid spacing. The central idea of finite differencing is to approximate derivatives by combinations of nearby function values.
+
+Using Taylor expansions about $x_i$, we obtain
+\[
+u(x_i+h)=u_i + h u_i' + \frac{h^2}{2}u_i'' + \frac{h^3}{6}u_i''' + O(h^4),
+\]
+\[
+u(x_i-h)=u_i - h u_i' + \frac{h^2}{2}u_i'' - \frac{h^3}{6}u_i''' + O(h^4),
+\]
+where $u_i=u(x_i)$. From these expansions, we obtain the standard first-derivative formulas:
+\begin{align*}
+u'(x_i) &\approx \frac{u_{i+1}-u_i}{h} && \text{forward difference},\\
+u'(x_i) &\approx \frac{u_i-u_{i-1}}{h} && \text{backward difference},\\
+u'(x_i) &\approx \frac{u_{i+1}-u_{i-1}}{2h} && \text{central difference}.
+\end{align*}
+The forward and backward formulas are first-order accurate, whereas the central formula is second-order accurate.
+
+Adding the Taylor expansions instead of subtracting them gives the standard second-derivative approximation.
+\[
+u''(x_i) \approx \frac{u_{i+1}-2u_i+u_{i-1}}{h^2},
+\]
+which is also second-order accurate.
+
+\begin{ex-box}
+\example
+
+Let $u(x)=e^x$ and approximate $u'(0)$ using $h=0.1$.
+\[
+u'(0)=1.
+\]
+The forward-difference approximation is
+\[
+\frac{u(0.1)-u(0)}{0.1}=\frac{e^{0.1}-1}{0.1}\approx 1.0517,
+\]
+while the central-difference approximation is
+\[
+\frac{u(0.1)-u(-0.1)}{0.2}=\frac{e^{0.1}-e^{-0.1}}{0.2}\approx 1.0017.
+\]
+The central approximation is much more accurate because its truncation error is $O(h^2)$ rather than $O(h)$.
+\end{ex-box}
+
+\subsection{Partial Derivatives on a 2-D Grid}
+
+For a function $u=u(x,y)$ on a rectangular grid
+\[
+x_i = x_0 + i\,\Delta x, \qquad y_j = y_0 + j\,\Delta y,
+\]
+we write $u_{i,j}=u(x_i,y_j)$. The same finite-difference idea gives
+\[
+u_x(x_i,y_j) \approx \frac{u_{i+1,j}-u_{i-1,j}}{2\Delta x},
+\qquad
+u_y(x_i,y_j) \approx \frac{u_{i,j+1}-u_{i,j-1}}{2\Delta y},
+\]
+and the second derivatives
+\[
+u_{xx}(x_i,y_j) \approx \frac{u_{i+1,j}-2u_{i,j}+u_{i-1,j}}{\Delta x^2},
+\qquad
+u_{yy}(x_i,y_j) \approx \frac{u_{i,j+1}-2u_{i,j}+u_{i,j-1}}{\Delta y^2}.
+\]
+Hence, the 2-D Laplacian becomes
+\[
+\nabla^2 u = u_{xx}+u_{yy}
+\approx
+\frac{u_{i+1,j}-2u_{i,j}+u_{i-1,j}}{\Delta x^2}
++
+\frac{u_{i,j+1}-2u_{i,j}+u_{i,j-1}}{\Delta y^2}.
+\]
+This five-point stencil is one of the most important building blocks in introductory PDE solvers.
+
+\section{ODE Time-Stepping: Explicit and Implicit Viewpoints}
+
+Consider the initial value problem.
+\[
+y'(t)=f(t,y), \qquad y(0)=y_0.
+\]
+Choose time levels $t_n=n\,\Delta t$ and denote the numerical approximation by $y_n\approx y(t_n)$. A time-stepping method computes $y_{n+1}$ from previously known information.
+
+An \textbf{explicit} method computes the new value directly from known quantities, for example
+\[
+y_{n+1}=y_n+\Delta t\,f(t_n,y_n).
+\]
+An \textbf{implicit} method contains the unknown future value on both sides, for example
+\[
+y_{n+1}=y_n+\Delta t\,f(t_{n+1},y_{n+1}).
+\]
+Explicit methods are usually simpler and cheaper per step, but implicit methods often have better stability properties, especially for stiff systems.
+
+\section{Euler Methods and Simple Variants}
+
+\subsection{Forward Euler}
+
+The forward Euler method is obtained by replacing the derivative with a forward difference:
+\[
+\frac{y_{n+1}-y_n}{\Delta t} \approx f(t_n,y_n).
+\]
+Solving for $y_{n+1}$ gives
+\[
+y_{n+1}=y_n+\Delta t\,f(t_n,y_n).
+\]
+It is the simplest one-step explicit method and has local truncation error $O(\Delta t^2)$ and global error $O(\Delta t)$.
+
+\subsection{Backward Euler}
+
+If the derivative is approximated at the new time level instead, we obtain
+\[
+\frac{y_{n+1}-y_n}{\Delta t} \approx f(t_{n+1},y_{n+1}),
+\]
+so that
+\[
+y_{n+1}=y_n+\Delta t\,f(t_{n+1},y_{n+1}).
+\]
+This method is implicit. For a nonlinear $f$, each step may require solving a nonlinear algebraic equation. The extra work is often worthwhile because backward Euler is much more stable on dissipative problems.
+
+\subsection{Improved Euler and Trapezoidal Ideas}
+
+A natural improvement is to use an average slope over the interval. Two common variants are:
+\begin{itemize}
+    \item \textbf{Heun / improved Euler:}
+    \[
+    \tilde y_{n+1}=y_n+\Delta t\,f(t_n,y_n),
+    \qquad
+    y_{n+1}=y_n+\frac{\Delta t}{2}\Big(f(t_n,y_n)+f(t_{n+1},\tilde y_{n+1})\Big).
+    \]
+    \item \textbf{Trapezoidal rule:}
+    \[
+    y_{n+1}=y_n+\frac{\Delta t}{2}\Big(f(t_n,y_n)+f(t_{n+1},y_{n+1})\Big).
+    \]
+\end{itemize}
+These methods are second-order accurate in time.
+
+\begin{ex-box}
+\example
+
+Consider
+\[
+y'=-2y, \qquad y(0)=1,
+\]
+whose exact solution is $y(t)=e^{-2t}$. With $\Delta t=0.25$, forward Euler gives
+\[
+y_{n+1}=(1-2\Delta t)y_n = 0.5 y_n,
+\]
+so the approximate sequence is
+\[
+y_0=1, \quad y_1=0.5, \quad y_2=0.25, \quad y_3=0.125, \dots
+\]
+Backward Euler gives
+\[
+y_{n+1}=\frac{1}{1+2\Delta t}y_n = \frac{2}{3}y_n,
+\]
+which decays more slowly but is unconditionally stable for this problem. The example shows that different time-stepping methods produce different numerical damping even when they approximate the same ODE.
+\end{ex-box}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.9\textwidth]{../figs/part03topic11_euler_methods_comparison.pdf}
+    \caption{Comparison of the exact solution $y(t)=e^{-2t}$ with forward Euler, backward Euler, and improved Euler for $y'=-2y$, $y(0)=1$, and $\Delta t=0.25$. The plot highlights the effect of time-stepping choices on accuracy and numerical damping.}
+\end{figure}
+
+\section{Brief Introduction to the \texorpdfstring{Newmark-$\beta$}{Newmark-beta} Method}
+
+For second-order dynamic systems such as
+\[
+m\ddot u + c\dot u + ku = p(t),
+\]
+It is often preferable to work directly with displacement, velocity, and acceleration rather than first rewriting the model as a larger first-order system. The Newmark-$\beta$ family is widely used in structural dynamics. It updates the displacement and velocity by
+\[
+u_{n+1}=u_n + \Delta t\,\dot u_n + \Delta t^2\left(\frac{1}{2}-\beta\right)\ddot u_n + \beta\Delta t^2\ddot u_{n+1},
+\]
+\[
+\dot u_{n+1}=\dot u_n + (1-\gamma)\Delta t\,\ddot u_n + \gamma \Delta t\,\ddot u_{n+1}.
+\]
+The parameters $\beta$ and $\gamma$ determine accuracy and stability. A common choice is
+\[
+\gamma=\frac{1}{2}, \qquad \beta=\frac{1}{4},
+\]
+which gives the constant-average-acceleration method. In practice, the method is attractive because it handles inertia, damping, and stiffness in a unified way and can be made unconditionally stable for linear problems with appropriate parameter choices.
+
+\section{Runge--Kutta Methods}
+
+Euler's method uses one slope per step. Runge--Kutta methods improve accuracy by combining several slope evaluations within the same time interval. A general $s$-stage Runge--Kutta method has the form
+\[
+k_i = f\left(t_n+c_i\Delta t,\; y_n+\Delta t\sum_{j=1}^{s}a_{ij}k_j\right),
+\qquad i=1,\dots,s,
+\]
+\[
+y_{n+1}=y_n+\Delta t\sum_{i=1}^{s} b_i k_i.
+\]
+The most famous example is the classical fourth-order Runge--Kutta method (RK4):
+\begin{align*}
+k_1 &= f(t_n,y_n),\\
+k_2 &= f\left(t_n+\frac{\Delta t}{2},y_n+\frac{\Delta t}{2}k_1\right),\\
+k_3 &= f\left(t_n+\frac{\Delta t}{2},y_n+\frac{\Delta t}{2}k_2\right),\\
+k_4 &= f(t_n+\Delta t,y_n+\Delta t k_3),\\
+y_{n+1} &= y_n+\frac{\Delta t}{6}(k_1+2k_2+2k_3+k_4).
+\end{align*}
+RK4 is widely used because it achieves fourth-order accuracy while remaining explicit and conceptually straightforward.
+
+\section{Stability and Convergence}
+
+Two numerical schemes may look similar algebraically but behave very differently over many steps. Three ideas are central.
+
+\begin{enumerate}
+    \item \textbf{Consistency:} the discrete formula must approximate the differential equation correctly as $\Delta t\to 0$ and $h\to 0$.
+    \item \textbf{Stability:} roundoff errors, perturbations, and local discretization errors must not grow uncontrollably through the algorithm.
+    \item \textbf{Convergence:} the numerical solution must approach the exact solution as the grid is refined.
+\end{enumerate}
+
+For the test equation
+\[
+y' = \lambda y,
+\]
+forward Euler gives
+\[
+y_{n+1}=(1+\lambda\Delta t)y_n.
+\]
+Therefore stability requires
+\[
+|1+\lambda\Delta t| \le 1.
+\]
+If $\lambda<0$ is real, this implies a time-step restriction. For example, if $\lambda=-10$, then forward Euler is stable only if $0\le \Delta t \le 0.2$. Backward Euler gives
+\[
+y_{n+1}=\frac{1}{1-\lambda\Delta t}y_n,
+\]
+which remains stable for all $\Delta t>0$ when $\lambda<0$. This is one reason implicit methods are preferred for stiff decay problems.
+
+For finite-difference PDE schemes, a similar message holds: accuracy alone is not enough. A scheme can be formally high-order and still fail if the mesh sizes violate a stability condition.
+
+\section{Numerical Solution of PDEs}
+
+We now apply the same grid-based viewpoint to PDEs with initial and boundary data. Consider the one-dimensional heat equation.
+\[
+u_t = \alpha u_{xx}, \qquad 0 < x < L, \quad t>0,
+\]
+with initial condition
+\[
+u(x,0)=f(x)
+\]
+and boundary conditions such as
+\[
+u(0,t)=0, \qquad u(L,t)=0.
+\]
+
+Choose a spatial grid $x_i=i\Delta x$ and time levels $t^n=n\Delta t$, and denote $u(x_i,t^n)$ by $u_i^n$. Using a forward difference in time and a central difference in space gives the \textbf{FTCS} scheme:
+\[
+\frac{u_i^{n+1}-u_i^n}{\Delta t}
+=
+\alpha\frac{u_{i+1}^n-2u_i^n+u_{i-1}^n}{\Delta x^2}.
+\]
+Solving for the new value yields
+\[
+u_i^{n+1}
+=
+u_i^n + r\left(u_{i+1}^n-2u_i^n+u_{i-1}^n\right),
+\qquad
+r=\frac{\alpha\Delta t}{\Delta x^2}.
+\]
+This is explicit because each new grid value is computed directly from known values at time level $n$.
+
+\begin{ex-box}
+\example
+
+Suppose the heat equation is solved on $0\le x\le 1$ with $\alpha=1$, $\Delta x=0.2$, and $\Delta t=0.01$. Then
+\[
+r=\frac{0.01}{0.2^2}=0.25.
+\]
+Since the explicit FTCS heat scheme requires
+\[
+r \le \frac{1}{2},
+\]
+this time step is stable. If we instead chose $\Delta t=0.03$, then $r=0.75$ and the scheme would become unstable.
+\end{ex-box}
+
+Implicit PDE schemes are obtained by evaluating spatial derivatives at the new time level. For the heat equation, backward Euler gives
+\[
+\frac{u_i^{n+1}-u_i^n}{\Delta t}
+=
+\alpha\frac{u_{i+1}^{n+1}-2u_i^{n+1}+u_{i-1}^{n+1}}{\Delta x^2},
+\]
+which leads to a linear system at every time step. The extra algebraic work is compensated by much better stability properties.
+
+The same philosophy extends to other PDEs. For a wave equation, one must discretize both space and time derivatives. For Laplace's equation, one often solves a purely spatial discrete system. In every case, the numerical model must respect the initial conditions, the boundary conditions, and the physical meaning of the problem.
+
+\subsection{A Brief Comment on Engineering PDE Solvers}
+
+Finite differences are excellent for introducing numerical PDEs because the grid formulas are transparent. In engineering practice, however, many problems involve irregular geometries, complex material behavior, and mixed boundary conditions. For those settings, \textbf{finite-element methods (FEM)} are often more flexible. FEM replaces pointwise differencing by a weak or variational formulation over elements, which is why it is the dominant tool in many structural, thermal, and fluid applications. For this course, however, finite differences provide the clearest entry point into numerical PDE thinking.
+
+\section{Conclusion}
+
+In this lecture, we moved from exact differential equations to their discrete approximations. We began with finite-difference formulas for derivatives and partial derivatives, then used those ideas to construct explicit and implicit time-stepping methods for ODEs. Forward Euler, backward Euler, improved Euler, Newmark-$\beta$, and Runge--Kutta illustrate a progression from simple first-order updates to more accurate and more stable schemes. We then extended the same viewpoint to PDEs, where the heat equation shows how a grid, a stencil, and initial/boundary conditions combine to produce a numerical solver. The key lesson is that a successful numerical method must balance \textbf{consistency}, \textbf{stability}, and \textbf{convergence}. Those ideas will continue to appear whenever engineering models are solved computationally.
+
+
+\end{document}

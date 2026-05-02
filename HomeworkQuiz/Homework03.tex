@@ -1,0 +1,96 @@
+%% AMS-LaTeX Created with the Wolfram Language : www.wolfram.com
+
+\documentclass[12pt]{article}
+\usepackage{ce-em-style}
+
+\begin{document}
+\doublespacing	
+
+\title{CE 5516 Homework 03\\
+\vspace{2in}
+\pmb{Name: \rule{2in}{0.15mm}}
+\author{}
+}
+\maketitle
+
+\newpage
+
+
+
+\section*{Problem 1}
+
+\noindent We have an example showing how to use the basic CFT properties to determine the CFT of a function, $f(x) = e^{-x^2 / 2}$. Please review this example and repeat this process for a modified function $f(x) = e^{-x^2/k}$, where $k$ is a constant number and $k > 0$.
+
+
+\newpage
+\section*{Problem 2}
+
+\noindent (1) Perform DFT for the following toy signal:
+\[
+\{x_k\} = \{-1, -\frac{1}{2}, \frac{1}{2}, 1\}
+\]
+collected at time intervals of every $\Delta t$ = 0.1 sec with 
+\[
+\{t_k\} = \{0, 0.1, 0.2, 0.3\} \mathrm{sec}
+\]
+. Please write out all the DFT values of $\{ F_n \}$
+\[
+F_n = \sum_{k = 0}^{N-1} x_k \exp{-\I \frac{2\pi}{N} n * k}
+\]
+for any $n \in \{0, 1, N-1\}$.
+
+\noindent (2) Plot the norm of DFT against the frequency numbers. 
+
+\newpage 
+\noindent \pmb{Problem 4}
+
+\noindent Given a time-domain function
+\[
+f(t) = 2 \sin(2 \pi \nu_0 t) + 3 \sin(6 \pi \nu_0 t)
+\]
+
+Answer the following questions:
+\begin{enumerate}
+\item Use the basic properties of CFT and the common CFT functions in Table 1 of Lecture 2 and determine of the CFT of $f(t)$ above. Note that herein we have $\omega_0 = 2\pi \nu_0$.
+
+\item Let $\nu_0 = 10$ Hz and let $t$ changes from 0 to 1 sec. Plot $f(t)$ against t (using Matalb). Note - suggest to use the following sample code to define the $t$ and $f(t)$ vectors.
+
+\begin{lstlisting}
+dt = 0.01; % define your sampling interval
+t = 0 : dt : 1;
+v0 = 10; 
+ft = 2 * sin(2 * pi * v0 * t) + 3 * sin(6 * pi * v0 * t); 
+%...
+\end{lstlisting}
+
+\item How many data points in your time-series that discretize $f(t)$? Define the corresponding frequency sequence vector. Hint - please refer to the second example of Lecture 2.
+
+\item Perform DFT using the Matlab function 'fft'
+
+\begin{lstlisting}
+...
+
+F = fft(ft); 
+
+freq = ... % here you define your frequency sequence vector as you have shown above.
+
+\end{lstlisting}
+
+\item Plot the frequency contents by plotting the amplitudes of the FFT coefficients against the frequency vector.  
+
+\item Now we will contaminate the signal by adding noises to the function. This will be done by changing the code for calculating 'ft' in the above code and using a Gaussian noise function 'randn' in Matlab.
+\begin{lstlisting}
+dt = 0.01; % define your sampling interval
+t = 0 : dt : 1;
+v0 = 10; 
+% ft = 2 * sin(2 * pi * v0 * t) + 3 * sin(6 * pi * v0 * t); 
+
+ft = 2 * sin(2 * pi * v0 * t) + 3 * sin(6 * pi * v0 * t) + 0.5 * randn(size(t)); 
+
+%...
+\end{lstlisting}
+
+\end{enumerate}
+
+
+\end{document}

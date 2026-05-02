@@ -1,0 +1,314 @@
+%% AMS-LaTeX Created with the Wolfram Language : www.wolfram.com
+
+\documentclass[12pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath, amssymb, graphics, setspace}
+\usepackage{graphicx} \graphicspath{{../figs/}}
+\usepackage{tcolorbox}
+\usepackage[framed,numbered,autolinebreaks,useliterate]{mcode}
+\newcommand{\mathsym}[1]{{}}
+\newcommand{\unicode}[1]{{}}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Overleaf Example},
+    pdfpagemode=FullScreen,
+    }
+
+
+
+\begin{document}
+\doublespacing	
+
+\title{CE 5516 Homework 07\\
+\vspace{2in}
+\pmb{Name: \rule{2in}{0.15mm}}
+\author{}
+}
+\maketitle
+
+\newpage
+
+
+\newpage 
+\section{Problem 1}
+Given the following ODE:
+\[
+y'(x) + y(x) \tan(x) = \sin(2 x) 
+\]
+with the initial condition $y(0) = 1$. The exact solution to this ODE is
+\[
+y(x) = 3 \cos(x) - 2 \cos(2x).
+\]
+
+To understand the numerical differencing-based methods---(1) the Basic Euler method, (2) the Improved Euler method, and (3) the Runge--Kutta method---the iterative equations for the three methods are given below. First, rewrite the ODE in the standard form
+
+\[
+y'(x) = f(x,y) = \sin(2x) - y\tan(x),
+\]
+with
+\[
+x_{n+1} = x_n + h, \qquad h = 0.1, \qquad x_0 = 0, \qquad y_0 = 1.
+\]
+
+\textbf{(a) Basic Euler method}
+\[
+y_{n+1} = y_n + h f(x_n,y_n)
+= y_n + h\Big[\sin(2x_n) - y_n\tan(x_n)\Big].
+\]
+
+\textbf{(b) Improved Euler method (Heun's method)}
+\[
+\tilde{y}_{n+1} = y_n + h f(x_n,y_n),
+\]
+\[
+y_{n+1} = y_n + \frac{h}{2}\Big[f(x_n,y_n) + f(x_{n+1},\tilde{y}_{n+1})\Big].
+\]
+
+\textbf{(c) Fourth-order Runge--Kutta method}
+\[
+k_1 = f(x_n,y_n),
+\qquad
+k_2 = f\left(x_n+\frac{h}{2},y_n+\frac{h}{2}k_1\right),
+\]
+\[
+k_3 = f\left(x_n+\frac{h}{2},y_n+\frac{h}{2}k_2\right),
+\qquad
+k_4 = f(x_n+h,y_n+hk_3),
+\]
+\[
+y_{n+1} = y_n + \frac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4).
+\]
+
+For each method, the iterative steps are tabulated below as well:
+
+\[
+y_{\text{exact}}(x) = 3 \cos(x) - 2 \cos(2x).
+\]
+
+\textbf{Basic Euler method table}
+
+\begin{center}
+\small
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$n$ & $x_n$ & $y_n$ & $y_{\text{exact}}(x_n)$ & $|y_{\text{exact}}(x_n)-y_n|$ \\ \hline
+0 & 0.0 & 1.000000 & 1.000000 & 0.000000 \\ \hline
+1 & 0.1 & 1.000000 & 1.024879 & 0.024879 \\ \hline
+2 & 0.2 & 1.009833 & 1.098078 & 0.088244 \\ \hline
+3 & 0.3 &  &  &  \\ \hline
+4 & 0.4 &  &  &  \\ \hline
+5 & 0.5 &  &  &  \\ \hline
+6 & 0.6 &  &  &  \\ \hline
+7 & 0.7 &  &  &  \\ \hline
+8 & 0.8 &  &  &  \\ \hline
+9 & 0.9 &  &  &  \\ \hline
+10 & 1.0 &  &  &  \\ \hline
+11 & 1.1 &  &  &  \\ \hline
+12 & 1.2 &  &  &  \\ \hline
+\end{tabular}
+\end{center}
+
+\textbf{Improved Euler method table}
+
+\begin{center}
+\small
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$n$ & $x_n$ & $y_n$ & $y_{\text{exact}}(x_n)$ & $|y_{\text{exact}}(x_n)-y_n|$ \\ \hline
+0 & 0.0 & 1.000000 & 1.000000 & 0.000000 \\ \hline
+1 & 0.1 & 1.004917 & 1.024879 & 0.019963 \\ \hline
+2 & 0.2 & 1.018995 & 1.098078 & 0.079083 \\ \hline
+3 & 0.3 &  &  &  \\ \hline
+4 & 0.4 &  &  &  \\ \hline
+5 & 0.5 &  &  &  \\ \hline
+6 & 0.6 &  &  &  \\ \hline
+7 & 0.7 &  &  &  \\ \hline
+8 & 0.8 &  &  &  \\ \hline
+9 & 0.9 &  &  &  \\ \hline
+10 & 1.0 &  &  &  \\ \hline
+11 & 1.1 &  &  &  \\ \hline
+12 & 1.2 &  &  &  \\ \hline
+\end{tabular}
+\end{center}
+
+\textbf{Runge--Kutta method table}
+
+\begin{center}
+\small
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$n$ & $x_n$ & $y_n$ & $y_{\text{exact}}(x_n)$ & $|y_{\text{exact}}(x_n)-y_n|$ \\ \hline
+0 & 0.0 & 1.000000 & 1.000000 & 0.000000 \\ \hline
+1 & 0.1 & 1.004946 & 1.024879 & 0.019933 \\ \hline
+2 & 0.2 & 1.019139 & 1.098078 & 0.078939 \\ \hline
+3 & 0.3 &  &  &  \\ \hline
+4 & 0.4 &  &  &  \\ \hline
+5 & 0.5 &  &  &  \\ \hline
+6 & 0.6 &  &  &  \\ \hline
+7 & 0.7 &  &  &  \\ \hline
+8 & 0.8 &  &  &  \\ \hline
+9 & 0.9 &  &  &  \\ \hline
+10 & 1.0 &  &  &  \\ \hline
+11 & 1.1 &  &  &  \\ \hline
+12 & 1.2 &  &  &  \\ \hline
+\end{tabular}
+\end{center}
+
+Your tasks:
+\begin{itemize}
+
+\item [1.] Complete the tables based on the iterative equations. In all procedures, use a step size of $h = 0.1$. For this type of numerical process, you may find Excel (or another spreadsheet program) helpful.
+
+
+\item [2.] Using the tables above, calculate the cumulative errors relative to the exact solution, and comment on which method is more accurate. You may also plot the three numerical solutions together with the exact solution.
+
+\end{itemize}
+
+\newpage 
+
+\section{Problem 2}
+In class, besides the explicit Euler methods above, implicit methods appear when backward differencing is used or when specific time-step methods (e.g., the Newmark-$\beta$ method) are designed. In an implicit iterative procedure for ODE solving, the update equation is often nonlinear when solving for the next-step value $y_{k+1}$, which may appear on both sides of the equation, for example,
+\[
+y_{k+1} = f(x_k, y_k, y_{k+1}).
+\]
+One standard way to solve this nonlinear equation is to use the Newton--Raphson method, which is itself an iterative root-finding procedure.
+
+Without loss of generality, given a nonlinear function $f(x)$, the problem is to find a value of $x$ such that $f(x) = 0$. The idea is illustrated in the following figure.
+
+\begin{figure}[h]
+\includegraphics[width=4in]{newtons-method.png}
+\centering
+\caption{Newton-Raphson method.}
+\label{hm0fig01}
+\end{figure}
+
+Suppose that your current estimate of the root is $x_n$. At the point $(x_n, f(x_n))$, the slope is $f'(x_n)$. Using this slope, the tangent line is
+\[
+y = f'(x_n) (x - x_n) + f(x_n)
+\]
+Using this line, we can calculate the $x$-value where the tangent line intersects the $x$-axis, where $y = 0$, which gives
+\[
+f'(x_n) (x - x_n) + f(x_n) = 0
+\]
+By solving this equation, we obtain $x = x_n -\frac{f(x_n)}{f'(x_n)}$. This updated value becomes the new estimate at step $n+1$:
+\[
+x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}
+\]
+By carrying out these updates iteratively, $x_{n+1}$ gradually approaches the root of $f(x)=0$, that is, the intersection of the curve $f(x)$ with the $x$-axis. To start such a process, only a reasonably good initial guess is needed. There are different stopping criteria; one common choice is to stop when $|x_{n+1} - x_n|$ becomes sufficiently small.
+
+In this problem, you are given the function
+\[
+f (x) = x \log[ \sin (x) ] + \frac{1}{10}
+\]
+
+We will solve for $x$ such that $f(x) = 0$ using the following two initial values: (1) $x_0 = 0.1$ and (2) $x_0 = 1.0$.
+
+
+Then answer the following questions:
+\begin{itemize}
+\item [1.] Use Mathcad's \texttt{find} function with a solving block to find the corresponding solutions.
+
+\item [2.] Plot $f(x)$ and $f'(x)$ over the interval $[0,2]$, and explain why different roots are found.
+
+\item [3.] Write out the Newton--Raphson iterative equation, that is, express it in the form $x_{n+1} = x_n - f(x_n)/f'(x_n)$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|l|l|l|}
+\hline
+$n$   & $x_n$ & $f(x_n)$ & $f'(x_n)$ & $f(x_n)/f'(x_n)$ \\ \hline
+0   & 0.1  &         &          &                  \\ \hline
+1   &      &         &          &                  \\ \hline
+2   &      &         &          &                  \\ \hline
+... &      &         &          &                  \\ \hline
+\end{tabular}
+\end{table}
+\item [4.] Build a table as shown above and track the root-finding process for $x_0 = 0.1$. Determine how many steps are needed if the stopping criterion is $|x_{n+1} - x_n| = 0.001$.
+\end{itemize}
+
+
+
+\newpage
+
+\section{Problem 3}
+
+Follow the class example for the Method of Characteristics and solve the following initial-value PDE problem:
+\[
+(1+t)\frac{\partial u}{\partial x}+\frac{\partial u}{\partial t}=0,
+\qquad x\in\mathbb{R}, \quad t>0,
+\]
+subject to
+\[
+u(x,0)=e^{x-1}.
+\]
+
+\begin{itemize}
+\item [1.] Convert the PDE into a characteristic ODE system by introducing a parameter $r$.
+
+\item [2.] Derive the characteristic curves in the $x$-$t$ plane.
+
+\item [3.] Trace each characteristic back to the initial line $t=0$ and obtain the closed-form solution $u(x,t)$.
+
+\item [4.] Sketch or plot several characteristic curves. If desired, use Matlab or Mathcad to verify the characteristic geometry and the transported solution profile.
+\end{itemize}
+
+\textit{Hint:} Since $\mathrm{d}t/\mathrm{d}r = 1$, you may use $t$ itself as the running parameter after deriving the characteristic equations.
+
+
+\newpage
+\section{Problem 4}
+
+Following the 2-D wave equation example for a rectangular membrane in class, consider
+\[
+\frac{\partial^2 u}{\partial t^2}=c^2\left(\frac{\partial^2 u}{\partial x^2}+\frac{\partial^2 u}{\partial y^2}\right),
+\qquad 0<x<a, \quad 0<y<b,
+\]
+subject to the boundary conditions
+\[
+u(0,y,t)=0, \qquad u(a,y,t)=0, \qquad u(x,0,t)=0, \qquad u(x,b,t)=0,
+\]
+and the initial conditions
+\[
+u(x,y,0)=f(x,y), \qquad \frac{\partial u}{\partial t}(x,y,0)=g(x,y).
+\]
+
+The general separated solution is
+\[
+u(x,y,t)=\sum_{n=1}^{\infty}\sum_{m=1}^{\infty}
+\Big[A_{mn}\cos(\omega_{mn}t)+B_{mn}\sin(\omega_{mn}t)\Big]
+\sin\left(\frac{n\pi x}{a}\right)
+\sin\left(\frac{m\pi y}{b}\right),
+\]
+where
+\[
+\omega_{mn}=c\sqrt{\left(\frac{n\pi}{a}\right)^2+\left(\frac{m\pi}{b}\right)^2}.
+\]
+
+In this problem, use the specific initial functions
+\[
+f(x,y)=\frac{x(a-x)y(b-y)}{a^2b^2},
+\qquad
+g(x,y)=\sin\left(\frac{\pi x}{a}\right)\sin\left(\frac{\pi y}{b}\right).
+\]
+
+\begin{itemize}
+\item [1.] Write down the formulas for the Fourier coefficients $A_{mn}$ and $B_{mn}$.
+
+\item [2.] Use Mathcad to compute $A_{mn}$ and $B_{mn}$ for $m,n=1,2,3$.
+
+\item [3.] Build the truncated solution obtained by keeping only the modes with $m,n \le 3$.
+
+\item [4.] At the center point $(x,y)=(a/2,b/2)$, plot the time history $u(a/2,b/2,t)$ as a function of $t$.
+
+\item [5.] Choose one representative fixed time $t=t_0$ and plot the corresponding surface snapshot $u(x,y,t_0)$ over the rectangular domain, again using only the modes with $m,n \le 3$.
+\end{itemize}
+
+\textit{Suggested normalization:} For plotting, you may set $a=b=c=1$ after obtaining the coefficient formulas.
+
+\end{document}

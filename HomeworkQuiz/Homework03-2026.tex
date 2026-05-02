@@ -4,93 +4,459 @@
 \usepackage{ce-em-style}
 
 \begin{document}
-\doublespacing	
+\doublespacing
 
 \title{CE 5516 Homework 03\\
-\vspace{2in}
-\pmb{Name: \rule{2in}{0.15mm}}
+  \vspace{2in}
+  \pmb{Name: \rule{2in}{0.15mm}}}
 \author{}
-}
 \maketitle
 
 \newpage
 
+\section*{Problem 1: Understanding the Discrete Fourier Transform (DFT)}
+\subsection*{Learning goals}
+By completing this homework, you should be able to:
+\begin{itemize}
+  \item generate a sampled sinusoid with additive noise;
+  \item compute the DFT coefficients by hand from the definition;
+  \item interpret the discrete frequency grid and the meaning of the DC (zero-frequency) term;
+  \item use \texttt{dft} and \texttt{idft} in Mathcad to verify analysis and reconstruct signals;
+  \item reason about sampling requirements for faithful reconstruction.
+\end{itemize}
 
+\subsection*{Given signal model}
+Let the sampled signal be
+\[
+  y[n] \;=\; 5\sin(2\pi f\,t_n) + r_n,
+  \qquad n=0,1,\dots,N-1,
+\]
+where $f = 10~\mathrm{Hz}$ (`the tone frequency' of the signal), $t_n = n\,dt$, and $r_n$ is a random number generated in Mathcad using \texttt{rnd(1)}.
 
-\section*{Problem 1}
+\vspace{0.75em}
+\noindent\textbf{Convention.} Use the DFT definition (as in Eq.~(8) of the lecture notes):
+\[
+  F[k] \;=\; \sum_{n=0}^{N-1} y[n]\; e^{-j\,2\pi kn/N},
+  \qquad k=0,1,\dots,N-1,
+\]
+and the corresponding IDFT:
+\[
+  y[n] \;=\; \frac{1}{N}\sum_{k=0}^{N-1} F[k]\; e^{+j\,2\pi kn/N}.
+\]
 
-\noindent We have an example showing how to use the basic CFT properties to determine the CFT of a function, $f(x) = e^{-x^2 / 2}$. Please review this example and repeat this process for a modified function $f(x) = e^{-x^2/k}$, where $k$ is a constant number and $k > 0$.
+In this problem you will (i) generate a short noisy record, (ii) compute and interpret its DFT, and (iii) reconstruct the signal by IDFT.
 
+\subsection*{(1) Sampling and noisy samples (warm-up)}
+Study Section 3.2 and Example 2 in the Part01-Topic02 lecture notes, then run the following setup:
+\begin{itemize}
+  \item Set $dt = 0.025$~sec (so the sampling rate is $f_s = 1/dt$).
+  \item Define $t_n = n\,dt$.
+  \item Use $n = 0,1,2,3$ (so $N=4$ for this warm-up).
+  \item In Mathcad, generate $r_n$ using \texttt{rnd(1)} for each $n$.
+\end{itemize}
+
+\noindent\textbf{Tasks.}
+\begin{enumerate}
+  \item Write down $t_0,t_1,t_2,t_3$ numerically.
+  \item For each $n$, compute the \emph{noise-free} value
+    \[
+      y_{\mathrm{clean}}[n] = 5\sin(2\pi f t_n)
+    \]
+    and then the noisy value $y[n]=y_{\mathrm{clean}}[n]+r_n$.
+  \item Report the four sample values of $y[n]$ with noise against the noise-free values.
+\end{enumerate}
+
+\subsection*{(2) DFT by the definition, then verification in Mathcad}
+Now compute the DFT coefficients $F[k]$ for $N=4$ using the DFT definition above.
+
+\noindent\textbf{Tasks.}
+\begin{enumerate}
+  \item Compute $F[0],F[1],F[2],F[3]$ \textbf{from the definition} (expand the sum for each $k$).
+  \item Use Mathcad's \texttt{dft} command on your vector $\{y[n]\}$ and verify that it matches your hand calculation (up to any Mathcad convention differences; if there is a scaling/sign convention difference, state it clearly and reconcile it).
+  \item Compute the discrete frequency grid $\{v_k\}$ associated with DFT bins. Use
+    \[
+      v_k = \frac{k}{N\,dt}, \qquad k=0,1,\dots,N-1,
+    \]
+    (i.e., $v_k$ is a called a bin ferquency)
+    then list the numerical values for $N=4$ and $dt=0.025$.
+  \item Explain (in 2--4 sentences):
+    \begin{itemize}
+      \item What does the \textbf{zero-frequency} (DC) coefficient $F[0]$ represent?
+      \item For a real-valued signal $y[n]\in\mathbb{R}$, what symmetry property do the DFT coefficients satisfy? (State it and check whether your computed $F[k]$ approximately follows it, noting the presence of noise.)
+    \end{itemize}
+  \item Plot the magnitude spectrum $\lVert F[k]\rVert$ versus $v_k$. Based on your plot, how many \textbf{effective} frequency components do you observe? Briefly justify your answer using the expected structure of a sampled sinusoid plus noise.
+\end{enumerate}
+
+\subsection*{(3) IDFT reconstruction and comparison to ground truth}
+Use Mathcad's \texttt{idft} command to reconstruct the time-domain sequence and compare it against the analytical noise-free function.
+
+\noindent\textbf{Tasks.}
+\begin{enumerate}
+  \item Compute $\widehat{y}[n] = \mathrm{idft}(F[k])$ and plot $\widehat{y}[n]$ versus $t_n$ for $n=0,1,2,3$.
+  \item On the same figure, overlay the \textbf{analytical ground-truth} curve
+    \[
+      y_{\mathrm{gt}}(t)=5\sin(2\pi f t)
+    \]
+    by defining a \emph{finer} plotting time step (e.g., $dt_{\mathrm{fine}} \ll dt$) over the same time span $t\in[0,(N-1)dt]$.
+  \item Comment (5--8 sentences) on:
+    \begin{itemize}
+      \item How should we choose $dt$ (or $f_s$) to sample the signal?
+      \item Under what conditions can we perform DFT and \emph{fully} reconstruct the signal via IDFT?
+      \item Does your experiment with $dt=0.025$ and $N=4$ support your theory? What would you change (e.g., $N$, $dt$, or both) to make the spectrum and reconstruction more informative?
+    \end{itemize}
+  \item \textbf{Test your theory.} Modify the experiment by increasing $N$ (keep $dt$ fixed) and repeat the spectrum plot and reconstruction overlay. State what changes you observe and why.
+
+    \textit{You may read the technical disucssion in the next page; I'd suggest you test it first.}
+\end{enumerate}
 
 \newpage
-\section*{Problem 2}
 
-\noindent (1) Perform DFT for the following toy signal:
-\[
-\{x_k\} = \{-1, -\frac{1}{2}, \frac{1}{2}, 1\}
-\]
-collected at time intervals of every $\Delta t$ = 0.1 sec with 
-\[
-\{t_k\} = \{0, 0.1, 0.2, 0.3\} \mathrm{sec}
-\]
-. Please write out all the DFT values of $\{ F_n \}$
-\[
-F_n = \sum_{k = 0}^{N-1} x_k \exp{-\I \frac{2\pi}{N} n * k}
-\]
-for any $n \in \{0, 1, N-1\}$.
+\subsection*{Full Discussion: Sampling, DFT, and Full Reconstruction of a Practical Sinusoid}
 
-\noindent (2) Plot the norm of DFT against the frequency numbers. 
+In order to faithfully reconstruct a practical sinusoidal signal using the DFT/IDFT workflow, reducing the sampling interval $dt$ (i.e., increasing the sampling frequency $f_s = 1/dt$) is necessary but not sufficient. The following additional conditions must be satisfied.
+
+\subsubsection*{1. Sufficient record length $N$ (frequency resolution)}
+
+The DFT frequency spacing is
+\[
+  \Delta v = \frac{1}{N\,dt}.
+\]
+Increasing $N$ (with $dt$ fixed) decreases $\Delta v$, improving frequency resolution.
+A longer record sharpens the spectral peak of a single-tone sinusoid and allows more accurate frequency identification.
+
+\subsubsection*{2. Coherent sampling (bin-centered frequency)}
+
+The DFT assumes that the $N$-sample sequence is periodically extended.
+A sinusoid is represented exactly by two symmetric frequency bins (for real-valued signals) only if its frequency lies exactly on a DFT bin:
+
+\[
+  f_0 = m\,\Delta v = \frac{m}{N\,dt}
+  \quad \Longleftrightarrow \quad
+  f_0\,N\,dt = m \in \mathbb{Z}.
+\]
+
+This condition means that:
+
+\[
+  \boxed{\text{The sampled record contains an integer number of cycles.}}
+\]
+
+Indeed, the total time duration of the record is $T = N\,dt$.
+The number of sinusoidal cycles inside this record is
+
+\[
+  \frac{T}{T_0}
+  = \frac{N\,dt}{1/f_0}
+  = f_0 N dt.
+\]
+
+Therefore, the condition $f_0 N dt \in \mathbb{Z}$ guarantees that the signal completes an integer number of periods over the sampling window.
+
+When this integer-cycle condition is satisfied:
+
+\begin{itemize}
+  \item The first and last samples connect smoothly under periodic extension,
+  \item No boundary discontinuity is introduced,
+  \item The sinusoid is orthogonal to all other DFT basis functions,
+  \item Energy concentrates in exactly one DFT bin (two symmetric bins for real signals),
+  \item Spectral leakage is avoided.
+\end{itemize}
+
+If this condition is not satisfied, the periodic repetition of the record creates a discontinuity at the boundary, which introduces additional frequency components and causes spectral leakage.
+
+\subsubsection*{3. Handling the implicit $N$-periodic extension}
+
+The IDFT reconstructs the \emph{$N$-periodic} version of the signal with period
+\[
+  T = N\,dt.
+\]
+Therefore, a finite segment of a sinusoid will be reconstructed as a periodically tiled waveform.
+
+To ensure accurate reconstruction of the intended sinusoid:
+
+\begin{itemize}
+  \item Choose $N$ and $dt$ so that $f_0 N dt$ is an integer (endpoint continuity).
+  \item Select a time window that begins and ends at consistent phase (e.g., same zero-crossing direction).
+  \item Optionally apply windowing (e.g., Hann window) to reduce boundary discontinuities, understanding that windowing modifies amplitude and bandwidth.
+\end{itemize}
+
+\subsubsection*{4. Zero-padding and its interpretation}
+
+If the sequence is zero-padded to length $N_{\text{pad}} > N$, the new frequency spacing becomes
+
+\[
+  \Delta v_{\text{pad}} = \frac{1}{N_{\text{pad}}dt}.
+\]
+
+Zero-padding produces a smoother-looking spectrum (interpolation of the DTFT), but it does \textbf{not} increase true frequency resolution or information content.
+It improves visualization and peak estimation but does not eliminate spectral leakage caused by non-coherent sampling.
+
+\subsubsection*{5. Noise considerations}
+
+Since the DFT is invertible, applying IDFT reconstructs the noisy signal exactly (up to numerical roundoff).
+To recover the clean sinusoid, additional processing may be required:
+
+\begin{itemize}
+  \item Retain only dominant frequency bins (spectral filtering).
+  \item Average multiple realizations (if available).
+  \item Perform a least-squares fit of $A\sin(2\pi f t + \phi)$ using the DFT peak as an initial estimate.
+\end{itemize}
+
+\subsubsection*{6. Test of theory}
+
+For the given experiment, $f_0 = 10$ Hz and $dt = 0.025$ sec.
+One period is
+
+\[
+  T_0 = \frac{1}{f_0} = 0.1 \text{ sec}.
+\]
+
+Since $0.1 / 0.025 = 4$, one cycle corresponds to 4 samples.
+Therefore, choosing $N$ as a multiple of 4 (e.g., $N = 40$) ensures
+
+\[
+  f_0 N dt = 10 \times 40 \times 0.025 = 10 \in \mathbb{Z}.
+\]
+
+Repeat the experiment with:
+
+\begin{itemize}
+  \item $N$ a multiple of 4 (coherent sampling),
+  \item $N$ not a multiple of 4 (non-coherent sampling).
+\end{itemize}
+
+Compare:
+
+\begin{itemize}
+  \item Spectral leakage and peak sharpness,
+  \item Symmetry of Fourier coefficients,
+  \item Reconstruction boundary continuity.
+\end{itemize}
+
+\subsubsection*{Conclusion}
+
+To fully reconstruct a practical sinusoidal signal using DFT and IDFT, the following must hold:
+
+\begin{itemize}
+  \item Sampling frequency must satisfy Nyquist ($f_s > 2f_0$),
+  \item Record length must provide adequate frequency resolution,
+  \item The sampled interval must contain an integer number of cycles,
+  \item Boundary continuity must be respected due to the implicit periodic extension,
+  \item Noise handling may require filtering beyond simple IDFT inversion.
+\end{itemize}
 
 \newpage 
-\noindent \pmb{Problem 4}
 
-\noindent Given a time-domain function
+\section*{Problem 2: DFT-Based Filtering and Dynamic System Response}
+
+This problem is based on the class demonstration 
+\texttt{CE5516\_Topic02\_DFT\_application.mcdx}, 
+where we visualized a ground motion signal, examined its DFT spectrum, and applied simple high-frequency truncation filtering.
+
+In this problem, we extend the analysis in two directions:
+
+\begin{itemize}
+\item[(1)] Apply a Butterworth low-pass filter and study its effect in both time and frequency domains.
+\item[(2)] Propagate the filtered ground motion through a mass–spring system using Fourier-domain analysis.
+\end{itemize}
+
+\subsection*{(1): Butterworth Low-Pass Filtering and Reconstruction}
+
+Let $gm(t)$ denote the recorded ground motion signal, sampled with interval $dt$.
+
+\subsubsection*{(a) Apply a Butterworth low-pass filter}
+
+Using Mathcad’s signal-processing functionality, implement a Butterworth low-pass filter.
+
+\begin{center}
+\fbox{%
+\begin{minipage}{0.9\textwidth}
+\textbf{Mathcad code:}\par\medskip
+\texttt{order := 10}\\
+\texttt{fs := 1/dt}\\
+\texttt{cutoff := 10}\\[0.5\baselineskip]
+\texttt{cutoff\_ratio := cutoff/fs}\\[0.5\baselineskip]
+\texttt{lp := iirlow(butter(order),cutoff\_ratio)}\\[0.5\baselineskip]
+\texttt{gm\_acc\_butter := filtfilt(gm\_acc, lp)}
+\end{minipage}
+}%
+\end{center}
+
+You can use the order/cutoff setting above but you can test and choose:
+\begin{itemize}
+\item An appropriate cutoff frequency $f_c$,
+\item A reasonable filter order.
+\end{itemize}
+
+
+\subsubsection*{(b) Frequency-domain comparison}
+
+Compute the DFT of:
 \[
-f(t) = 2 \sin(2 \pi \nu_0 t) + 3 \sin(6 \pi \nu_0 t)
+G[k] = \text{DFT}(gm[n]),
+\qquad
+G_f[k] = \text{DFT}(gm_{\text{filtered}}[n]).
 \]
 
-Answer the following questions:
 \begin{enumerate}
-\item Use the basic properties of CFT and the common CFT functions in Table 1 of Lecture 2 and determine of the CFT of $f(t)$ above. Note that herein we have $\omega_0 = 2\pi \nu_0$.
-
-\item Let $\nu_0 = 10$ Hz and let $t$ changes from 0 to 1 sec. Plot $f(t)$ against t (using Matalb). Note - suggest to use the following sample code to define the $t$ and $f(t)$ vectors.
-
-\begin{lstlisting}
-dt = 0.01; % define your sampling interval
-t = 0 : dt : 1;
-v0 = 10; 
-ft = 2 * sin(2 * pi * v0 * t) + 3 * sin(6 * pi * v0 * t); 
-%...
-\end{lstlisting}
-
-\item How many data points in your time-series that discretize $f(t)$? Define the corresponding frequency sequence vector. Hint - please refer to the second example of Lecture 2.
-
-\item Perform DFT using the Matlab function 'fft'
-
-\begin{lstlisting}
-...
-
-F = fft(ft); 
-
-freq = ... % here you define your frequency sequence vector as you have shown above.
-
-\end{lstlisting}
-
-\item Plot the frequency contents by plotting the amplitudes of the FFT coefficients against the frequency vector.  
-
-\item Now we will contaminate the signal by adding noises to the function. This will be done by changing the code for calculating 'ft' in the above code and using a Gaussian noise function 'randn' in Matlab.
-\begin{lstlisting}
-dt = 0.01; % define your sampling interval
-t = 0 : dt : 1;
-v0 = 10; 
-% ft = 2 * sin(2 * pi * v0 * t) + 3 * sin(6 * pi * v0 * t); 
-
-ft = 2 * sin(2 * pi * v0 * t) + 3 * sin(6 * pi * v0 * t) + 0.5 * randn(size(t)); 
-
-%...
-\end{lstlisting}
-
+\item Plot $|G[k]|$ and $|G_f[k]|$ versus frequency.
+\item You may plot either:
+\begin{itemize}
+\item The full frequency range, or
+\item The half-spectrum using conjugate symmetry.
+\end{itemize}
+\item Identify which frequency components are attenuated.
 \end{enumerate}
+
+\subsubsection*{(c) Reconstruction via IDFT}
+
+Using IDFT on $G_f[k]$, reconstruct:
+
+\[
+gm_{\text{recon}}[n] = \text{IDFT}(G_f[k]).
+\]
+
+Plot:
+\begin{itemize}
+\item Original ground motion $gm(t)$,
+\item Butterworth-filtered ground motion,
+\item Reconstructed signal from IDFT.
+\end{itemize}
+
+Comment on:
+
+\begin{itemize}
+\item High-frequency attenuation,
+% \item Phase effects (if observable),
+\item Differences between simple frequency truncation and Butterworth filtering.
+\end{itemize}
+
+
+
+\subsection*{(2). Mass–Spring System Response via Fourier Transform}
+
+Consider the linear mass–spring system:
+
+\[
+m x''(t) + k x(t) = - m\, gm(t),
+\]
+
+with:
+\[
+m = 1, 
+\qquad
+k = 16.
+\]
+
+\subsubsection*{(a) Continuous Fourier Transform (CFT) derivation}
+
+Take the Continuous Fourier Transform (CFT) of both sides.
+
+Recall:
+
+\[
+\mathcal{F}\{x''(t)\} = -\omega^2 X(\omega).
+\]
+
+Applying CFT gives:
+
+\[
+- m \omega^2 X(\omega) + k X(\omega)
+= - m G(\omega).
+\]
+
+Factor:
+
+\[
+X(\omega)\left(k - m\omega^2\right)
+= - m G(\omega).
+\]
+
+Therefore:
+
+\[
+\boxed{
+X(\omega)
+=
+\frac{-m}{k - m\omega^2}
+\, G(\omega)
+}
+\]
+
+This defines the frequency response function:
+
+\[
+H(\omega)
+=
+\frac{-m}{k - m\omega^2}.
+\]
+
+\subsubsection*{(b) Discrete implementation using DFT}
+
+Let:
+
+\[
+G[k] = \text{DFT}(gm[n]).
+\]
+
+Define discrete frequencies:
+
+\[
+\omega_k = 2\pi v_k.
+\]
+
+Then:
+
+\[
+\boxed{
+X[k]
+=
+H(\omega_k)\, G[k]
+=
+\frac{-m}{k - m\omega_k^2}
+\, G[k]
+}
+\]
+
+Compute:
+
+\[
+x[n] = \text{IDFT}(X[k]).
+\]
+
+\subsubsection*{(c) Plots and interpretation}
+
+Produce the following plots:
+
+\begin{enumerate}
+\item $x(t)$ versus $t$ (time-domain response).
+\item $|X[k]|$ versus frequency.
+\item Overlay $|X[k]|$ with $|G[k]|$.
+\end{enumerate}
+
+\subsubsection*{Observation: Peak Migration}
+
+Note:
+
+\[
+\omega_n = \sqrt{\frac{k}{m}} = \sqrt{16} = 4 \ \text{rad/s}.
+\]
+
+This corresponds to:
+
+\[
+f_n = \frac{\omega_n}{2\pi}.
+\]
+
+Observe whether the dominant frequency in $x(t)$ shifts toward the natural frequency of the system, even if the input ground motion has broader frequency content.
+
+Comment on:
+
+\begin{itemize}
+\item Frequency amplification near resonance,
+\item Attenuation away from resonance,
+\item Physical interpretation of spectral migration.
+\end{itemize}
 
 
 \end{document}

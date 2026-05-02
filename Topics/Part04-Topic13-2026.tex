@@ -1,0 +1,265 @@
+\documentclass[12pt]{article}
+\usepackage{ce-em-style}
+\graphicspath{{../figs/}}
+
+\begin{document}
+\doublespacing	
+
+\title{Part 4: Probability and Statistical Estimation \\ \large Topic 13: Common Probability Distributions}
+\author{}
+\date{}
+\maketitle
+
+
+
+We will now discuss three commonly used probability distributions for continuous random variables:
+\begin{itemize}
+    \item Uniform distribution
+    \item Normal distribution
+    \item Lognormal distribution
+    \item Weibull distribution
+\end{itemize}
+
+
+\section{Uniform Distribution}
+
+\subsection{Distribution Functions}
+The uniform distribution is one of the simplest continuous probability distributions. A random variable $X$ is said to have a uniform distribution over the interval $[a,b]$ if it has an equal probability of taking any value within this interval. We denote this as $X \sim U(a,b)$.
+
+The probability density function (PDF) of a uniformly distributed random variable is given by:
+
+\begin{equation}
+f_X(x) = 
+\begin{cases}
+\frac{1}{b-a}, & \text{for } a \leq x \leq b \\
+0, & \text{otherwise}
+\end{cases}
+\end{equation}
+
+This expression indicates that the probability density is constant over the interval $[a,b]$ and zero elsewhere, reflecting the intuitive notion that all outcomes in $[a,b]$ are equally likely.
+
+The cumulative distribution function (CDF) of $X$ is given by:
+
+\begin{equation}
+F_X(x) = 
+\begin{cases}
+0, & x < a \\
+\frac{x - a}{b - a}, & a \leq x \leq b \\
+1, & x > b
+\end{cases}
+\end{equation}
+
+The CDF increases linearly from $0$ to $1$ as $x$ moves from $a$ to $b$, reflecting the uniform distribution of probability across the interval.
+
+\subsection{Basic Properties}
+The mean and variance of a uniform distribution $U(a,b)$ can be derived as follows:
+
+\begin{equation}
+\mu = E(X) = \frac{a+b}{2}
+\end{equation}
+
+\begin{equation}
+\sigma^2 = \text{Var}(X) = \frac{(b-a)^2}{12}
+\end{equation}
+
+The mean is simply the midpoint of the interval $[a,b]$, while the variance measures the spread of the distribution and depends quadratically on the length of the interval.
+
+\subsection{Remarks}
+The uniform distribution is often used in simulation and modeling when no prior knowledge suggests that any particular value within the interval is more likely than others. It serves as a fundamental building block for generating random numbers and plays an essential role in theoretical probability models.
+
+For example, if we randomly pick a point on a stick of length 1 meter, the position along the stick follows a $U(0,1)$ distribution.
+
+
+
+\section{Normal Distribution}
+
+\subsection{Distribution Functions}
+The normal distribution, also known as the Gaussian distribution, is a continuous probability distribution defined by its mean ($\mu$) and standard deviation ($\sigma$). The PDF of a normal distribution is given by:
+
+\begin{equation}
+f_X(x) = \frac{1}{\sigma\sqrt{2\pi}} e^{ -\frac{1}{2}\left(\frac{x - \mu}{\sigma}\right)^2 }
+\end{equation}
+
+
+
+The cumulative distribution function (CDF) of a Normal distributed random variable $X$ with mean $\mu$ and variance $\sigma^2$ is denoted by $\Phi(x)$ and defined as follows:
+
+\begin{equation}
+F(x) = P(X \leq x) = \int_{-\infty}^x \frac{1}{\sqrt{2\pi}\sigma} e^{-\frac{(t-\mu)^2}{2\sigma^2}} dt
+\end{equation}
+
+The CDF gives the probability that the random variable $X$ takes a value less than or equal to $x$. It is a continuous and monotonically increasing function, with values ranging from $0$ to $1$ as $x$ varies from $-\infty$ to $\infty$.
+
+The normal distribution is widely used in various fields. There is a fundamental reason. In probability theory, one important theorem is the Central Limit Theorem. It states that the sum of a large number of independent and identically distributed random variables converges to a normal distribution. This theorem holds a huge promise in practice as we often encounter the situation wherein a large number of observations or experiments are conducted, then the the sum (as a random variable) of a certain measurement from these observations/experiments follows a Normal distribution. 
+
+
+However, the integral in the definition of the CDF does not have a closed-form expression, which means that it cannot be written in terms of elementary functions. This is a common feature of many probability distributions, including the normal distribution. As a result, the CDF of a normal distribution is typically computed using numerical integration methods or approximated using various techniques, such as the Taylor series expansion or the Error function. 
+
+The classical approach to calculating probability in the Normal case uses its Standardized form. In the following, we demonstrate this procedure. 
+
+
+
+\subsection{Probability Calculation}
+To calculate the probability values of a Gaussian distribution, we can use the cumulative standardized normal distribution function, denoted by $\Phi(z)$, which gives the probability that a standard normal random variable is less than or equal to a given value of $z$.
+
+For a Gaussian distribution with mean $\mu$ and variance $\sigma^2$, we can standardize the distribution by subtracting the mean and dividing by the standard deviation, so that the standardized variable has a mean of $0$ and a variance of $1$. This gives:
+
+\begin{equation}
+Z = \frac{X - \mu}{\sigma} \sim N(0,1)
+\end{equation}
+where $X$ is the original Gaussian random variable, and $Z$ is the standardized normal random variable.
+
+To calculate the probability that a Gaussian random variable $X$ is less than a certain value $x$, we can standardize the value by subtracting the mean and dividing by the standard deviation, so that:
+
+\begin{equation}
+P(X < x) = P\left(Z < \frac{x - \mu}{\sigma}\right) = \Phi\left(\frac{x - \mu}{\sigma}\right)
+\end{equation}
+where $\Phi(z)$ is the cumulative standardized normal distribution function. Note that herein we use the fact that the events $X < x$ and $Z < \frac{x-\mu}{\sigma}$ have identical probability values. 
+
+To illustrate this, let's consider the example of a Gaussian random variable $X$ with mean $\mu = 2$ and variance $\sigma^2 = 4$, i.e., $X \sim N(2,4)$. We want to calculate the probabilities of the events $X < \mu + \sigma$ and $\mu - \frac{1}{2}\sigma < X < \mu + \frac{1}{2}\sigma$, separately. 
+
+First, we need to standardize the distribution by subtracting the mean and dividing by the standard deviation:
+\begin{equation}
+Z = \frac{X - \mu}{\sigma} = \frac{X - 2}{2}
+\end{equation}
+
+Now, we can express the two events in terms of the standardized variable $Z$:
+\begin{equation}
+P(X < \mu + \sigma) = P\left(Z < \frac{\mu + \sigma - \mu}{\sigma}\right) = P\left(Z < 1\right) = \Phi(1) \approx 0.8413
+\end{equation}
+\begin{equation}
+P\left(\mu -\frac{1}{2}\sigma < X < \mu + \frac{1}{2}\sigma\right) = P\left(-\frac{1}{2} < Z < \frac{1}{2}\right) = \Phi\left(\frac{1}{2}\right) - \Phi\left(-\frac{1}{2}\right) \approx 0.3829
+\end{equation}
+
+Please note that the probability values used in the standardized normal distribution $\Phi(z)$ are tabulated in classical literature. You may refer to this wiki page for the standard normal table: \href{https://en.wikipedia.org/wiki/Standard_normal_table}{link}.
+
+In summary, to calculate probability values of a Gaussian distribution, we standardize using the mean and standard deviation, then use the cumulative standardized normal distribution function $\Phi(z)$ to obtain the probabilities.
+
+
+\subsection{Remarks and Applications}
+The normal distribution is undoubtedly the most widely used distribution in engineering and applied sciences. However, despite its advantages, the normal distribution also has some limitations, particularly when applied to real-world engineering problems:
+
+\begin{itemize}
+    \item \textbf{Unbounded Domain:} The theoretical support of a normal random variable is the entire real line, $(-\infty, +\infty)$. In practice, many engineering quantities — such as material strength, modulus of elasticity, and lifetime — are inherently non-negative. A standard normal model would assign a non-zero probability to negative values, which is physically meaningless.
+    
+    \item \textbf{Treatments for Physical Constraints:} To address this issue, two common treatments are used:
+    \begin{itemize}
+        \item \textbf{Truncated Normal Distribution:} The normal distribution can be truncated to restrict its support to physically meaningful ranges (e.g., $x \geq 0$). The truncated normal adjusts the probability density accordingly while preserving the general shape of the normal distribution within the valid range.
+        
+        \item \textbf{Lognormal Distribution:} Alternatively, if the variable of interest is always positive and exhibits multiplicative effects or skewness, it is often more appropriate to model it with a lognormal distribution. Recall that the logarithm of a lognormal variable follows a normal distribution, making it a natural transformation that respects non-negativity.
+    \end{itemize}
+\end{itemize}
+\section{Lognormal Distribution}
+
+\subsection{Distribution}
+In probability theory and statistics, the lognormal distribution is a continuous probability distribution of a random variable $Y$ that is defined as the exponential of a normally distributed random variable $X$ with mean $\mu$ and variance $\sigma^2$, i.e., $Y = e^X$. The distribution of $X$ is called the underlying normal distribution of $Y$. The lognormal distribution is denoted by $Y \sim \text{Lognorm}(\mu, \sigma^2)$.
+
+The lognormal distribution is closely related to the normal distribution. Taking the natural logarithm of both sides of $Y = e^X$, we get $X = \ln(Y)$. Since $\ln(Y)$ is a monotonic function, it preserves the order of the random variable $Y$. Thus, if $Y$ is lognormally distributed with parameters $\mu$ and $\sigma^2$, then its logarithm $X = \ln(Y)$ is normally distributed with mean $\mu$ and variance $\sigma^2$. This relationship between the lognormal and normal distributions is used to formulate the Lognormal distribution.
+
+\begin{align*}
+    P_Y(Y<y) &= P_X(X<x) = P_X(X < \ln y) \Rightarrow \\
+    P_X(X < \ln y) &= \int_{-\infty}^{\ln y} f_X(x') \,\mathrm{d} x' \Rightarrow\\
+    P_Y(Y<y) &= F_X(\ln y) \Rightarrow\\
+    f_Y(y) &= \frac{\mathrm{d}F_X(\ln y)}{\mathrm{d} y} = f_X(\ln y) \frac{\mathrm{d} \ln y}{\mathrm{d} y} \Rightarrow\\
+    f_Y(y) &= \frac{1}{y} f_X(\ln y)
+\end{align*}
+
+Therefore, the probability density function (pdf) of a Lognormal distribution is defined as:
+
+\begin{equation}
+f_Y(y) = \frac{1}{y\sigma\sqrt{2\pi}}\exp\left(-\frac{(\ln y - \mu)^2}{2\sigma^2}\right)
+\end{equation}
+where $y > 0$ and $\mu$ and $\sigma^2$ are the mean and variance of the underlying normal distribution of $\ln Y$. Note that the PDF is a function of $y$, not $\ln y$. This is because we are interested in the probability of $Y$ taking a particular value $y$, not the probability of $\ln Y$ taking a particular value. The PDF shows how the probability density is distributed across different values of $y$, with the distribution shape being determined by the parameters $\mu$ and $\sigma^2$.
+
+\subsection{Lognormal Parameters}
+The mean and variance of $Y$ can be calculated as follows:
+
+\begin{equation}
+\mu_Y = E(Y) = e^{\mu + \frac{\sigma^2}{2}}
+\end{equation}
+
+\begin{equation}
+\sigma_Y^2 = \text{Var}(Y) = \left(e^{\sigma^2}-1\right)e^{2\mu+\sigma^2}
+\end{equation}
+
+There are two more interesting parameters about a Lognormal random variable $Y$.
+\begin{itemize}
+    \item The mode of the lognormal distribution occurs at $Y = e^{\mu - \sigma^2}$. The mode of a random variable is a statistic that defines the value of the random variable that has the largest frequency to appear, which corresponds to the peak value of the random variable's density function.
+    
+    \item The median is given by $Y = e^{\mu}$. The median of a random variable is the value that separates the lower and upper halves of the distribution. Specifically, it is the value that has an equal number of observations below it and above it. For a distribution, it is a value of the random variable that defines $F(median) = \frac{1}{2}$.
+\end{itemize}
+
+Last, the PDF of $Y$ is skewed to the right, as $Y$ is always positive, different from a Normal distributed R.V. $X$. The degree of skewness depends on the value of $\sigma$, with larger values leading to more pronounced skewness. 
+
+\subsection{Applications}    
+The Lognormal distribution is commonly used in engineering and science to model phenomena that exhibit exponential growth or decay, such as the size of particles in a population, the duration of a chemical reaction, or the lifetime of electronic components. It is also used in finance and economics to model the distribution of asset returns and other financial variables. The Lognormal distribution is advantageous when dealing with always positive variables, since it ensures that the random variable is strictly positive and has a well-defined mean and variance. The example includes many material strength variables in engineering, such as concrete's compressive strength. 
+
+
+\section{Weibull Distribution}
+
+\subsection{Distribution Functions}
+The Weibull distribution is a continuous probability distribution widely used in reliability engineering and failure analysis. A random variable $X$ follows a Weibull distribution with shape parameter $k>0$ and scale parameter $\lambda>0$ if its cumulative distribution function (CDF) is:
+
+\begin{equation}
+F_X(x) = 
+\begin{cases}
+1 - \exp\left( -\left( \frac{x}{\lambda} \right)^k \right), & x \geq 0 \\
+0, & x < 0
+\end{cases}
+\end{equation}
+
+Taking the derivative of the CDF, we obtain the probability density function (PDF):
+
+\begin{equation}
+f_X(x) = 
+\begin{cases}
+\frac{k}{\lambda} \left( \frac{x}{\lambda} \right)^{k-1} \exp\left( -\left( \frac{x}{\lambda} \right)^k \right), & x \geq 0 \\
+0, & x < 0
+\end{cases}
+\end{equation}
+
+The shape parameter $k$ controls the behavior of the distribution:
+\begin{itemize}
+    \item If $k < 1$, the distribution models decreasing failure rates.
+    \item If $k = 1$, the Weibull distribution reduces to the exponential distribution, modeling constant failure rates.
+    \item If $k > 1$, the distribution models increasing failure rates, often encountered in material aging or fatigue.
+\end{itemize}
+
+The scale parameter $\lambda$ stretches or compresses the distribution along the $x$-axis and determines the characteristic life of the system.
+
+\subsection{Basic Properties}
+The mean $E(X)$ and variance $\text{Var}(X)$ of a Weibull-distributed random variable can be calculated as:
+
+\begin{equation}
+\mu = E(X) = \lambda \, \Gamma\left(1 + \frac{1}{k}\right)
+\end{equation}
+
+\begin{equation}
+\sigma^2 = \text{Var}(X) = \lambda^2 \left[ \Gamma\left(1+\frac{2}{k}\right) - \left( \Gamma\left(1+\frac{1}{k}\right) \right)^2 \right]
+\end{equation}
+where $\Gamma(\cdot)$ is the gamma function.
+
+The gamma function is an extension of the factorial function to real (and complex) numbers, defined by:
+
+\begin{equation}
+\Gamma(z) = \int_0^\infty t^{z-1} e^{-t} \, dt
+\end{equation}
+
+\subsection{Applications}
+The Weibull distribution is particularly valuable in civil engineering for modeling material strength, fatigue life, and failure probabilities. Many civil engineering materials, such as concrete, steel, and fiber-reinforced composites, exhibit variability in their strength properties due to microstructural imperfections and environmental exposure.
+
+For example:
+\begin{itemize}
+    \item The strength of concrete specimens can often be modeled using a Weibull distribution, especially when accounting for variability due to size effects and flaws.
+    \item Wind speed distributions at a specific site for structural design (e.g., towers, bridges) can be fitted to Weibull distributions.
+    \item The fatigue life of bridge components and offshore structures under cyclic loading is commonly assessed using Weibull models, where the shape parameter $k$ captures the degradation trend.
+\end{itemize}
+
+Using the Weibull distribution allows civil engineers to probabilistically describe the likelihood of failure and to perform reliability-based design and maintenance planning. By estimating $k$ and $\lambda$ from experimental data, engineers can better predict lifetimes, ensure safety margins, and optimize the use of materials under uncertain loading conditions.
+
+\section{Connection to Reliability Theory}
+
+The distributions studied in this topic---normal, lognormal, and Weibull---are not merely abstract mathematical constructs; they serve as the foundation for reliability engineering, which we discuss in Topic~15. In particular, the Weibull distribution is perhaps the most widely used model for time-to-failure in reliability analysis, as its shape parameter $k$ can capture increasing, constant, or decreasing failure rates. The lognormal distribution is similarly important for modeling material strength and degradation processes. The normal distribution, despite its limitations for non-negative quantities, remains essential for structural reliability analysis through the reliability index $\beta$, as we will see. Understanding these distributions is therefore a prerequisite for the reliability methods that follow.
+
+
+\end{document}

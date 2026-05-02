@@ -1,0 +1,425 @@
+\documentclass[12pt]{article}
+\usepackage{ce-em-style}
+\graphicspath{{../figs/}}
+
+
+\begin{document}
+\doublespacing	
+
+\title{Part 2: Select Topics on Linear Algebra\\ \large Topic 6: Pseudo Inverse, Linear Regression and Others}
+\author{}
+\date{}
+\maketitle
+
+
+
+\section{Pseudo-inverse of Rectangular Matrix}
+Toward solving a general linear system $\bm{A} \bm{x} = \bm{b}$ where $\bm{A}$ is of $m \times n$ and $m\neq n$, since $\bm{A}^{-1}$ is not defined, an algebraically simple encapsulation of $\bm{x} = \bm{A}^{-1} \bm{b}$ does not exist. 
+
+In addition, from the discussion previously, we see that the possible solutions depend on whether the system is over-determined or under-determined. Simply put,
+\begin{itemize}
+
+    \item For an over-determined system ($m>n$), there is no exact solution, and a least-square optimal solution exists, which minimizes the squared residual $\| \bm{A} \bm{x} - \bm{b} \|^2$.
+
+    \item For an under-determined system ($m<n$), there are possibly an infinite number of solutions. A minimal-norm (optimal) solution exists, which is to find a $\bm{x}$ that has the smallest norm subject to the constraint $\bm{A} \bm{x} = \bm{b}$.
+\end{itemize}
+
+With such categorization, we will formulate below that it leads to the notion of \textit{pseudo inverse}.
+
+\subsection{LS Solution}
+
+For an over-determined system \( \bm{A}\bm{x} = \bm{b} \) where \( m > n \) (more equations than variables), typically no exact solution exists. However, a least-squares (LS) solution minimizes the sum of squared residuals. In the next section, we will develop a practical problem - data fitting or linear regression, which is essentially a least-squares problem.
+
+
+The objective is to find a vector \( \bm{x} \) that minimizes the sum of the squares of the residuals between the observed values \( \bm{b} \) and those predicted by the linear model \( \bm{A}\bm{x} \). The optimization problem can be mathematically expressed as:
+
+\[
+\min_{\bm{x}} \| \bm{A}\bm{x} - \bm{b} \|^2
+\]
+
+This objective function expands to:
+
+\[
+\min_{\bm{x}} (\bm{A}\bm{x} - \bm{b})^T(\bm{A}\bm{x} - \bm{b})
+\]
+
+
+To solve this optimization problem, we set the gradient of the objective function with respect to \( \bm{x} \) to zero:
+
+\[
+\nabla_{\bm{x}} [(\bm{A}\bm{x} - \bm{b})^T(\bm{A}\bm{x} - \bm{b})] = 0
+\]
+
+Simplifying the gradient yields:
+
+\[
+2\bm{A}^T\bm{A}\bm{x} - 2\bm{A}^T\bm{b} = 0
+\]
+
+Solving for \( \bm{x} \):
+
+\[
+\bm{x} = (\bm{A}^T\bm{A})^{-1}\bm{A}^T\bm{b}
+\]
+
+
+The matrix \( (\bm{A}^T\bm{A})^{-1}\bm{A}^T \) effectively acts as a left inverse of \( \bm{A} \), denoted as 
+\[
+\bm{A}^{-L} = (\bm{A}^T\bm{A})^{-1}\bm{A}^T
+\]
+which is a $n \times m$ matrix, which satisfies
+\[
+(\bm{A}^T\bm{A})^{-1}\bm{A}^T \ \bm{A} = \bm{I}
+\]
+where \( \bm{I} \) is the identity matrix ($n\times n$). This demonstrates that the least squares solution employs the left inverse of \( \bm{A} \) to optimally satisfy the linear system \( \bm{A}\bm{x} = \bm{b} \) under the least squares criterion.
+
+
+
+\subsection{MN Solution}
+
+In the context of an under-determined system \( \bm{A}\bm{x} = \bm{b} \) where \( m < n \) (more variables than equations), there can be infinitely many solutions. The minimal norm solution is sought because it minimizes the Euclidean norm of \( \bm{x} \), and is thus often desirable in applications such as signal processing and statistics.
+
+
+The goal is to find the solution \( \bm{x} \) that not only satisfies \( \bm{A}\bm{x} = \bm{b} \) but also has the minimal norm. This can be formulated as the following optimization problem:
+
+\[
+\min_{\bm{x}} \|\bm{x}\|^2 \quad \text{subject to} \quad \bm{A}\bm{x} = \bm{b}
+\]
+
+
+
+A powerful method for solving this constrained optimization problem is the use of Lagrange multipliers. We define the Lagrangian as follows:
+
+\[
+\mathcal{L} (\bm{x}, \pmb{\lambda}) = \|\bm{x}\|^2 - 2 \pmb{\lambda}^T (\bm{A}\bm{x} - \bm{b})
+\]
+
+where \( \pmb{\lambda} \) are the Lagrange multipliers.
+
+
+
+\begin{enumerate}
+    \item Differentiate the Lagrangian with respect to \( \bm{x} \) and set the derivative equal to zero to find the stationary points:
+    \[
+    \frac{\partial \mathcal{L}}{\partial \bm{x}} = 2\bm{x} - 2\bm{A}^T\pmb{\lambda} = 0 \implies \bm{x} = \bm{A}^T\pmb{\lambda}
+    \]
+
+    \item Substitute back into the constraint \( \bm{A}\bm{x} = \bm{b} \):
+    \[
+    \bm{A}\bm{x} = \bm{A}(\bm{A}^T\pmb{\lambda}) = \bm{b}
+    \]
+    Solve for \( \pmb{\lambda} \) assuming \( \bm{A}\bm{A}^T \) is invertible:
+    \[
+    \pmb{\lambda} = (\bm{A}\bm{A}^T)^{-1}\bm{b}
+    \]
+
+    \item Compute \( \bm{x} \) using:
+    \[
+    \bm{x} = \bm{A}^T(\bm{A}\bm{A}^T)^{-1}\bm{b}
+    \]
+\end{enumerate}
+
+This yields the minimal norm solution where \( \bm{x} = \bm{A}^+ \bm{b} \) and \( \bm{A}^+ \) is one form of the Moore-Penrose pseudo-inverse of \( \bm{A} \).
+
+
+Specifically, the inverse  is the right pseudo-inverse of $\bm{A}$, which is a $n\times m$ matrix, denoted as 
+
+\[
+\bm{A}^{-R} = \bm{A}^T(\bm{A}\bm{A}^T)^{-1}
+\]
+which is a $n \times m$ matrix, which satisfies
+\[
+\bm{A}\ \bm{A}^T(\bm{A}\bm{A}^T)^{-1} = \bm{I}
+\]
+where $\bm{I}$ is a $m\times m$ identity matrix. 
+
+Based on the expression above, to have a minimal-norm solution, the right pseudo-inverse requires that $\bm{A}\bm{A}^T$ must be invertible, requiring that $\bm{A}$ has a full row rank. 
+
+
+\subsection{$A^T A$ or $A A^T$ Not Invertible?}
+
+In the formulation above, we do have the possibility that in the left pseudo-inverse, $A^T A$ is not invertible (singular); this implies that the rank of $\bm{A}$ is less than $n$. In this case, a least-squares solution still exists. However, the pseudo-inverse formulation above needs to be extended. To proceed with the least-squares solution, singular value decomposition (SVD) can be used to deal with the rank-deficient matrix $\bm{A}$ prior to computing $A^T A$. 
+
+Similarly, if in the minimal-norm solution case, $A A^T$ is not invertible, it indicates that the rank of the matrix $\bm{A}$ is smaller than $m$. In this case, to proceed with the minimal-norm solution, singular value decomposition (SVD) can also be used prior to computing $A A^T$. 
+
+
+
+\section{Linear Fitting: Problem Definition}
+Given a dataset of $m$ measured data points, 
+
+\[
+\mathcal{D} = \{( \bm{x}_i, y_i) | i = 1, 2, \cdots, m\}
+\]
+where each point $\bm{x}_i$ is an $n$-dimensional column vector $\bm{x} = (x_1, x_2, \dots, x_n)^T$ and the target value $y_i$ is a scalar value. We want to fit the data with a linear model using the following form:
+
+\begin{equation}
+y = f(\bm{x}) = a_1 x_1 + a_2 x_2 + \cdots + a_n x_n + a_0
+\label{p03t08eq01}
+\end{equation}
+which is a hyperplane defined in a space of $\bm{R}^{n+1}$, where $a_i$'s define the linear coefficients and $a_0$ is an intercept. 
+
+To estimate the model $f(\bm{x})$ from the data, more specifically to estimate $a_i$'s based on $\mathcal{D}$, the basic approach is called the least-squares estimation method. 
+
+In the following, we formulate how the LSE is achieved. We will start with the scalar formulation; then, we will derive the vectorized formulation. The former provides an arithmetic understanding, facilitating the understanding of the vectorized formulation. 
+
+\subsection{Scalar Formulation}
+The LSE starts with defining the error of the prediction. The general principle for regression modeling is that an objective function is defined, which is often based on the errors, in terms of the modeling parameters. In this case we define $\bm{x}_j$ being the measured $j^{th}$ vector, $y_j$ the $j^{th}$ measured output, and $\bar{y}_j$ is the model prediction from the function model in Eq.~\ref{p03t08eq01}, $\bar{y}_j = f(\bm{x}_j)$. 
+
+First, an individual error at the $j^{th}$ point is defined:
+\[
+\begin{split}
+e_j & = y_j - \bar{y}_j \\
+    & = y_j - f(\bm{x}_j)
+\end{split}
+\]
+
+We can see that this error can be either negative or positive. Fig.~\ref{part03topic08fig01} illustrates this assuming $\bm{x}$ is a 1-D variable.
+
+\begin{figure}
+\centering
+\includegraphics[scale=0.5]{part03topic08fig01.png}
+\caption{Linear regression illustration.}
+\label{part03topic08fig01}
+\end{figure}
+
+
+The question is how to combine all errors from all data points. Apparently, if we keep the error expression above, errors can be canceled out because they can be either positive or negative. There are two ways to accumulate errors:
+\begin{enumerate}
+    \item [(1)] SAE: Sum up using the absolute of the errors.
+    \item [(2)] SSE: Sum up using the squares of the errors. 
+\end{enumerate}
+Corresponding to the two schemes we have:
+\begin{equation}
+E1(\bm{a}) = \sum_{j = 1}^m |y_j - f(\bm{x}_j)| 
+\label{p03t08eq02}
+\end{equation}
+\begin{equation}
+E2(\bm{a})= \sum_{j = 1}^m |y_j - f(\bm{x}_j)|^2
+\label{p03t08eq03}
+\end{equation}
+where $E1$ and $E2$ are functions of the model parameters $\bm{a} = (a_1, a_2, \cdots, a_n, a_0)$.
+
+With the total errors defined above, they provide the objective function for estimating the regression model parameters $\bm{a}$. The common scheme is to minimize either the SAE or SSE above, which is to find $\bm{a}$ that minimizes the objective function. 
+\begin{equation}
+\hat{\bm{a}} = \arg_{\bm{a}} E(\bm{a})
+\label{p03t08eq04}
+\end{equation}
+
+It is not straightforward, however, to tell which total error form (SSE or SAE) is better or which one has advantages over the other. To illustrate this, we assume that only one data point is available ($m = 1$), and $\bm{x} = x$ is a 1-D scalar variable. With these conditions, the total errors can be written as:
+\[
+E1(a_1, a_0) = |y_1 - a_1 x_1 - a_0|
+\]
+\[
+\begin{split}
+    E2(a_1, a_0) &= (y_1 - a_1 x_1 - a_0)^2\\
+    & = y_1^2 - 2y_1a_1x_1 - 2y_1a_0 + a_1^2x_1^2 + 2a_1a_0*x_1 + a_0^2
+\end{split}
+\]
+We see that the SSE can be expanded, which gives a second-order (quadratic) form in terms of the model parameters $a_1$ and $a_0$. From basic algebra, we know that SSE can be minimized with a unique solution by taking the derivatives of $E2$ with respect to $a_1$ and $a_0$, respectively, and setting them equal to zero to solve for $a_1$ and $a_0$. Hence, $a_1$ and $a_0$ are solved directly (e.g., by using iterative procedures starting with initial guesses for $a_1$ and $a_0$).
+
+More formally, we state that SSE as an objective function is convex (more specifically, quadratic). What about the SAE objective function $E1(a_1, a_0)$? It is still convex (as we can tell from plotting $|a|$); however, derivatives (gradients) are not defined everywhere with respect to $(a_1, a_0)$. A more specific optimization algorithm needs to be used to solve this convex programming problem \footnote{Minimization of SAE is a linear programming problem, which can be solved using standard optimization techniques such as the simplex method or interior-point methods. A basic process of writing the linear constraints is involved in both methods.}. 
+
+In the following, we will adopt the SSE approach to modeling the objective function. As a matter of fact, by minimizing an SSE objective, it is to obtain the least of squared errors, which is called a least-square (LS) problem. The process to estimate a model parameter is then called a least-square-estimation (LSE) process. 
+
+By using the vectorized notations, we are meant to generalize the process above by considering $\bm{x}$ as a vector, and we will introduce a set of notations, and utilize vector calculus to estimate the modeling parameters directly due to the quadratic nature as illustrated above. 
+
+\subsection{Vectorized Formulation: L-1 Norm and L-2 Norm}
+The vectorized formulation starts by rewriting the linear model in Eq.~\ref{p03t08eq01}. In the following, we apply this conversion: (1) introduce $a_{n+1}$ and let $a_{n+1}$ be the intercept variable; (2) introduce an augmented constant and treat it as $x_{n+1}$; and (3) use the inner-product operation by defining 
+\[
+\bm{a} = [a_1, a_2, \cdots, a_n, a_0]^T
+\]
+\[
+\bm{x} = [x_1, x_2, \cdots, x_{n+1}]^T
+\]
+where $x_{n+1} = 1$ as the coefficient for the intercept $a_0$.
+
+With such notation, the model $f(\bm{x})$ is a dot product between the $\bm{a}$ and $\bm{x} $.
+\begin{equation}
+\begin{split}
+f(\bm{x}) & = a_1 x_1 + a_2 x_2 + \cdots + a_n x_n + a_0 \\
+              & = <\bm{x}, \bm{a}>
+\end{split}
+\label{p03t08eq05}
+\end{equation}
+
+With this notation, the previous total error definitions (as objective functions) in Eq.~\ref{p03t08eq02} and Eq.~\ref{p03t08eq03} become:
+
+\begin{equation}
+\begin{split}
+E1(\bm{a}) & = \sum_{j = 1}^m |y_j - <\bm{x}_j, \bm{a}>| \\
+               & = \sum_{j = 1}^m |y_j - \bm{x}_j^T \bm{a}|
+\end{split}
+\label{p03t08eq06}
+\end{equation}
+
+\begin{equation}
+\begin{split}
+E2(\bm{a}) & = \sum_{j = 1}^m |y_j - <\bm{x}_j, \bm{a}>|^2 \\
+            &  = \sum_{j = 1}^m |y_j - \bm{x}_j^T \bm{a}|^2
+\end{split}
+\label{p03t08eq07}
+\end{equation}
+where $(y_j, \bm{x}_j)$ constructs the $j^{th}$ measured data pair. In addition, we introduce the matrix-vector product form of an inner product.
+
+At this step, we introduce two notations that contain all $m$ measurements based the basic measurement $(y_j, \bm{x}_j)$:
+\[
+\bm{X} = \begin{bmatrix}
+\bm{x}_1^T \\
+\bm{x}_2^T \\
+\vdots\\
+\bm{x}_m^T    
+\end{bmatrix}
+\]
+which is a $m \times (n+1)$ matrix. Note that this matrix is an augmented matrix, as the last row $\bm{x}_m^T$ is a unit vector $[1, 1, \cdots, 1]$ as implied in Eq.~\ref{p03t08eq05}.
+
+
+and 
+\[
+\bm{y} = \begin{bmatrix}
+y_1 \\
+\vdots\\
+y_m
+\end{bmatrix}
+\]
+which is a $m \times 1$ vector.
+
+We will also consider two mathematical measures for the norm of vectors:
+\begin{itemize}
+    \item L-1 Norm: The L-1 norm, also known as Manhattan distance or Taxicab norm, is a mathematical measure that quantifies the `90-degree turning' (hence, taxicab-used) distance between two points in a vector space. It is defined as the sum of the absolute differences between the coordinates of the two points.
+    \[\|\bm{a} - \bm{b}\|_{1} = \sum |a_i - b_i|\]
+    where $\bm{a}$ and $\bm{b}$ are two N-dimensional vectors.
+    \item L-2 Norm: The L2 norm, also known as the Euclidean norm, is a mathematical measure that quantifies the `straight-line' (or shortest) distance between two points in a vector space. It is defined as the square root of the sum of the squared differences between the coordinates of the two points.
+
+    In other words, if we have two n-dimensional vectors, $\bm{a}$ and $\bm{b}$, the L2 norm of their difference is given by:
+    \[
+    \|\bm{a} - \bm{b}\|_{2} = \sqrt{\sum(a_i - b_i)^2}
+    \]   
+\end{itemize}
+
+Comparing the two definitions with Eq.~\ref{p03t08eq06} and Eq.~\ref{p03t08eq07}, we have two vectorized objective functions, which are termed (i) an L-1 norm objective function, and (ii) a squared L-2 norm objective function:
+\begin{equation}
+E1(\bm{a}) = \|\bm{y} - \bm{X} \bm{a} \|_1
+\label{p03t08eq08}
+\end{equation}
+
+\begin{equation}
+E2(\bm{a}) = \|\bm{y} - \bm{X} \bm{a} \|_2^2
+\label{p03t08eq09}
+\end{equation}
+At this moment, we see that the SSE formulation corresponds to the Least-square solution above. Then what is the solution to the SAE formulation? 
+
+\subsection{SAE Solution Scheme - Additional Reading}
+Both L1- and L2-norms above are mathematical metrics following the axioms of a metric space, which is a more general space than an inner-product vector space (the L1 norm cannot be induced from any inner-product operation, yet our whole linear algebra system is defined in an inner-product vector space). Before solving the SAE formulation, we should clarify this conceptual deviation.  
+
+
+Unlike the least-squares (SSE) approach, which leads to a closed-form solution through differentiation (then achieving a pseudo-inverse operation), the SAE objective
+\[
+E1(\bm{a}) = \|\bm{y} - \bm{X}\bm{a}\|_1 = \sum_{j=1}^m |y_j - \bm{x}_j^T \bm{a}|
+\]
+poses additional challenges due to the non-differentiability of the absolute value function at zero. As a result, the standard gradient-based method used for L2 minimization is not applicable.
+
+A common strategy to overcome this issue is to reformulate the SAE problem as a linear programming (LP) problem. This can be achieved by introducing auxiliary variables to represent the absolute residuals. For each data point \(j\), define a non-negative variable \(t_j\) such that
+\[
+t_j \geq y_j - \bm{x}_j^T \bm{a} \quad \text{and} \quad t_j \geq -(y_j - \bm{x}_j^T \bm{a}).
+\]
+The optimization problem is then recast as
+\[
+\min_{\bm{a},\, t_1,\ldots,t_m} \sum_{j=1}^m t_j,
+\]
+subject to
+\[
+t_j \geq y_j - \bm{x}_j^T \bm{a}, \quad t_j \geq -(y_j - \bm{x}_j^T \bm{a}), \quad t_j \geq 0, \quad j = 1, \dots, m.
+\]
+This linear programming formulation can be efficiently solved using standard LP solvers such as the simplex method or interior-point methods.
+
+Alternatively, iterative methods like Iterative Reweighted Least Squares (IRLS) and subgradient methods can be employed. In IRLS, the SAE problem is approximated by a sequence of weighted least-squares problems where the weights are updated based on the current residuals. In subgradient methods, the non-differentiability of the L1 norm is addressed by replacing the gradient with a subgradient, a vector that satisfies the subdifferential inequality at non-differentiable points. This approach allows for iterative updates similar to gradient descent, even when the objective function is not smooth everywhere. Although subgradient methods may converge more slowly than their gradient-based counterparts, they are robust and particularly useful in high-dimensional settings or applications where sparsity is critical.
+
+
+Last, we cover this deviation partially because L1-norm-based optimization is very useful in many practical and complex applications, where gradients are not readily computed and sparsity is critical. Many data-driven problems featuring high-dimensional data (in control, image/signal understanding, and regression) favor the use of L1-norm-based optimization.  
+
+\section{Simple Example}
+
+Let's consider a simple example with the following dataset:
+
+\[
+\begin{bmatrix}
+1 & 2 \\
+2 & 4 \\
+3 & 6 \\
+4 & 8
+\end{bmatrix}
+\]
+
+Here, the first column represents all measurements of the independent (1-dimensional) variable $x$, and the second column represents measurements of the dependent variable $y$. There are a total of $N=4$ measurements; thus, $m = 4$ (with one input variable, $n=1$). We want to fit a linear model of the form:
+
+\begin{equation}
+y = a_1 x + a_2
+\end{equation}
+
+First, we construct the augmented matrix $\bm{X}$ and the vector $\bm{y}$:
+
+\[
+\bm{X} =
+\begin{bmatrix}
+1 & 1 \\
+2 & 1 \\
+3 & 1 \\
+4 & 1
+\end{bmatrix},
+\quad
+\bm{y} =
+\begin{bmatrix}
+2 \\
+4 \\
+6 \\
+8
+\end{bmatrix}
+\]
+
+Now, we can compute the normal equation $\bm{X}^T \bm{X} \bm{a} = \bm{X}^T \bm{y}$ and solve for $\bm{a}$:
+
+\[
+\hat{\bm{a}} = (\bm{X}^T \bm{X})^{-1} \bm{X}^T \bm{y} =
+\begin{bmatrix}
+2 \\
+0
+\end{bmatrix}
+\]
+
+Thus, $a_1 = 2$ and $a_2 = 0$ are estimated. The linear model that best fits the data is $y = 2x + 0$.
+
+With this estimate, we can estimate the error vector:
+\[
+\bm{E} = \bm{y} - \bm{X}\hat{\bm{a}} 
+\]
+We obtain that $\bm{E} = \bm{0}$, no errors. 
+
+Now let's consider a new measurement:
+
+\[
+\begin{bmatrix}
+1 & 2 \\
+2 & 4 \\
+3 & 6 \\
+4 & 10
+\end{bmatrix}
+\]
+
+Following the process above, we have 
+\[
+\hat{\bm{a}} = (\bm{X}^T \bm{X})^{-1} \bm{X}^T \bm{y} =
+\begin{bmatrix}
+2.8 \\
+-1.0
+\end{bmatrix}
+\]
+
+In this case, we have
+\[
+\bm{E} = \bm{y} - \bm{X}\hat{\bm{a}} = [0.2, -0.6, 0.6, -0.2]^T
+\]
+In this case, there are errors! The obtained solution provides a least-square estimate!
+
+\end{document}
+
+

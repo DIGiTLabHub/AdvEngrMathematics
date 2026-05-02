@@ -1,0 +1,439 @@
+\documentclass[12pt]{article}
+\usepackage{ce-em-style}
+\graphicspath{{../figs/}}
+
+\begin{document}
+\doublespacing	
+
+\title{Part 3: Differential Equations\\ \large Topic 09: Solution Methods for Linear ODEs}
+\author{}
+\date{}
+\maketitle
+
+In Topic 08, we introduced the language of ODEs and PDEs, together with their classifications and the role of initial and boundary conditions. We now move from recognition to solution. The emphasis in this lecture is on commonly used analytical methods for ordinary differential equations, especially linear equations that connect naturally to the operator and eigenvalue viewpoints developed earlier in the course.
+
+\section{Review of ODEs and Solution Methods}
+In the following sections, we assume that \( y \) is a function of \( x \), i.e., \( y = y(x) \). Depending on the problem, \(x\) may represent time, position, or another independent variable. As we proceed, notice that the choice of solution method depends strongly on the structure of the ODE: first-order versus higher-order, linear versus nonlinear, and homogeneous versus non-homogeneous.
+
+\subsection{First-order ODEs}
+
+\subsubsection{ODEs with Separable Equations}
+Consider an ODE of the form
+\[
+y' = f(x)g(y),
+\]
+where the left-hand side is \(\frac{\mathrm{d}y}{\mathrm{d}x}\) and the right-hand side is a product of a function of \(x\) and a function of \(y\). Rearranging gives
+\[
+\frac{\mathrm{d}y}{g(y)} = f(x)\,\mathrm{d}x.
+\]
+Integrating both sides, we obtain
+\[
+\int \frac{1}{g(y)}\,dy = \int f(x)\,dx.
+\]
+
+\begin{ex-box}
+\example
+
+Solve
+\[
+y' = (x+1)y^2.
+\]
+Separate the variables:
+\[
+\frac{\mathrm{d}y}{y^2} = (x+1)\,\mathrm{d}x.
+\]
+Integrate:
+\[
+\int \frac{1}{y^2}\,dy = \int (x+1)\,dx,
+\]
+which gives
+\[
+-\frac{1}{y} = \frac{x^2}{2} + x + C.
+\]
+Thus, the solution can be written as
+\[
+y(x) = -\frac{1}{\frac{x^2}{2}+x+C}.
+\]
+\end{ex-box}
+
+A counterexample is
+\[
+y' = x + y^2.
+\]
+In this case, the right-hand side is not separable\footnote{Rewriting it as \( y' - y^2 = x \) shows that the ODE is non-homogeneous and nonlinear due to the \( y^2 \) term.}.
+
+Note that, in general, ODEs written in the form \( y' - f(x)g(y) = 0 \) are nonlinear if \( g(y) \) is nonlinear (for example, if \( g(y) = [y(x)]^2 \)). This example shows an important theme for this lecture: before solving an ODE, we first identify its structure so that an appropriate method can be selected.
+
+\subsubsection{First-order Linear ODEs}
+Many first-order ODEs take the form
+\[
+y' + p(x)y = g(x).
+\]
+Because the left-hand side is a linear combination of \( y \) and its derivative, the ODE is linear. When \( g(x) \neq 0 \), the ODE is non-homogeneous.
+
+A common solution formula for
+\[
+y' + p(x)y = g(x)
+\]
+is obtained by the integrating-factor method and can be written as
+\[
+y(x) = e^{-\int p(x)\,dx}\left(\int e^{\int p(x)\,dx}\,g(x)\,dx + C\right).
+\]
+
+\begin{ex-box}
+\example
+
+Solve
+\[
+y' + y = e^x.
+\]
+Here, \( p(x) = 1 \) and \( g(x) = e^x \). Compute
+\[
+\int p(x)\,dx = x,
+\]
+and
+\[
+\int e^{\int p(x)\,dx}\,g(x)\,dx = \int e^x\cdot e^x\,dx = \int e^{2x}\,dx = \frac{1}{2}e^{2x}.
+\]
+Thus, the solution is
+\[
+y(x) = e^{-x}\left(\frac{1}{2}e^{2x}+C\right) = \frac{1}{2}e^x + Ce^{-x}.
+\]
+\end{ex-box}
+
+Notice that solving a first-order ODE introduces one arbitrary constant \( C \); more generally, an \( n^{\text{th}} \) order ODE typically introduces \( n \) arbitrary constants. This counting will reappear throughout the higher-order methods below.
+
+\subsection{Second-order Constant-Coefficient Homogeneous ODEs}
+A second-order constant-coefficient ODE involves the second derivative \( y'' \), the first derivative \( y' \), and \( y \), with constant coefficients. If there is no independent function on the right-hand side, the ODE is homogeneous. Its general form is
+\[
+y'' + p\,y' + q\,y = 0.
+\]
+Such ODEs often describe linear physical systems, as in mechanical vibrations or dynamics. To solve the ODE, one typically assumes a solution of the form
+\[
+y(x)=e^{\eta x},
+\]
+which, when substituted into the ODE, yields
+\[
+e^{\eta x}\left(\eta^2+p\eta+q\right)=0.
+\]
+Since \( e^{\eta x}\neq0 \), the characteristic equation is
+\[
+\eta^2+p\eta+q=0.
+\]
+Its roots are given by
+\[
+\eta_{1,2}=\frac{-p\pm\sqrt{p^2-4q}}{2}.
+\]
+
+The general solution depends on the nature of these roots:
+\begin{itemize}
+    \item \textbf{Case 1: Two distinct real roots} (\( \eta_1\neq\eta_2 \)): 
+    \[
+    y(x)=C_1e^{\eta_1x}+C_2e^{\eta_2x}.
+    \]
+    \item \textbf{Case 2: A repeated real root} (\( \eta_1=\eta_2=\eta \)): 
+    \[
+    y(x)=e^{\eta x}(C_1+C_2x).
+    \]
+    \item \textbf{Case 3: Complex conjugate roots} (\( \eta=\mu\pm\I\nu \)): 
+    \[
+    y(x)=e^{\mu x}\left[C_1\cos(\nu x)+C_2\sin(\nu x)\right].
+    \]
+\end{itemize}
+
+The constants \( C_1 \) and \( C_2 \) are determined by initial conditions (for initial value problems, IVPs) or boundary conditions (for boundary value problems, BVPs).
+
+This root-based classification is closely related to the qualitative behavior of the solution: exponential growth or decay for real roots, and oscillation for complex roots.
+
+Recall from Part 1 Topic 3 that the second derivative operator can be written as
+\[
+\mathcal{L}[y(x)] = -y''(x),
+\]
+with boundary conditions such as
+\[
+y(0)=0\quad\text{and}\quad y(l)=0,
+\]
+for functions \( y(x) \in C_p[0,l] \). Under these conditions, the operator is self-adjoint and associated with an eigenvalue problem
+\[
+-y''(x)=\lambda y(x).
+\]
+This is a special case of the above ODE with \( p=0 \) and \( q=\lambda \). In this instance, the characteristic equation is \( \eta^2+\lambda=0 \). Only certain values of \(\lambda\) are compatible with the boundary conditions, and the resulting eigenfunctions form a basis for many later solution methods in PDEs.
+
+
+\subsection{Second-order General Homogeneous Linear ODEs}
+A general second-order homogeneous linear ODE has the form
+\[
+y''+p(x)y'+q(x)y=0.
+\]
+Due to linearity, if \( y_1=f_1(x) \) and \( y_2=f_2(x) \) are two independent solutions, the general solution is
+\[
+y(x)=C_1y_1(x)+C_2y_2(x).
+\]
+In general, finding \( y_1(x) \) and \( y_2(x) \) is not straightforward unless the equation has special structure.
+
+Two useful special cases that allow more explicit solutions are discussed next.
+
+\subsubsection{Reduction of Order Method}
+If one solution \( Y(x) \) of
+\[
+y''+p(x)y'+q(x)y=0
+\]
+is known, then a second independent solution can be found so that the general solution is
+\[
+y(x)=C_1Y(x)+C_2Y(x)\int\frac{e^{-\int p(x)\,dx}}{Y(x)^2}\,dx.
+\]
+
+\begin{ex-box}
+\example
+
+Solve the equation
+\[
+xy''-(x+1)y'+y=0.
+\]
+It is known by inspection that \( Y(x)=e^x \) is a solution.
+\begin{enumerate}
+    \item First, verify that \( e^x \) satisfies the equation:
+    \[
+    x\,(e^x)''-(x+1)(e^x)'+e^x\equiv0.
+    \]
+    \item Rewrite the ODE in standard form:
+    \[
+    y''-\Bigl(1+\frac{1}{x}\Bigr)y'+\frac{1}{x}y=0,
+    \]
+    so that \( p(x)=-\Bigl(1+\frac{1}{x}\Bigr) \) and
+    \[
+    -\int p(x)\,dx=x+\ln(x).
+    \]
+    \item The general solution is then
+    \[
+    y(x)=C_1e^x+C_2e^x\int\frac{e^{x+\ln(x)}}{e^{2x}}\,dx.
+    \]
+    \item Notice that
+    \[
+    \frac{e^{x+\ln(x)}}{e^{2x}} = xe^{-x}.
+    \]
+    \item Therefore,
+    \[
+    y(x)=C_1e^x+C_2e^x\int xe^{-x}\,dx.
+    \]
+    \item Evaluating the integral by parts, one obtains
+    \[
+    \int xe^{-x}\,dx=-xe^{-x}-e^{-x}.
+    \]
+    \item Hence, the general solution becomes
+    \[
+    y(x)=C_1e^x-C_2\,(x+1).
+    \]
+\end{enumerate}
+\end{ex-box}
+
+\subsubsection{Cauchy-Euler Equation}
+The Cauchy-Euler equation has the form
+\[
+x^2y''+\alpha xy'+\beta y=0,
+\]
+or equivalently,
+\[
+y''+\frac{\alpha}{x}y'+\frac{\beta}{x^2}y=0.
+\]
+Its characteristic equation is
+\[
+\eta^2+(\alpha-1)\eta+\beta=0.
+\]
+Depending on the roots \(\eta_1\) and \(\eta_2\), the solution is given by:
+\begin{itemize}
+    \item \textbf{Case 1:} If \(\eta_1\neq\eta_2\), then
+    \[
+    y(x)=C_1\,x^{\eta_1}+C_2\,x^{\eta_2}.
+    \]
+    \item \textbf{Case 2:} If \(\eta_1=\eta_2=\eta\), then
+    \[
+    y(x)=C_1\,x^{\eta}+C_2\,x^{\eta}\ln(x).
+    \]
+    \item \textbf{Case 3:} If \(\eta=\mu\pm i\nu\), then
+    \[
+    y(x)=x^{\mu}\Big[C_1\cos\big(\nu\ln(x)\big)+C_2\sin\big(\nu\ln(x)\big)\Big].
+    \]
+\end{itemize}
+The constants \(C_1\) and \(C_2\) are determined from initial or boundary conditions. Notice that the solution is harmonic with respect to the logarithmic variable \(\ln(x)\), which highlights how this variable-coefficient equation can still be converted into a familiar constant-coefficient form.
+
+This insight can be made explicit by substituting \(t=\ln(x)\) and writing
+\[
+y'(x)=\frac{1}{x}g'(t),\quad y''(x)=\frac{1}{x^2}\Big(g''(t)-g'(t)\Big),
+\]
+which transforms the Cauchy-Euler equation into the standard second-order ODE
+\[
+g''(t)+(\alpha-1)g'(t)+\beta g(t)=0.
+\]
+
+The Cauchy-Euler equation can be extended to the \(n^{\text{th}}\) order as
+\[
+a_0x^n y^{(n)}+a_1x^{n-1} y^{(n-1)}+\cdots+a_ny=0,
+\]
+and a similar change of variable reduces it to a constant-coefficient ODE.
+
+
+\subsection{Second-order Non-homogeneous Linear ODEs}
+A second-order non-homogeneous linear ODE has the form
+\[
+y''+p(x)y'+q(x)y=g(x).
+\]
+The general solution is the sum of a particular solution \( Y(x) \) and the general solution of the corresponding homogeneous equation:
+\[
+y(x)=Y(x)+C_1y_1(x)+C_2y_2(x),
+\]
+where \( y_1(x) \) and \( y_2(x) \) are independent solutions of
+\[
+y''+p(x)y'+q(x)y=0.
+\]
+
+Thus, the non-homogeneous problem is split into two parts: the complementary solution from the homogeneous equation and one particular solution that accounts for the forcing term.
+
+In many cases—especially for ODEs with constant coefficients—the right-hand side \( g(x) \) consists of simple functions such as exponentials, sines, cosines, or polynomials. The guidelines for selecting a trial particular solution are:
+\begin{itemize}
+    \item If \( g(x)=e^{rx} \), use \( Y(x)=Ae^{rx} \).
+    \item If \( g(x)=\sin(\alpha x) \) or \( \cos(\alpha x) \), use \( Y(x)=A\sin(\alpha x)+B\cos(\alpha x) \).
+    \item If \( g(x) \) is a polynomial, use a polynomial of the same degree with undetermined coefficients.
+    \item If \( g(x)=e^{rx}\cos(\alpha x) \) or \( g(x)=e^{rx}\sin(\alpha x) \), use \( Y(x)=e^{rx}\Bigl(A\sin(\alpha x)+B\cos(\alpha x)\Bigr) \).
+    \item If \( g(x) \) is already a solution of the homogeneous equation, multiply by \( x \) (or a higher power of \( x \)) to obtain a trial solution.
+    \item If \( g(x) \) is a sum of basic forms, use the sum of the corresponding particular solutions.
+\end{itemize}
+
+\begin{alert-box}
+For the method of undetermined coefficients, the trial form should match the forcing term, but it must be modified if it overlaps with a homogeneous solution.
+\end{alert-box}
+
+\begin{ex-box}
+\example
+
+Solve
+\[
+y'' - 3y' + 2y = 2e^{2x} + \cos(3x).
+\]
+\begin{enumerate}
+\item Solve the homogeneous counterpart
+    \[
+    y'' - 3y' + 2y = 0.
+    \]
+    The characteristic equation is
+    \[
+    \eta^2 - 3\eta + 2 = 0,
+    \]
+    yielding roots \( \eta_1 = 1 \) and \( \eta_2 = 2 \). Thus:
+    \[
+    y_h(x) = C_1e^x + C_2e^{2x}.
+    \]
+    \item \textbf{Particular solution for \(2e^{2x}\):} Since \( e^{2x} \) is a homogeneous solution, use:
+    \[
+    Y_1(x) = Ax\,e^{2x}.
+    \]
+    Compute derivatives:
+    \begin{align*}
+        Y_1'(x)  &= Ae^{2x} + 2Ax\,e^{2x}, \\
+        Y_1''(x) &= 4Ae^{2x} + 4Ax\,e^{2x}.
+    \end{align*}
+    Substitute into the ODE:
+    \begin{align*}
+        \bigl(4Ae^{2x} &+ 4Ax\,e^{2x}\bigr) - 3\bigl(Ae^{2x} + 2Ax\,e^{2x}\bigr) + 2Ax\,e^{2x} \\
+        &= (4A - 3A)e^{2x} + (4A - 6A + 2A)x\,e^{2x} \\
+        &= Ae^{2x}.
+    \end{align*}
+    Setting \( Ae^{2x} = 2e^{2x} \) gives \( A = 2 \), so:
+    \[
+    Y_1(x) = 2x\,e^{2x}.
+    \]
+    
+    \item \textbf{Particular solution for \(\cos(3x)\):} Use:
+    \[
+    Y_2(x) = B\cos(3x) + C\sin(3x).
+    \]
+    Compute derivatives:
+    \begin{align*}
+        Y_2'(x)  &= -3B\sin(3x) + 3C\cos(3x), \\
+        Y_2''(x) &= -9B\cos(3x) - 9C\sin(3x).
+    \end{align*}
+    Substitute into the ODE:
+    \begin{align*}
+        &\bigl[-9B\cos(3x) - 9C\sin(3x)\bigr] \\
+        &-3\bigl[-3B\sin(3x) + 3C\cos(3x)\bigr] \\
+        &+2\bigl[B\cos(3x) + C\sin(3x)\bigr] \\
+        &= (-9B + 9C + 2B)\cos(3x) + (-9C - 9B + 2C)\sin(3x) \\
+        &= -(7B + 9C)\cos(3x) + (9B - 7C)\sin(3x).
+    \end{align*}
+    Equate coefficients:
+    \[
+    \begin{cases}
+        -7B - 9C = 1 \\
+        9B - 7C = 0
+    \end{cases} \Rightarrow
+    B = -\frac{7}{130},\quad C = -\frac{9}{130}.
+    \]
+    Thus:
+    \[
+    Y_2(x) = -\frac{7}{130}\cos(3x) - \frac{9}{130}\sin(3x).
+    \]
+    \item \textbf{General solution:} Combine results:
+    \[
+    Y(x) = Y_1(x) + Y_2(x) = 2x\,e^{2x} - \frac{7}{130}\cos(3x) - \frac{9}{130}\sin(3x).
+    \]
+    Final general solution:
+    \[
+    y(x) = C_1e^x + C_2e^{2x} + 2x\,e^{2x} - \frac{7}{130}\cos(3x) - \frac{9}{130}\sin(3x).
+    \]
+\end{enumerate}
+\end{ex-box}
+
+
+
+\subsection{Higher-order Constant-Coefficient  ODEs}
+The general form of an \( n^{\text{th}} \) order constant-coefficient ODE is
+\[
+y^{(n)}+a_1y^{(n-1)}+a_2y^{(n-2)}+\cdots+a_ny=0.
+\]
+Its characteristic equation is
+\[
+\eta^n+a_1\eta^{n-1}+a_2\eta^{n-2}+\cdots+a_{n-1}\eta+a_n=0.
+\]
+Finding the roots of this polynomial is generally a numerical task (except for polynomials up to fourth order, where closed-form solutions exist; this limitation is a consequence of the Abel–Ruffini theorem).
+
+The general solution is constructed by considering:
+\begin{itemize}
+    \item A single real root \(\eta\) gives a solution \(e^{\eta x}\).
+    \item A pair of complex conjugate roots \(\eta=\mu\pm\I\nu\) gives solutions \(e^{\mu x}\cos(\nu x)\) and \(e^{\mu x}\sin(\nu x)\).
+    \item A real root repeated \(K\) times gives solutions \(e^{\eta x},\,x\,e^{\eta x},\,x^2e^{\eta x},\,\dots,\,x^{K-1}e^{\eta x}\).
+    \item A pair of complex conjugate roots repeated \(K\) times gives solutions \(x^k e^{\mu x}\cos(\nu x)\) and \(x^k e^{\mu x}\sin(\nu x)\) for \( k=0,1,\dots,K-1 \).
+\end{itemize}
+The general solution is the linear combination of all independent solutions with \( n \) arbitrary constants.
+
+This section shows that the second-order characteristic-root idea extends directly to higher order; only the polynomial algebra becomes more involved.
+
+\begin{ex-box}
+\example
+
+Solve the fourth-order ODE
+\[
+y^{(4)}+2y^{(3)}=0.
+\]
+\begin{enumerate}
+    \item Write the characteristic equation:
+    \[
+    \eta^4+2\eta^3=0 \quad\Longrightarrow\quad \eta^3(\eta+2)=0.
+    \]
+    \item The roots are \( \eta=0 \) (with multiplicity 3) and \( \eta=-2 \).
+    \item Thus, the basis solutions are
+    \[
+    y_1=e^{0x}=1,\quad y_2=x,\quad y_3=x^2,\quad y_4=e^{-2x}.
+    \]
+    \item The general solution is
+    \[
+    y(x)=C_1+C_2x+C_3x^2+C_4e^{-2x}.
+    \]
+\end{enumerate}
+\end{ex-box}
+
+\section{Conclusion}
+In this lecture, we reviewed several core analytical methods for solving ODEs, beginning with first-order separable and linear equations and then moving to second-order and higher-order linear equations. A recurring idea is that the structure of the equation determines the method: separation for separable equations, integrating factors for first-order linear equations, characteristic roots for constant-coefficient equations, and specialized transformations for cases such as the Cauchy-Euler equation. We also connected homogeneous linear ODEs to the operator and eigenvalue viewpoints introduced earlier. In the next stage of the course, these ODE methods will support our study of PDE solution techniques and numerical approximations.
+
+\end{document}
+
+

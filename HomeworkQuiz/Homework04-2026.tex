@@ -1,0 +1,89 @@
+%% AMS-LaTeX Created with the Wolfram Language : www.wolfram.com
+
+\documentclass[12pt]{article}
+\usepackage{ce-em-style}
+
+\begin{document}
+\doublespacing	
+
+\title{CE 5516 Homework 04\\[2ex]
+\textbf{Name:} \rule{2in}{0.15mm}}
+\author{}
+\date{}
+\maketitle
+
+
+
+\newpage
+
+\section*{Basic Matrix/Vector Operations}
+Given the following matrices and vectors defined as:
+\[
+\bm{A} = 
+\begin{bmatrix}
+16 & 2 & 3 & 1\\[6pt]
+4 & 14 & 15 & 2\\[6pt]
+9 & 7 & 6 & 3
+\end{bmatrix}, \quad
+\bm{B} = 
+\begin{bmatrix}
+16 & 2 & 3 \\
+4 & 14 & 15\\[4pt]
+9 & 7 & 6 
+\end{bmatrix},
+\]
+\[
+\bm{a} = 
+\begin{Bmatrix}
+1\\[4pt]
+2\\[4pt]
+3\\[4pt]
+4
+\end{Bmatrix}, \quad
+\bm{b} = 
+\begin{Bmatrix}
+1\\[4pt]
+2\\[4pt]
+3
+\end{Bmatrix}.
+\]
+
+\subsection*{Basic Calculation}
+\begin{enumerate}
+    \item Calculate \(\bm{A}\bm{a}\).
+    \item Calculate \(\bm{B}\bm{b}\).
+    \item Calculate \(\bm{A}^T\bm{B}\).
+\end{enumerate}
+
+\subsection*{Understanding transformation}  
+\begin{enumerate}
+    \item The result of \(\bm{A}\bm{a}\) shows that it transforms the vector \(\bm{a}\) from the space of \underline{\hspace{2cm}} (using the notation \(\mathbb{R}^n\)) to the space of \underline{\hspace{2cm}}.
+    \item The result of \(\bm{B}\bm{b}\) shows that it transforms the vector \(\bm{b}\) from the space of \underline{\hspace{2cm}} (using the notation \(\mathbb{R}^n\)) to the space of \underline{\hspace{2cm}}.
+\end{enumerate}
+
+\subsection*{Linear Equation System}  
+\begin{enumerate}
+    \item If one formulates a linear equation system \(\bm{A}\bm{x} = \bm{b}\), $\bm{x}$ should be a vector of \underline{\hspace{2cm}}. Given that, how many linear equations are there? Can we solve for an exact solution for \(\bm{x}\)?
+    \item Conduct Gaussian elimination on the augmented matrix \([\bm{B},\, \bm{b}]\) to solve the linear system \(\bm{B}\bm{x} = \bm{b}\). Write down the upper triangular matrix \(\bm{U}\) and indicate how many nonzero pivot positions (nonzero diagonal elements) there are.
+\end{enumerate}
+
+\subsection*{Determinant and Inversion}
+\begin{enumerate}
+    \item Manually calculate the determinant of \(\bm{B}\). 
+    \item Given its determinant, is \(\bm{B}\) invertible?
+\end{enumerate}
+
+\subsection*{Comprehensive Remark}
+\begin{enumerate}
+    \item Now, comparing the matrices \(\bm{A}\) and \(\bm{B}\), we observe that \(\bm{A} = [\bm{B},\, \bm{b}]\). Based on the Gaussian elimination steps above and the unique solution for \(\bm{x}\) in $\bm{B} \bm{x} = \bm{b}$, this clearly indicates that the fourth column of \(\bm{A}\) (denoted by \(A4\)) is a linear combination of the first three column vectors \(A1\), \(A2\), and \(A3\). Therefore, we can state the following equivalent statements:
+    \begin{itemize}
+        \item  \(A4\) is redundant.
+        \item \(A1\), \(A2\) and \(A3\) are linearly \underline{\hspace{2cm}}.
+        \item \(A1\), \(A2\), \(A3\) and  \(A4\) are linearly \underline{\hspace{2cm}}.
+        \item The rank of \(\bm{A}\) is \underline{\hspace{2cm}}.
+    \end{itemize}
+     
+\end{enumerate}
+
+
+\end{document}

@@ -1,0 +1,190 @@
+\documentclass[12pt]{article}
+\usepackage{ce-em-style}
+\graphicspath{{../figs/}}
+
+\begin{document}
+\doublespacing	
+
+\title{Part 3: Differential Equations\\ \large Topic 08: Ordinary and Partial Differential Equations}
+\author{}
+\date{}
+\maketitle
+
+Up to this point, much of the course has focused on transforms, inner-product spaces, linear operators, and finite-dimensional linear algebra. Differential equations provide the next modeling step. In many engineering problems, the unknown is not a finite vector but a function, and the governing law relates that function to its derivatives. The operator viewpoint from earlier topics remains useful: many differential equations can be written as operator equations, and later we will use ideas such as superposition, eigenfunctions, and transform methods to analyze them.
+
+\section{ODEs and PDEs}
+
+\subsection{Derivatives and ODEs}
+We begin with the single-variable setting from Calculus I and II. Given a function \( y = f(x) \), its derivative is defined by
+\[
+y' = f'(x) = \frac{\mathrm{d}f(x)}{\mathrm{d}x}.
+\]
+To emphasize functional dependence, we often write \( y=y(x) \). In context, \( y \) may refer either to the function itself or to its value at a point.
+
+If \( y \) describes a physical quantity, then \( y' \) measures its rate of change. For example, if \( y(t) \) is displacement, then \( y'(t) \) is velocity. Similarly, the second derivative is
+\[
+y'' = f''(x) = \frac{\mathrm{d}^2 y}{\mathrm{d}x^2}\footnote{Here, \(y\) is viewed as a function of \(x\).}
+\]
+which represents acceleration in that example. More generally, higher-order derivatives are written as
+\[
+y^{(n)} = \frac{\mathrm{d}^n y}{\mathrm{d}x^n},\quad n\in\mathbb{N}.
+\]
+
+An equation involving an unknown function of one independent variable and its derivatives is called an \emph{ordinary differential equation} (ODE). The goal is to determine the function \(y\).
+
+ODEs arise whenever the state of a system can be modeled as depending on a single variable, often time \(t\). Typical examples include a mass--spring system, a pendulum, population growth, or a simple mixing problem. In these models, constants such as mass, stiffness, damping, or reaction rate appear as \emph{coefficients} in the equation.
+
+Many ODEs also contain a forcing or input term on the right-hand side. For example, in structural dynamics, an external load leads to a nonzero right-hand side. If that forcing term is zero, the equation is called \emph{homogeneous}; otherwise, it is \emph{non-homogeneous}\footnote{For example, a free-vibration model is homogeneous, whereas a forced-vibration model is non-homogeneous.}.
+
+The restriction to one independent variable is what makes an equation \emph{ordinary}. Once the unknown depends on several variables, we move to partial derivatives and PDEs.
+
+\subsection{Partial Derivatives and PDEs}
+Many engineering fields are distributed over both space and time, so the unknown depends on several variables. This leads to multivariable functions such as \( u=f(x_1,x_2,\dots) \), together with partial derivatives such as
+\[
+\frac{\partial f}{\partial x_1},\quad \frac{\partial f}{\partial x_2},\quad \frac{\partial^2 f}{\partial x_1^2},\quad \frac{\partial^2 f}{\partial x_1\partial x_2},\quad \frac{\partial^2 f}{\partial x_2^2}.
+\]
+A compact notation is \( f_{x_1}, f_{x_2}, f_{x_1x_1}, f_{x_1x_2}, f_{x_2x_2} \). For example, a temperature field in a rod may depend on time and position, so we write \( u=u(t,x) \) with derivatives \( u_t, u_x, u_{tt}, u_{xx}, \) and \( u_{tx} \).
+
+An equation involving an unknown multivariable function and its partial derivatives is called a \emph{partial differential equation} (PDE). Classic examples include:
+\begin{itemize}
+    \item \textbf{1D diffusion equation:} \( u_t = k^2 u_{xx} \), which models diffusion or heat conduction.
+    \item \textbf{1D wave equation:} \( u_{tt} = c^2 u_{xx} \), which models wave propagation.
+    \item \textbf{2D Laplace equation:} \( u_{xx} + u_{yy} = 0 \), which models steady-state fields such as electric potential or steady heat distribution.
+\end{itemize}
+
+As with ODEs, PDEs may be homogeneous or non-homogeneous. PDEs are usually harder to solve because the unknown varies over a domain rather than along a single axis. In this lecture, however, the emphasis is not yet on solving; it is on recognizing what kind of differential equation we are dealing with and what additional information is needed to make the problem meaningful.
+
+\section{ODEs and PDEs Classification}
+The classification ideas introduced earlier in the course for vectors, operators, and linear systems also appear here. A differential equation can often be written in operator form as
+\[
+\mathcal{L}u(\bm{x}) = g(\bm{x}),
+\]
+where \(\mathcal{L}\) is a differential operator acting on the unknown function \(u\). From this viewpoint, three basic questions are natural: what is the highest derivative involved, is the operator linear, and is the forcing term zero?
+
+We therefore classify ODEs and PDEs in several standard ways:
+\begin{enumerate}
+    \item \textbf{By order:} The order of an ODE or PDE is determined by the highest derivative present. For example, \(y''+y=0\) is second order, and \(u_t-k^2u_{xx}=0\) is also second order because the highest derivative is \(u_{xx}\).
+    \item \textbf{Linear vs. nonlinear:} The equation is linear if the unknown function and its derivatives appear only in linear combinations.
+    \item \textbf{Homogeneous vs. non-homogeneous:} In the operator form \(\mathcal{L}u=g\), the equation is homogeneous if \(g=0\), and non-homogeneous if \(g\neq 0\).
+\end{enumerate}
+
+An operator \(\mathcal{L}\) is linear if, for any functions \(f\) and \(g\) and any constant \(\alpha\),
+\[
+\mathcal{L}(\alpha f + g) = \alpha\,\mathcal{L}f + \mathcal{L}g.
+\]
+Differentiation is a linear operation, so expressions such as
+\[
+\mathcal{L}y = \frac{\mathrm{d}^2 y}{\mathrm{d}x^2} + p(x)\,\frac{\mathrm{d} y}{\mathrm{d}x} + q(x)\,y
+\]
+or
+\[
+\mathcal{L}u = u_t-k^2u_{xx}
+\]
+are linear operators, provided the coefficients do not depend on the unknown itself.
+
+By contrast, equations such as \(y'+y^2=0\) or \(u_t+uu_x=0\) are nonlinear because the unknown appears in products or nonlinear powers. This distinction matters because linear equations satisfy the superposition principle, which connects directly to the linear algebra and operator ideas developed earlier.
+
+\section{Second-Order Partial Differential Equations}
+
+\subsection*{Classification}
+Among PDEs, second-order equations appear especially often in engineering models. For linear second-order PDEs in two variables, there is an additional classification into \textbf{elliptic}, \textbf{parabolic}, and \textbf{hyperbolic}. At this stage, the main goal is recognition rather than solution.
+
+\subsubsection*{General Form}
+A linear second-order PDE in two variables has the form
+\begin{equation}
+A(x,y) \frac{\partial^2 u}{\partial x^2} + B(x,y) \frac{\partial^2 u}{\partial x \partial y} + C(x,y) \frac{\partial^2 u}{\partial y^2} + \text{(lower-order terms)} = G(x,y),
+\end{equation}
+where \(A\), \(B\), and \(C\) determine the type of the equation through the second-derivative terms.
+
+\subsubsection*{Classification Criteria}
+The type is determined by the discriminant
+\[
+\Delta = B^2 - 4AC.
+\]
+\begin{itemize}
+    \item \textbf{Elliptic:} \( \Delta < 0 \) — typically models steady-state or equilibrium problems.
+    \item \textbf{Parabolic:} \( \Delta = 0 \) — typically models diffusion-like processes.
+    \item \textbf{Hyperbolic:} \( \Delta > 0 \) — typically models wave-like phenomena.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\caption{PDE Classification Summary}
+\begin{tabular}{llll}
+\toprule
+Type & Discriminant & Example & Behavior \\
+\midrule
+Elliptic & \( \Delta < 0 \) & Laplace & Smooth, steady-state \\
+Parabolic & \( \Delta = 0 \) & Heat & Diffusive, time-smoothing \\
+Hyperbolic & \( \Delta > 0 \) & Wave & Propagation, finite speed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The three types are not merely labels; they indicate the qualitative behavior of solutions \footnote{Another perspective: Elliptic (ellipse): no direction, everything influences everything; 
+Parabolic (parabola): one direction, smoothing forward in time;
+Hyperbolic (hyperbola): two directions, signals propagate along paths.}. Elliptic equations are typically associated with equilibrium or steady-state fields, parabolic equations with diffusion and smoothing in time, and hyperbolic equations with propagation at finite speed. Canonical examples are Laplace's equation, the heat equation, and the wave equation, respectively.
+
+\subsection{Classification Significance}
+Even before solving the equation, the classification suggests what kind of extra data will be needed. Elliptic problems are usually posed with boundary conditions on the whole boundary of the domain, whereas parabolic and hyperbolic equations usually require initial data and, when posed on a bounded spatial domain, boundary conditions as well. This leads naturally to the next topic.
+
+\section{Initial and Boundary Conditions}
+
+Differential equations rarely determine a unique solution by themselves. Additional data are required to select the solution that matches the physical setting. For ODEs, this usually means specifying values at one point or at two endpoints. For PDEs, the data are prescribed on an initial time slice, on the spatial boundary, or both.
+
+\subsection*{Initial Value Conditions (IVCs)}
+
+\begin{itemize}
+  \item \textbf{For ODEs:} An initial condition specifies the value of the unknown function, and possibly some of its derivatives, at one point. For example, for a first-order ODE \(\frac{dy}{dx} = f(x, y)\), an initial condition may be \(y(x_0) = y_0\). For a second-order ODE, one often prescribes both \(y(x_0)\) and \(y'(x_0)\).
+  \item \textbf{For PDEs:} An initial condition specifies the state of the system over the spatial domain at a fixed time, often \(t=0\). For the heat equation \(\frac{\partial u}{\partial t} = \alpha \nabla^2 u\), a typical initial condition is
+  \[
+  u(x, 0) = f(x) \quad \text{for all } x \text{ in the domain.}
+  \]
+\end{itemize}
+
+\subsection*{Boundary Value Conditions (BVCs)}
+
+Boundary conditions describe how the solution behaves at the boundary of the domain. In ODEs, these may be values at endpoints such as \(x=a\) and \(x=b\). In PDEs, they are prescribed along the spatial boundary. Common types include:
+\begin{enumerate}
+  \item \textbf{Dirichlet boundary conditions:} Specify the value of the function itself at the boundary.  
+  \[
+  u(a) = \alpha, \quad u(b) = \beta.
+  \]
+  \item \textbf{Neumann boundary conditions:} Specify the value of the derivative, often representing flux or slope.  
+  \[
+  u'(a) = \alpha, \quad u'(b) = \beta.
+  \]
+  \item \textbf{Robin boundary conditions:} Specify a linear combination of the function and its derivative.  
+  \[
+  a\,u(a) + b\,u'(a) = c, \quad d\,u(b) + e\,u'(b) = f,
+  \]
+  where \( a, b, c, d, e, f \) are constants.
+\end{enumerate}
+
+These three forms already connect back to the operator viewpoint: the same differential operator can produce different physical problems depending on the side conditions imposed on the solution.
+
+\subsection*{Initial-Boundary Value Problems (IBVPs)}
+
+For time-dependent PDEs, both initial and boundary data are usually required. Such a problem is called an \emph{initial-boundary value problem} (IBVP). A typical IBVP includes:
+\begin{itemize}
+  \item \textbf{Initial Conditions:} Describe the system's state at the start (e.g., \( u(x, 0) = f(x) \)).
+  \item \textbf{Boundary Conditions:} Define how the system interacts with its surroundings at the spatial boundaries (e.g., Dirichlet or Neumann conditions on \(x = 0\) and \(x = L\)).
+\end{itemize}
+
+For example, in solving the heat equation on a rod of length \( L \) from time \( t = 0 \) to \( T \), one must:
+\begin{itemize}
+  \item Specify the initial temperature distribution along the rod.
+  \item Specify the temperature or heat flux at both ends of the rod over the time period.
+\end{itemize}
+
+\subsection*{Remark}
+Proper specification of initial and boundary conditions is essential for a well-posed model. These conditions express the physical setup and are closely tied to existence, uniqueness, and stability of solutions.
+
+
+
+
+\section{Conclusion}
+In this lecture, we introduced the language of ordinary and partial differential equations, emphasized how they arise from rates of change in engineering models, and classified them by order, linearity, and homogeneity. We also connected these ideas to earlier topics by viewing differential equations as operator equations and by highlighting the role of superposition for linear problems. Finally, we discussed why initial and boundary conditions are essential for selecting physically meaningful solutions. In the next lectures, we will move from classification to solution methods for important classes of ODEs and PDEs, both analytically and numerically.
+
+
+\end{document}

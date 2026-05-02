@@ -1,0 +1,257 @@
+\documentclass[12pt]{article}
+\usepackage{ce-em-style}
+\graphicspath{{../figs/}}
+
+
+\begin{document}
+\doublespacing	
+
+\title{Part 2: Select Topics on Linear Algebra\\ \large Topic 5: Solving Rectangular $Ax = b$ Systems and LU Decomposition}
+\author{}
+\date{}
+\maketitle
+
+\section{Rectangular Matrix}
+
+A rectangular matrix $\bm{A}$ is defined as a matrix with dimensions $m\times n$, where $m$ and $n$ denote the number of rows and columns, respectively. Such a matrix can be either \emph{tall} ($m>n$) or \emph{wide} ($m<n$):
+\[
+\bm{A} = \begin{pmatrix}
+a_{11} & a_{12} & \cdots & a_{1n} \\
+a_{21} & a_{22} & \cdots & a_{2n} \\
+\vdots  & \vdots  & \ddots & \vdots  \\
+a_{m1} & a_{m2} & \cdots & a_{mn}
+\end{pmatrix},
+\]
+where $a_{ij}$ denotes the element in the $i$-th row and $j$-th column.
+
+\section*{Row and Column Spaces}
+
+The span of the row vectors (the \textbf{row space}) and the span of the column vectors (the \textbf{column space}) of $\bm{A}$ are fundamental concepts in linear algebra.
+\begin{itemize}
+    \item The \textbf{row space} of $\bm{A}$ is the set of all linear combinations of its row vectors. Since each row has $n$ entries, the row space is a subspace of $\mathbb{R}^n$.
+    \item The \textbf{column space} of $\bm{A}$ is the set of all linear combinations of its column vectors. Each column is an element of $\mathbb{R}^m$, so the column space is a subspace of $\mathbb{R}^m$.
+\end{itemize}
+
+\subsection*{Matrix Rank and Inverse}
+The \textbf{rank} of a matrix $\bm{A}$, denoted by $\mathrm{rank}(\bm{A})$, is the maximum number of linearly independent rows (or equivalently, columns) of $\bm{A}$. It satisfies the inequality
+\[
+\mathrm{rank}(\bm{A}) \leq \min(m,n).
+\]
+
+Without a proof, given a rectangular matrix, the column rank and row rank are always equal because the dimension of the column space (spanned by the columns) is the same as the dimension of the row space (spanned by the rows), which is \textbf{a fundamental property} in linear algebra. The statement is equivalent to that the rank of a matrix is equal to the rank of its transpose, i.e., $\mathrm{rank}(\bm{A}) = \mathrm{rank}(\bm{A}^T)$. This means that when you perform row operations to find the rank, you are essentially transforming the column space as well, ensuring that the number of linearly independent columns and rows remain the same. 
+
+We may consider two cases. In a tall matrix ($m>n$), no more than $n$ rows can be independent; in a wide matrix ($m<n$), no more than $m$ columns can be independent.
+
+There are three cases to consider:
+\begin{itemize}
+    \item If $\mathrm{rank}(\bm{A}) = n$ (and hence $m\ge n$), the column vectors are linearly independent, while the row vectors (of which there are $m$) are at most $n$-independent.
+    \item If $\mathrm{rank}(\bm{A}) = m$ (with $m\le n$), the row vectors are linearly independent, while at most $m$ of the column vectors are independent.
+    \item If $\mathrm{rank}(\bm{A}) < \min(m,n)$, then both the row and column vectors are linearly dependent.
+\end{itemize}
+
+For a non-square matrix ($m\neq n$), the usual matrix inverse is not defined. Instead, we introduce the notion of a \textit{pseudo-inverse} later.
+
+\section{Solving Rectangular Linear Systems}
+
+When multiplying an $m\times n$ matrix $\bm{A}$ by a vector $\bm{x}$ (of size $n\times 1$), the operation transforms $\bm{x}$ from $\mathbb{R}^n$ to a vector in $\mathbb{R}^m$. Equivalently, the resulting vector $\bm{b}$ (of size $m\times 1$) is a linear combination of the columns of $\bm{A}$.
+
+For a system where $m\neq n$, the solution for $\bm{x}$ depends on both the dimensions of $\bm{A}$ and its rank. In particular, three cases are distinguished:
+\begin{itemize}
+    \item \textbf{Underdetermined system} ($m<n$): There are more unknowns than equations. Typically, infinitely many solutions exist; a \textbf{minimal-norm} solution may be chosen.
+    \item \textbf{Overdetermined system} ($m>n$): There are more equations than unknowns. An exact solution may not exist; instead, a \textbf{least-squares} solution that minimizes the residual $\|\bm{A}\bm{x}-\bm{b}\|$ is sought.
+    \item \textbf{Square system} ($m=n$): The number of equations equals the number of unknowns. If $\bm{A}$ is full rank, the system has a unique solution given by $\bm{x}=\bm{A}^{-1}\bm{b}$.
+\end{itemize}
+
+In these scenarios, optimal solutions are typically characterized as either the minimal-norm solution (for underdetermined systems) or the least-squares solution (for overdetermined systems). We discuss these concepts in detail in the section on the pseudo-inverse.
+
+\section{LU Decomposition}
+
+LU decomposition (or LU factorization) involves decomposing a matrix into the product of a lower triangular matrix $\bm{L}$ and an upper triangular matrix $\bm{U}$, so that
+\[
+\bm{A} = \bm{L}\bm{U}.
+\]
+This process essentially formalizes Gaussian elimination. While Gaussian elimination uses row operations to transform $\bm{A}$ into an upper triangular form, the LU decomposition explicitly stores the elimination multipliers in $\bm{L}$.
+
+LU decomposition is typically applied to square matrices but can be extended to rectangular matrices. The following example illustrates LU decomposition for a square matrix and its use in solving a linear system.
+
+\subsection{LU for a Square Matrix}
+Consider the $3\times 3$ matrix
+\[
+\bm{A} = \begin{bmatrix}
+1 & 2 & 3 \\
+2 & 5 & 8 \\
+3 & 6 & 11
+\end{bmatrix}.
+\]
+We perform Gaussian elimination:
+\begin{enumerate}
+    \item \textbf{Step 1:} Eliminate elements below the diagonal in the first column.
+    \begin{itemize}
+        \item To zero out $a_{21}$, subtract $2\times$ row~1 from row~2:
+        \[
+        R_2 = R_2 - 2R_1 \quad \rightarrow \quad [0\quad 1\quad 2].
+        \]
+        \item To zero out $a_{31}$, subtract $3\times$ row~1 from row~3:
+        \[
+        R_3 = R_3 - 3R_1 \quad \rightarrow \quad [0\quad 0\quad 2].
+        \]
+    \end{itemize}
+    \item \textbf{Step 2:} The resulting upper triangular matrix is
+    \[
+    \bm{U} = \begin{bmatrix}
+    1 & 2 & 3 \\
+    0 & 1 & 2 \\
+    0 & 0 & 2
+    \end{bmatrix}.
+    \]
+    \item \textbf{Construct $\bm{L}$:} The multipliers used in Step~1 are stored in the lower triangular matrix:
+    \[
+    \bm{L} = \begin{bmatrix}
+    1 & 0 & 0 \\
+    2 & 1 & 0 \\
+    3 & 0 & 1
+    \end{bmatrix}.
+    \]
+    (Note: In row~3, the multiplier for eliminating the second element is $0$.)
+    \item \textbf{Verification:} Check that
+    \[
+    \bm{L}\bm{U} = \begin{bmatrix}
+    1 & 0 & 0 \\
+    2 & 1 & 0 \\
+    3 & 0 & 1
+    \end{bmatrix}
+    \begin{bmatrix}
+    1 & 2 & 3 \\
+    0 & 1 & 2 \\
+    0 & 0 & 2
+    \end{bmatrix}
+    = \begin{bmatrix}
+    1 & 2 & 3 \\
+    2 & 5 & 8 \\
+    3 & 6 & 11
+    \end{bmatrix} = \bm{A}.
+    \]
+\end{enumerate}
+
+Now, suppose we want to solve the system $\bm{A}x = b$, with
+\[
+b = \begin{bmatrix}
+1 \\
+5 \\
+10
+\end{bmatrix}.
+\]
+The solution proceeds in two stages:
+\begin{enumerate}
+    \item Replace $\bm{A}$ with its LU decomposition to write
+    \[
+    \bm{L}\bm{U}x = b.
+    \]
+    \item Introduce an intermediate variable $y$ such that $\bm{U}x = y$, so that
+    \[
+    \bm{L}y = b.
+    \]
+\end{enumerate}
+\textbf{Step 3:} Solve for $y$ via forward substitution. With
+\[
+\bm{L} = \begin{bmatrix}
+1 & 0 & 0 \\
+2 & 1 & 0 \\
+3 & 0 & 1
+\end{bmatrix},
+\]
+we have:
+\begin{align*}
+y_1 &= 1, \\
+y_2 &= 5 - 2y_1 = 5 - 2 = 3, \\
+y_3 &= 10 - 3y_1 = 10 - 3 = 7.
+\end{align*}
+Thus, $y = \begin{bmatrix} 1 \\ 3 \\ 7 \end{bmatrix}$.
+
+\textbf{Step 4:} Solve for $x$ via backward substitution using
+\[
+\bm{U} = \begin{bmatrix}
+1 & 2 & 3 \\
+0 & 1 & 2 \\
+0 & 0 & 2
+\end{bmatrix}.
+\]
+Starting from the bottom:
+\begin{align*}
+2x_3 &= 7 \quad \Longrightarrow \quad x_3 = 3.5, \\
+x_2 + 2(3.5) &= 3 \quad \Longrightarrow \quad x_2 = 3 - 7 = -4, \\
+x_1 + 2(-4) + 3(3.5) &= 1 \quad \Longrightarrow \quad x_1 -8 + 10.5 = 1, \\
+&\quad\Longrightarrow \quad x_1 = 1 - 2.5 = -1.5.
+\end{align*}
+Thus, the solution is
+\[
+x = \begin{bmatrix} -1.5 \\ -4 \\ 3.5 \end{bmatrix}.
+\]
+
+\subsection{LU for General Matrices}
+\subsubsection{Permutation}
+In the previous example, the elimination process zeroed out $a_{2,1}$, $a_{3,1}$, and then $a_{3,2}$. However, if a pivot element $a_{j,j}$ is zero or nearly zero, numerical instability can occur. To overcome this, a permutation matrix $\bm{P}$ is introduced to reorder the rows of $\bm{A}$. In such cases, the LU decomposition is expressed as
+\[
+\bm{P}\bm{A} = \bm{L}\bm{U},
+\]
+where $\bm{P}$ is a permutation matrix (each row contains a single 1 and zeros elsewhere).
+
+For example, given
+\[
+\bm{A} = \begin{bmatrix}
+0 & 2 & 3 \\
+1 & 2 & 4 \\
+2 & 1 & 3
+\end{bmatrix},
+\]
+a suitable permutation matrix might be
+\[
+\bm{P} = \begin{bmatrix}
+0 & 1 & 0 \\
+1 & 0 & 0 \\
+0 & 0 & 1
+\end{bmatrix}.
+\]
+Then,
+\[
+\bm{P}\bm{A} = \begin{bmatrix}
+1 & 2 & 4 \\
+0 & 2 & 3 \\
+2 & 1 & 3
+\end{bmatrix}.
+\]
+Assuming no further row exchanges are needed, one can then compute $\bm{L}$ and $\bm{U}$ from $\bm{P}\bm{A}$ (the detailed steps are omitted).
+
+\subsubsection{LU for Rectangular Matrices}
+LU decomposition can also be extended to rectangular matrices. For a matrix $\bm{A}$ of dimensions $m\times n$, the decomposition (often involving partial pivoting) takes the form
+\[
+\bm{P}\bm{A} = \bm{L}\bm{U}.
+\]
+Two cases are typically considered:
+\begin{enumerate}
+    \item \textbf{Full Rank Case}:
+    \begin{itemize}
+        \item If $m>n$ and $\mathrm{rank}(\bm{A})=n$, then $\bm{A}$ can be decomposed into $\bm{L}$, an $m\times n$ lower trapezoidal matrix, and $\bm{U}$, an $n\times n$ upper triangular matrix.
+        \item If $m<n$ and $\mathrm{rank}(\bm{A})=m$, then the decomposition yields $\bm{L}$ as an $m\times m$ lower triangular matrix and $\bm{U}$ as an $m\times n$ upper trapezoidal matrix.
+    \end{itemize}
+    \item \textbf{Rank Deficient Case}:
+    
+    When $\mathrm{rank}(\bm{A})<\min(m,n)$, LU decomposition can still proceed (often with pivoting), but some rows of $\bm{L}$ or columns of $\bm{U}$ will contain zeros beyond the rank of $\bm{A}$.
+\end{enumerate}
+This structural description aligns with the solution scenarios discussed earlier, based on the system's rank and whether it is over- or under-determined.
+
+\subsubsection{Practical Considerations}
+\begin{itemize}
+    \item The permutation matrix $\bm{P}$ is crucial for numerical stability and optimal pivot selection.
+    \item LU decomposition is foundational in numerical analysis for solving linear systems, especially when dealing with rank-deficient or over-/under-determined systems.
+    \item Specialized algorithms and software libraries (e.g., LAPACK) are designed to efficiently handle the LU decomposition of rectangular matrices.
+\end{itemize}
+
+\section{Summary}
+In this chapter, we explored the fundamental properties of rectangular matrices, including their row and column spaces and the concept of matrix rank. We discussed how the rank of a matrix—bounded by the smaller of its dimensions—affects the solvability of linear systems, distinguishing between underdetermined, overdetermined, and square systems. 
+
+We then introduced LU decomposition as a systematic method for factorizing a matrix into a lower triangular matrix $\bm{L}$ and an upper triangular matrix $\bm{U}$, a process that mirrors Gaussian elimination. A detailed example illustrated LU decomposition for a square matrix and its application in solving linear systems via forward and backward substitution. Finally, we extended the discussion to general matrices by incorporating permutation matrices for numerical stability and proper pivot selection, which is particularly important when dealing with non-square or rank-deficient matrices.
+
+Overall, these topics provide the essential tools for efficiently solving linear systems and form a foundation for advanced methods, such as pseudo-inverses, least-square problems, and matrix decompositions, which are addressed in subsequent chapters.
+
+\end{document}

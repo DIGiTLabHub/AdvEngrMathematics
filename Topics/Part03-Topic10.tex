@@ -1,0 +1,357 @@
+\documentclass[12pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath, amssymb, graphics, setspace}
+\usepackage{graphicx} 
+\graphicspath{{./figs/}}
+\usepackage{tcolorbox}
+\usepackage[framed,numbered,autolinebreaks,useliterate]{mcode}
+\newcommand{\mathsym}[1]{{}}
+\newcommand{\unicode}[1]{{}}
+\usepackage{array, booktabs}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Overleaf Example},
+    pdfpagemode=FullScreen
+}
+
+\def\mathbi#1{\textbf{\em #1}}
+\newcommand*{\I}{\imath} % imaginary unit i
+\newcommand{\dd}[1]{\mathrm{d}#1}  
+
+\begin{document}
+\doublespacing	
+
+\title{Part 2: Differential Equations\\ \large Topic 09: Partial Differential Equations}
+\author{}
+\date{}
+\maketitle
+
+\section{First-order PDE and Method of Characteristics}
+
+We begin with the 1-D first-order linear wave equation:
+\[
+c \frac{\partial u}{\partial x} + \frac{\partial u}{\partial t} = 0
+\]
+Using the method of characteristics, we reduce the PDE to a system of ODEs by introducing a parameter \( r \) along characteristic curves. We will understand \( r \) as a distance measure from the origin (which is a bound, not the coordinate origin) along the underlying characteristic curve.
+\begin{subequations}
+\begin{align}
+         \frac{\dd{u}}{\dd{r}}  &= 0, \\
+         \frac{\dd{x}}{\dd{r}}  &= c, \\
+         \frac{\dd{t}}{\dd{r}}  &= 1.
+\end{align}
+\end{subequations}
+
+These equations are easily solvable. Let us solve each:
+
+From (1a), we obtain:
+\[
+u = u(r) = \text{constant}.
+\]
+It is essential to understand that \( u \) as a function of \( r \) is a constant.
+
+From (1b) and (1c), we integrate to get:
+\[
+x = c\,r + a, \quad t = r + b,
+\]
+where \( a \) and \( b \) are constants of integration, to be determined based on the initial or boundary conditions.
+
+By eliminating \( r \), we find the parametric form of the characteristic lines:
+\[
+x - c\,t = a - c\,b = \text{constant}.
+\]
+Hence, the solution \( u \) remains constant along lines of the form:
+\[
+x - c\,t = \xi,
+\]
+where \( \xi \) is a constant defining the position of the characteristic curve in the \( x \)-\( t \) plane.
+
+\subsection*{Case I: Initial Value Problem (IVP)}
+
+Consider the domain \( -\infty < x < \infty,\; t > 0 \), and the initial condition:
+\[
+u(x, 0) = f(x).
+\]
+
+At \( t = 0 \), the characteristic curves originate from the \( x \)-axis:
+\[
+x - c\,t = x_0 \quad \Rightarrow \quad x_0 = x - c\,t.
+\]
+
+Recall that along the characteristic passing through \( (x, t) \), the value of \( u \) is constant. At \( (x_0, 0) \) the initial value is \( f(x_0) \). Therefore, we obtain:
+\[
+u(x, t) = f(x - c\,t).
+\]
+
+This represents a wave profile \( f(x) \) traveling in the \( +x \)-direction (if \( c > 0 \)) without changing shape.
+
+\subsection*{Case II: Initial-Boundary Value Problem (IBVP)}
+
+Now consider the domain \( x > 0,\; t > 0 \) with:
+\[
+u(x, 0) = f(x), \quad u(0, t) = g(t).
+\]
+
+We again use the characteristics \( x - c\,t = \text{constant} \) to determine where each characteristic line originates:
+\begin{itemize}
+    \item If \( x > c\,t \), the characteristic intersects the \( x \)-axis at \( (x - c\,t, 0) \), and the solution is determined by the initial condition:
+    \[
+    u(x, t) = f(x - c\,t).
+    \]
+    \item If \( x < c\,t \), the characteristic intersects the \( t \)-axis at \( \left(0, t - \frac{x}{c}\right) \), so the solution is determined by the boundary condition. Since we have \( x - c\,t = \xi \) and at the starting point \( (0, t_0) \) we have
+    \[
+    0 - c\,t_0 = \xi,
+    \]
+    it follows that
+    \[
+    t_0 = t - \frac{x}{c},
+    \]
+    and thus,
+    \[
+    u(x, t) = g\left(t - \frac{x}{c}\right).
+    \]
+\end{itemize}
+
+Overall, the complete solution is:
+\[
+u(x, t) =
+\begin{cases}
+f(x - c\,t), & \text{if } x > c\,t, \\
+g\left(t - \frac{x}{c}\right), & \text{if } x < c\,t.
+\end{cases}
+\]
+
+\subsection*{Remarks on Conditions}
+\begin{itemize}
+    \item The \textbf{initial condition} specifies the value of \( u \) along the entire \( x \)-axis at \( t = 0 \), governing the behavior of characteristics originating from the initial line.
+    \item The \textbf{boundary condition} defines how information enters the domain from \( x = 0 \), influencing points whose characteristics originate from the boundary.
+    \item The method of characteristics naturally reveals the domain of influence for each condition and explains how solutions propagate along characteristic lines.
+\end{itemize}
+
+\subsection*{Practice Example}
+We now consider a more general case of a first-order PDE with the form:
+\[
+e^{t} \frac{\partial u}{\partial x} + \frac{\partial u}{\partial t} = 0,
+\]
+with an initial condition:
+\[
+u(x, 0) = \sin(2 \pi x).
+\]
+
+\paragraph{Step 1: Use the Method of Characteristics}
+
+We rewrite the PDE in terms of total derivatives along characteristic curves. Introduce a parameter \( r \), and define the characteristic system:
+\begin{subequations}
+\begin{align}
+\frac{\dd{u}}{\dd{r}} &= 0, \\
+\frac{\dd{x}}{\dd{r}} &= e^{t}, \\
+\frac{\dd{t}}{\dd{r}} &= 1.
+\end{align}
+\end{subequations}
+
+From (3c), we integrate:
+\[
+t = r + b,
+\]
+where \( b \) is a constant of integration.
+
+Substitute into (3b):
+\[
+\frac{\dd{x}}{\dd{r}} = e^{r + b} \quad \Rightarrow \quad x = \int e^{r+b}\,dr = e^{b} \int e^{r}\,dr = e^{b} e^{r} + a,
+\]
+so:
+\[
+x = e^{b} e^{r} + a.
+\]
+
+Let us eliminate \( r \) using \( t = r + b \) (hence \( r = t - b \)):
+\[
+x = e^{b} e^{t-b} + a = e^{t} + a \quad \Rightarrow \quad x - e^{t} = a = \text{constant}.
+\]
+Therefore, the characteristic curves are given by:
+\[
+x - e^{t} = \xi,
+\]
+and along each of these curves, from (3a), \( u \) is constant.
+
+\paragraph{Step 2: Determine the Solution Using the Initial Condition}
+
+At \( t = 0 \), the characteristic curves originate from points where \( x = \xi + e^{0} = \xi + 1 \), so:
+\[
+\xi = x - 1 \quad \text{when } t = 0.
+\]
+From the initial condition \( u(x, 0) = \sin(2 \pi x) \), the value of \( u \) along the characteristic is:
+\[
+u(x, t) = \sin\Big(2 \pi (\xi + 1)\Big)
+= \sin\Big(2 \pi (x - e^{t} + 1)\Big).
+\]
+
+\paragraph{Final Answer:}
+\[
+u(x, t) = \sin\Big(2 \pi \big(x - e^{t} + 1\big)\Big).
+\]
+
+\paragraph{Remarks:}
+This example illustrates that:
+\begin{itemize}
+    \item Even with variable coefficients (here, \( e^{t} \)), the method of characteristics remains applicable by solving the system of ODEs.
+    \item The solution \( u(x, t) \) is transported along nonlinear curves \( x = e^{t} + \xi \).
+    \item The initial condition is effectively ``dragged'' along these curves.
+\end{itemize}
+
+\section{Second-Order Partial Differential Equations}
+
+\subsection*{Classification}
+Second-order partial differential equations (PDEs) describe a wide range of physical phenomena, including heat diffusion, wave propagation, and electrostatic potential. These equations are classified as \textbf{elliptic}, \textbf{parabolic}, or \textbf{hyperbolic}, with the classification guiding the choice of solution techniques and the nature of the initial and boundary conditions.
+
+\subsubsection*{General Form}
+A linear second-order PDE in two variables has the general form:
+\begin{equation}
+A(x,y) \frac{\partial^2 u}{\partial x^2} + B(x,y) \frac{\partial^2 u}{\partial x \partial y} + C(x,y) \frac{\partial^2 u}{\partial y^2} + \text{(lower-order terms)} = G(x,y),
+\end{equation}
+where \( A, B, C \) are functions of \( x \) and \( y \) that determine the PDE's classification.
+
+\subsubsection*{Classification Criteria}
+The type of the PDE is determined by the discriminant \( \Delta = B^2 - 4AC \):
+\begin{itemize}
+    \item \textbf{Elliptic:} \( \Delta < 0 \) — typically models steady-state or equilibrium problems.
+    \item \textbf{Parabolic:} \( \Delta = 0 \) — typically models diffusion-like processes.
+    \item \textbf{Hyperbolic:} \( \Delta > 0 \) — typically models wave-like phenomena.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\caption{PDE Classification Summary}
+\begin{tabular}{llll}
+\toprule
+Type & Discriminant & Example & Behavior \\
+\midrule
+Elliptic & \( \Delta < 0 \) & Laplace & Smooth, steady-state \\
+Parabolic & \( \Delta = 0 \) & Heat & Diffusive, time-smoothing \\
+Hyperbolic & \( \Delta > 0 \) & Wave & Propagation, finite speed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection*{Elliptic Equations}
+\begin{itemize}
+    \item Represent steady-state behavior with prescribed boundary conditions.
+    \item Canonical form: Laplace’s equation
+    \[
+    \nabla^2 u = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 0.
+    \]
+    \item Applications: electrostatics, steady-state heat conduction, incompressible fluid flow.
+\end{itemize}
+
+\subsubsection*{Parabolic Equations}
+\begin{itemize}
+    \item Describe time-dependent processes with a smoothing behavior.
+    \item Canonical form: Heat equation
+    \[
+    \frac{\partial u}{\partial t} = \alpha \nabla^2 u.
+    \]
+    \item Requires initial and boundary conditions.
+    \item Applications: heat conduction, diffusion processes.
+\end{itemize}
+
+\subsubsection*{Hyperbolic Equations}
+\begin{itemize}
+    \item Describe wave propagation with finite speed.
+    \item Canonical form: Wave equation
+    \[
+    \frac{\partial^2 u}{\partial t^2} = c^2 \nabla^2 u.
+    \]
+    \item Applications: vibrating strings, sound waves, electromagnetic waves.
+\end{itemize}
+
+\subsubsection*{Mixed-Type Equations}
+Some PDEs change type within their domain. For example:
+\[
+y \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 0 \quad \text{(Tricomi equation)}
+\]
+\begin{itemize}
+    \item Elliptic for \( y > 0 \) and hyperbolic for \( y < 0 \).
+    \item Important in modeling transonic flow in aerodynamics.
+\end{itemize}
+
+\subsection{Classification Significance}
+\begin{table}[h]
+\centering
+\caption{Implications of PDE Classification}
+\begin{tabular}{>{\bfseries}l p{0.8\textwidth}}
+\toprule
+Solution Methods & 
+\begin{itemize}
+    \item Elliptic: separation of variables, finite element methods.
+    \item Parabolic: Fourier transform methods, Crank–Nicolson method.
+    \item Hyperbolic: method of characteristics, finite difference methods.
+\end{itemize} \\
+\midrule
+Conditions & 
+\begin{itemize}
+    \item Elliptic: Dirichlet and Neumann boundary conditions.
+    \item Parabolic: Initial condition plus boundary conditions.
+    \item Hyperbolic: Initial conditions (Cauchy problem).
+\end{itemize} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Initial and Boundary Value Conditions}
+
+In engineering mathematics, both Ordinary Differential Equations (ODEs) and Partial Differential Equations (PDEs) are used to model physical systems. To obtain unique and meaningful solutions, these equations must be supplemented with additional information in the form of initial and/or boundary conditions. These are categorized as Initial Value Conditions (IVCs) and Boundary Value Conditions (BVCs). We also define specific boundary types including Dirichlet, Neumann, and Robin conditions.
+
+\subsection*{Initial Value Conditions (IVCs)}
+
+\begin{itemize}
+  \item \textbf{For ODEs:} An initial condition specifies the value of the unknown function (and possibly its derivatives) at a single point. For example, for a first-order ODE \(\frac{dy}{dx} = f(x, y)\), an initial condition might be \(y(x_0) = y_0\), where \(x_0\) and \(y_0\) are known values.
+  \item \textbf{For PDEs:} An initial condition specifies the state of the system over the spatial domain at a fixed time (often \(t=0\)). For instance, for the heat equation \(\frac{\partial u}{\partial t} = \alpha \nabla^2 u\), a typical initial condition is
+  \[
+  u(x, 0) = f(x) \quad \text{for all } x \text{ in the domain.}
+  \]
+\end{itemize}
+
+\subsection*{Boundary Value Conditions (BVCs)}
+
+Boundary conditions specify how the solution behaves at the boundaries of the spatial domain. Common types include:
+\begin{enumerate}
+  \item \textbf{Dirichlet Boundary Conditions:} Specify the value of the function itself at the boundary.  
+  \[
+  u(a) = \alpha, \quad u(b) = \beta.
+  \]
+  \item \textbf{Neumann Boundary Conditions:} Specify the value of the derivative at the boundary.  
+  \[
+  u'(a) = \alpha, \quad u'(b) = \beta.
+  \]
+  \item \textbf{Robin (Mixed) Boundary Conditions:} Specify a linear combination of the function and its derivative.  
+  \[
+  a\,u(a) + b\,u'(a) = c, \quad d\,u(b) + e\,u'(b) = f,
+  \]
+  where \( a, b, c, d, e, f \) are constants.
+\end{enumerate}
+
+\subsection*{Initial Boundary Value Conditions (IBVCs)}
+
+In many PDE problems involving time dependence, both initial and boundary conditions must be specified. These are known as Initial Boundary Value Problems (IBVPs). A typical IBVP includes:
+\begin{itemize}
+  \item \textbf{Initial Conditions:} Describe the system's state at the start (e.g., \( u(x, 0) = f(x) \)).
+  \item \textbf{Boundary Conditions:} Define how the system interacts with its surroundings at the spatial boundaries (e.g., Dirichlet or Neumann conditions on \(x = 0\) and \(x = L\)).
+\end{itemize}
+
+For example, in solving the heat equation on a rod of length \( L \) from time \( t = 0 \) to \( T \), one must:
+\begin{itemize}
+  \item Specify the initial temperature distribution along the rod.
+  \item Specify the temperature or heat flux at both ends of the rod over the time period.
+\end{itemize}
+
+\subsection*{Remark}
+Proper specification of initial and boundary conditions is essential for the well-posedness of differential equation models. These conditions ensure uniqueness and existence of solutions and reflect the physical behavior of the system.
+
+
+
+\end{document}

@@ -1,0 +1,868 @@
+\documentclass[12pt]{article}
+\usepackage{ce-em-style}
+\graphicspath{{../figs/}}
+
+\begin{document}
+\doublespacing	
+
+
+\title{Part 3: Differential Equations\\ \large Topic 10: Partial Differential Equations}
+\author{}
+\date{}
+\maketitle
+
+\section*{Introduction}
+
+Ordinary Differential Equations (ODEs) involve an unknown function of a single independent variable, whereas Partial Differential Equations (PDEs) involve an unknown function of two or more independent variables. As a result, PDEs describe how a quantity changes simultaneously in space, time, or other coordinates. Typical engineering examples include heat flow in a solid, wave propagation in a cable or membrane, seepage through porous media, and electrostatic potentials.
+
+One important conceptual difference is that a PDE usually admits a much richer family of solutions than an ODE. For many ODEs, the general solution is described by a finite number of integration constants. For PDEs, however, the general solution often contains arbitrary functions or even an infinite collection of modal coefficients. In practice, the physically meaningful solution is selected by the \textbf{initial conditions} and \textbf{boundary conditions}. These data do not merely determine a few constants; they determine the entire solution structure.
+
+In this topic we study two representative solution ideas for PDEs. First, for first-order equations, we use the \textbf{method of characteristics} to convert the PDE into ODEs along special curves in the domain. Second, for the 2-D wave equation on a rectangular membrane, we use \textbf{separation of variables} and \textbf{Fourier series} to construct the full solution from infinitely many vibration modes. These two approaches illustrate a central theme in PDEs: the equation alone describes the governing physics, while the initial and boundary conditions determine which member of the infinite solution family is realized.
+
+\section{First-order PDE and Method of Characteristics}
+
+We begin with the 1-D first-order linear wave equation:
+\[
+c \frac{\partial u}{\partial x} + \frac{\partial u}{\partial t} = 0
+\]
+Using the method of characteristics, we reduce the PDE to a system of ODEs by introducing a parameter \( r \) along a curve in the \(x\)-\(t\) plane. Here \(r\) is only a parameter used to move along the curve; it is not a new physical coordinate.
+We describe the curve parametrically by
+\[
+x=x(r), \qquad t=t(r).
+\]
+Since both \(x\) and \(t\) depend on \(r\), the solution along the curve becomes a function of one variable:
+\[
+u(x,t)=u(x(r),t(r))=u(r).
+\]
+Now apply the chain rule to \(u(r)=u(x(r),t(r))\):
+\[
+\frac{\dd u}{\dd r}=\frac{\partial u}{\partial x}\frac{\dd x}{\dd r}+\frac{\partial u}{\partial t}\frac{\dd t}{\dd r}.
+\]
+We now choose the characteristic equations
+\[
+\frac{\dd x}{\dd r}=c, \qquad \frac{\dd t}{\dd r}=1,
+\]
+so that the chain-rule expression becomes
+\[
+\frac{\dd u}{\dd r}=c\frac{\partial u}{\partial x}+\frac{\partial u}{\partial t}.
+\]
+But the PDE states that
+\[
+c\frac{\partial u}{\partial x}+\frac{\partial u}{\partial t}=0,
+\]
+and therefore along a characteristic curve we obtain
+\[
+\frac{\dd u}{\dd r}=0.
+\]
+Hence the PDE is reduced to the following three ODEs:
+\begin{subequations}
+\begin{align}
+         \frac{\dd{u}}{\dd{r}}  &= 0, \\
+         \frac{\dd{x}}{\dd{r}}  &= c, \\
+         \frac{\dd{t}}{\dd{r}}  &= 1.
+\end{align}
+\end{subequations}
+
+These equations are easily solvable. Let us solve each:
+
+From (1a), we obtain:
+\[
+u = u(r) = \text{constant}.
+\]
+This means that as we move along one characteristic curve, the value of \(u\) does not change.
+
+From (1b) and (1c), we integrate to get:
+\[
+x = c\,r + a, \quad t = r + b,
+\]
+where \( a \) and \( b \) are constants of integration, to be determined based on the initial or boundary conditions.
+
+By eliminating \( r \), we find the parametric form of the characteristic lines:
+\[
+x - c\,t = a - c\,b = \text{constant}.
+\]
+Hence, the solution \( u \) remains constant along lines of the form:
+\[
+x - c\,t = \xi,
+\]
+where \( \xi \) labels the characteristic curve in the \( x \)-\( t \) plane.
+
+\subsection*{Case I: Initial Value Problem (IVP)}
+
+Consider the domain \( -\infty < x < \infty,\; t > 0 \), and the initial condition:
+\[
+u(x, 0) = f(x).
+\]
+
+At \( t = 0 \), the characteristic curves originate from the \( x \)-axis:
+\[
+x - c\,t = x_0 \quad \Rightarrow \quad x_0 = x - c\,t.
+\]
+
+Take any point \((x,t)\) in the domain. The characteristic through \((x,t)\) meets the initial line \(t=0\) at \((x_0,0)\), where
+\[
+x_0 = x - c\,t.
+\]
+Since \(u\) is constant along that characteristic,
+\[
+u(x,t) = u(x_0,0).
+\]
+On the initial line, however, we know that
+\[
+u(x_0,0)=f(x_0).
+\]
+Therefore,
+\[
+u(x,t) = f(x_0) = f(x - c\,t).
+\]
+So the solution is
+\[
+u(x, t) = f(x - c\,t).
+\]
+
+This represents a wave profile \( f(x) \) traveling in the \( +x \)-direction (if \( c > 0 \)) without changing shape.
+
+\subsection*{Case II: Initial-Boundary Value Problem (IBVP)}
+
+Now consider the domain \( x > 0,\; t > 0 \) with:
+\[
+u(x, 0) = f(x), \quad u(0, t) = g(t).
+\]
+
+We again use the characteristics \( x - c\,t = \text{constant} \) to determine where each characteristic line originates:
+\begin{itemize}
+    \item If \( x > c\,t \), the characteristic intersects the \( x \)-axis at \( (x - c\,t, 0) \), and the solution is determined by the initial condition:
+    \[
+    u(x, t) = f(x - c\,t).
+    \]
+    \item If \( x < c\,t \), the characteristic intersects the \( t \)-axis at \( \left(0, t - \frac{x}{c}\right) \), so the solution is determined by the boundary condition. Since we have \( x - c\,t = \xi \) and at the starting point \( (0, t_0) \) we have
+    \[
+    0 - c\,t_0 = \xi,
+    \]
+    it follows that
+    \[
+    t_0 = t - \frac{x}{c},
+    \]
+    and thus,
+    \[
+    u(x, t) = g\left(t - \frac{x}{c}\right).
+    \]
+\end{itemize}
+
+Overall, the complete solution is:
+\[
+u(x, t) =
+\begin{cases}
+f(x - c\,t), & \text{if } x > c\,t, \\
+g\left(t - \frac{x}{c}\right), & \text{if } x < c\,t.
+\end{cases}
+\]
+
+\subsection*{Remarks on Conditions}
+\begin{itemize}
+    \item The \textbf{initial condition} specifies the value of \( u \) along the entire \( x \)-axis at \( t = 0 \), governing the behavior of characteristics originating from the initial line.
+    \item The \textbf{boundary condition} defines how information enters the domain from \( x = 0 \), influencing points whose characteristics originate from the boundary.
+    \item The method of characteristics naturally reveals the domain of influence for each condition and explains how solutions propagate along characteristic lines.
+\end{itemize}
+
+\section{Method of Characteristics with Variable Coefficient}
+We now consider a more general case of a first-order PDE with the form:
+\[
+e^{t} \frac{\partial u}{\partial x} + \frac{\partial u}{\partial t} = 0,
+\]
+with an initial condition:
+\[
+u(x, 0) = \sin(2 \pi x).
+\]
+
+\paragraph{Step 1: Use the Method of Characteristics}
+
+We again introduce a parameter \(r\) and describe a characteristic curve by
+\[
+x=x(r), \qquad t=t(r),
+\]
+so that along the curve the solution becomes
+\[
+u(x,t)=u(x(r),t(r))=u(r).
+\]
+Applying the chain rule gives
+\[
+\frac{\dd u}{\dd r}=\frac{\partial u}{\partial x}\frac{\dd x}{\dd r}+\frac{\partial u}{\partial t}\frac{\dd t}{\dd r}.
+\]
+To match the PDE
+\[
+e^t\frac{\partial u}{\partial x}+\frac{\partial u}{\partial t}=0,
+\]
+we choose
+\[
+\frac{\dd x}{\dd r}=e^t, \qquad \frac{\dd t}{\dd r}=1.
+\]
+Then the chain-rule expression becomes
+\[
+\frac{\dd u}{\dd r}=e^t\frac{\partial u}{\partial x}+\frac{\partial u}{\partial t}=0.
+\]
+Hence the PDE becomes the characteristic system:
+\begin{subequations}
+\begin{align}
+\frac{\dd{u}}{\dd{r}} &= 0, \\
+\frac{\dd{x}}{\dd{r}} &= e^{t}, \\
+\frac{\dd{t}}{\dd{r}} &= 1.
+\end{align}
+\end{subequations}
+
+From (3c), we integrate:
+\[
+t = r + b,
+\]
+where \( b \) is a constant of integration.
+
+Substitute into (3b):
+\[
+\frac{\dd{x}}{\dd{r}} = e^{r + b} \quad \Rightarrow \quad x = \int e^{r+b}\,dr = e^{b} \int e^{r}\,dr = e^{b} e^{r} + a,
+\]
+so:
+\[
+x = e^{b} e^{r} + a.
+\]
+
+Let us eliminate \( r \) using \( t = r + b \) (hence \( r = t - b \)):
+\[
+x = e^{b} e^{t-b} + a = e^{t} + a \quad \Rightarrow \quad x - e^{t} = a = \text{constant}.
+\]
+Therefore, the characteristic curves are given by:
+\[
+x - e^{t} = \xi,
+\]
+and along each of these curves, from (3a), \( u \) is constant.
+
+\paragraph{Step 2: Determine the Solution Using the Initial Condition}
+
+At \( t = 0 \), the characteristic curves meet the initial line at points where
+\[
+x_0 = \xi + e^{0} = \xi + 1.
+\]
+Take any point \((x,t)\) in the domain. It lies on the characteristic
+\[
+x - e^t = \xi.
+\]
+Tracing that curve back to the initial line \(t=0\), we get the starting point
+\[
+x_0 = \xi + 1 = x - e^t + 1.
+\]
+Since \(u\) stays constant along the characteristic,
+\[
+u(x,t) = u(x_0,0).
+\]
+Using the initial condition \( u(x, 0) = \sin(2 \pi x) \), we get
+\[
+u(x, t) = u(x_0,0) = \sin(2 \pi x_0) = \sin\Big(2 \pi (x - e^{t} + 1)\Big).
+\]
+
+\paragraph{Final Answer:}
+\[
+u(x, t) = \sin\Big(2 \pi \big(x - e^{t} + 1\big)\Big).
+\]
+
+\paragraph{Remarks:}
+This example illustrates that:
+\begin{itemize}
+    \item Even with variable coefficients (here, \( e^{t} \)), the method of characteristics remains applicable by solving the system of ODEs.
+    \item The solution \( u(x, t) \) is transported along nonlinear curves \( x = e^{t} + \xi \).
+    \item The initial condition is effectively ``dragged'' along these curves.
+\end{itemize}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.95\textwidth]{../figs/part03topic10_transport_characteristics.pdf}
+    \caption{Visualization of the first-order PDE solution \(u(x,t)=\sin(2\pi(x-e^t+1))\). The left panel shows the characteristic family \(x-e^t=\xi\), and the right panel shows how the solution profile is transported as time increases.}
+\end{figure}
+
+\section{2-D Wave Equation on a Rectangular Membrane}
+
+We now consider a classical second-order PDE model. Suppose a thin elastic membrane is stretched over a rectangular frame
+\[
+0 < x < a, \qquad 0 < y < b,
+\]
+and let \(u(x,y,t)\) denote the vertical displacement of the membrane at time \(t\). If the membrane is fixed along all four edges, then its motion is governed by the 2-D wave equation
+\[
+\frac{\partial^2 u}{\partial t^2} = c^2\left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}\right),
+\]
+where \(c\) is the wave speed.
+
+The fixed-edge boundary conditions are
+\[
+u(0,y,t)=0, \qquad u(a,y,t)=0, \qquad u(x,0,t)=0, \qquad u(x,b,t)=0.
+\]
+To determine a unique physical motion, we also prescribe the initial displacement and initial velocity:
+\[
+u(x,y,0)=f(x,y), \qquad \frac{\partial u}{\partial t}(x,y,0)=g(x,y).
+\]
+
+Our goal is to solve this initial-boundary value problem by separation of variables and then determine all constants by using Fourier series.
+
+\subsection{Solving Steps}
+\paragraph{Step 1: Assume a Separated Solution}
+
+We look for solutions in product form:
+\[
+u(x,y,t)=X(x)Y(y)T(t).
+\]
+Substituting this into the PDE gives
+\[
+X(x)Y(y)T''(t)=c^2\Big(X''(x)Y(y)T(t)+X(x)Y''(y)T(t)\Big).
+\]
+Dividing both sides by \(c^2X(x)Y(y)T(t)\) yields
+\[
+\frac{T''(t)}{c^2T(t)}=\frac{X''(x)}{X(x)}+\frac{Y''(y)}{Y(y)}.
+\]
+The left-hand side depends only on \(t\), while the right-hand side depends only on \(x\) and \(y\). Therefore, both sides must be equal to a constant, say \(-\lambda\):
+\[
+\frac{T''(t)}{c^2T(t)}=\frac{X''(x)}{X(x)}+\frac{Y''(y)}{Y(y)}=-\lambda.
+\]
+
+We further split the spatial part by writing
+\[
+\frac{X''(x)}{X(x)}=-\lambda_x, \qquad \frac{Y''(y)}{Y(y)}=-\lambda_y,
+\]
+with
+\[
+\lambda_x+\lambda_y=\lambda.
+\]
+Hence the separated equations become
+\begin{subequations}
+\begin{align}
+X''+\lambda_x X &= 0, \\
+Y''+\lambda_y Y &= 0, \\
+T''+c^2\lambda T &= 0.
+\end{align}
+\end{subequations}
+
+\paragraph{Step 2: Solve the Spatial Eigenvalue Problems}
+
+From the fixed-edge conditions, we require
+\[
+X(0)=0, \qquad X(a)=0,
+\]
+and
+\[
+Y(0)=0, \qquad Y(b)=0.
+\]
+
+For nontrivial solutions, the standard Sturm--Liouville result gives
+\[
+\lambda_x = \left(\frac{n\pi}{a}\right)^2, \qquad n=1,2,3,\dots,
+\]
+with eigenfunctions
+\[
+X_n(x)=\sin\left(\frac{n\pi x}{a}\right),
+\]
+and similarly
+\[
+\lambda_y = \left(\frac{m\pi}{b}\right)^2, \qquad m=1,2,3,\dots,
+\]
+with eigenfunctions
+\[
+Y_m(y)=\sin\left(\frac{m\pi y}{b}\right).
+\]
+
+Therefore,
+\[
+\lambda_{mn}=\lambda_x+\lambda_y=\left(\frac{n\pi}{a}\right)^2+\left(\frac{m\pi}{b}\right)^2.
+\]
+
+\paragraph{Step 3: Solve the Time Equation}
+
+For each pair \((n,m)\), the time equation becomes
+\[
+T'' + c^2\lambda_{mn}T = 0.
+\]
+Define the natural frequency
+\[
+\omega_{mn}=c\sqrt{\lambda_{mn}}=c\sqrt{\left(\frac{n\pi}{a}\right)^2+\left(\frac{m\pi}{b}\right)^2}.
+\]
+Then the corresponding time solution is
+\[
+T_{mn}(t)=A_{mn}\cos(\omega_{mn}t)+B_{mn}\sin(\omega_{mn}t),
+\]
+where \(A_{mn}\) and \(B_{mn}\) are constants to be determined from the initial conditions.
+
+Combining the spatial and temporal factors, one modal solution is
+\[
+u_{mn}(x,y,t)=\Big[A_{mn}\cos(\omega_{mn}t)+B_{mn}\sin(\omega_{mn}t)\Big]
+\sin\left(\frac{n\pi x}{a}\right)
+\sin\left(\frac{m\pi y}{b}\right).
+\]
+
+\paragraph{Step 4: Form the Full Solution by Superposition}
+
+
+
+A single separated solution
+\[
+\sin\left(\frac{n\pi x}{a}\right)\sin\left(\frac{m\pi y}{b}\right)
+\]
+represents only one very specific spatial shape. Real membranes are not released in exactly one eigenmode. The initial displacement \(f(x,y)\) and initial velocity \(g(x,y)\) are, in general, arbitrary functions. In other words, because the wave equation is linear and the eigenfunctions form a complete basis, the physical solution must be expressed as a superposition of all admissible modes to represent arbitrary initial displacement and velocity. 
+
+
+
+Thus the general solution is
+\[
+u(x,y,t)=\sum_{n=1}^{\infty}\sum_{m=1}^{\infty}
+\Big[A_{mn}\cos(\omega_{mn}t)+B_{mn}\sin(\omega_{mn}t)\Big]
+\sin\left(\frac{n\pi x}{a}\right)
+\sin\left(\frac{m\pi y}{b}\right).
+\]
+
+This expression already satisfies the PDE and all four homogeneous boundary conditions. The remaining task is to determine the constants \(A_{mn}\) and \(B_{mn}\) from the initial conditions.
+
+\paragraph{Step 5: Use the Initial Displacement to Determine \(A_{mn}\)}
+
+Set \(t=0\). Since \(\cos 0 = 1\) and \(\sin 0 = 0\), we obtain
+\[
+u(x,y,0)=\sum_{n=1}^{\infty}\sum_{m=1}^{\infty}
+A_{mn}
+\sin\left(\frac{n\pi x}{a}\right)
+\sin\left(\frac{m\pi y}{b}\right).
+\]
+But the initial displacement is given as \(u(x,y,0)=f(x,y)\). Therefore,
+\[
+f(x,y)=\sum_{n=1}^{\infty}\sum_{m=1}^{\infty}
+A_{mn}
+\sin\left(\frac{n\pi x}{a}\right)
+\sin\left(\frac{m\pi y}{b}\right).
+\]
+This is precisely a \textbf{double Fourier sine series} for \(f(x,y)\) on the rectangle \((0,a)\times(0,b)\).
+
+Using orthogonality of the sine functions, the coefficients are \footnote{The sine functions form an orthogonal set on the interval \((0,a)\):
+\[
+\int_0^a \sin\left(\frac{n\pi x}{a}\right)\sin\left(\frac{k\pi x}{a}\right)\,dx
+=
+\begin{cases}
+0, & n \neq k, \\
+\frac{a}{2}, & n = k,
+\end{cases}
+\]
+and similarly on \((0,b)\) for the \(y\)-variable. This orthogonality isolates each mode when projecting \(f(x,y)\) or \(g(x,y)\) onto the sine basis, allowing the coefficients \(A_{mn}\) and \(B_{mn}\) to be computed independently.}
+\[
+A_{mn}=\frac{4}{ab}\int_0^a\int_0^b
+f(x,y)
+\sin\left(\frac{n\pi x}{a}\right)
+\sin\left(\frac{m\pi y}{b}\right)
+\,dy\,dx.
+\]
+
+\paragraph{Step 6: Use the Initial Velocity to Determine \(B_{mn}\)}
+
+Differentiate the full solution with respect to \(t\):
+\[
+\frac{\partial u}{\partial t}(x,y,t)=\sum_{n=1}^{\infty}\sum_{m=1}^{\infty}
+\Big[-A_{mn}\omega_{mn}\sin(\omega_{mn}t)+B_{mn}\omega_{mn}\cos(\omega_{mn}t)\Big]
+\sin\left(\frac{n\pi x}{a}\right)
+\sin\left(\frac{m\pi y}{b}\right).
+\]
+Now set \(t=0\). Then
+\[
+\frac{\partial u}{\partial t}(x,y,0)=\sum_{n=1}^{\infty}\sum_{m=1}^{\infty}
+B_{mn}\omega_{mn}
+\sin\left(\frac{n\pi x}{a}\right)
+\sin\left(\frac{m\pi y}{b}\right).
+\]
+Since \(u_t(x,y,0)=g(x,y)\), we have
+\[
+g(x,y)=\sum_{n=1}^{\infty}\sum_{m=1}^{\infty}
+B_{mn}\omega_{mn}
+\sin\left(\frac{n\pi x}{a}\right)
+\sin\left(\frac{m\pi y}{b}\right).
+\]
+Again using the orthogonality of the sine basis, we obtain
+\[
+B_{mn}=\frac{4}{ab\,\omega_{mn}}\int_0^a\int_0^b
+g(x,y)
+\sin\left(\frac{n\pi x}{a}\right)
+\sin\left(\frac{m\pi y}{b}\right)
+\,dy\,dx.
+\]
+
+\subsection{Extra Notes: Solving the ODEs}
+
+\begin{tcolorbox}[title=Sturm--Liouville Eigenvalue Result (Dirichlet Case)]
+Consider the boundary value problem
+\[
+X'' + \lambda X = 0, \qquad X(0)=0, \quad X(a)=0.
+\]
+
+This is a Sturm--Liouville problem. The key facts are:
+
+\begin{itemize}
+    \item Nontrivial solutions exist only for a discrete set of values of \(\lambda\), called \textbf{eigenvalues}.
+    \item The corresponding solutions \(X(x)\) are called \textbf{eigenfunctions}.
+\end{itemize}
+
+Solving the ODE:
+\begin{itemize}
+    \item If \(\lambda = 0\), the solution is linear and cannot satisfy both boundary conditions unless it is trivial.
+    \item If \(\lambda < 0\), solutions are exponential and cannot satisfy both zero boundary conditions nontrivially.
+    \item If \(\lambda > 0\), write \(\lambda = \mu^2\). Then
+    \[
+    X(x) = A\sin(\mu x) + B\cos(\mu x).
+    \]
+\end{itemize}
+
+Applying the boundary conditions:
+\[
+X(0)=0 \Rightarrow B=0,
+\]
+\[
+X(a)=0 \Rightarrow \sin(\mu a)=0 \Rightarrow \mu a = n\pi, \quad n=1,2,3,\dots
+\]
+
+Hence
+\[
+\lambda_n = \left(\frac{n\pi}{a}\right)^2, \qquad X_n(x)=\sin\left(\frac{n\pi x}{a}\right).
+\]
+
+These eigenfunctions form an orthogonal basis for expanding functions on \((0,a)\).
+\end{tcolorbox}
+
+\begin{tcolorbox}[title=Why the Time Solution is Sine and Cosine]
+For each mode \((m,n)\), the time equation is
+\[
+T'' + c^2\lambda_{mn}T = 0.
+\]
+
+:contentReference[oaicite:0]{index=0}
+
+This is a second-order linear ODE with constant coefficients. Let
+\[
+\omega_{mn} = c\sqrt{\lambda_{mn}}.
+\]
+
+The equation becomes
+\[
+T'' + \omega_{mn}^2 T = 0.
+\]
+
+The characteristic equation is
+\[
+r^2 + \omega_{mn}^2 = 0 \quad \Rightarrow \quad r = \pm i\omega_{mn}.
+\]
+
+Complex conjugate roots imply oscillatory solutions:
+\[
+T(t) = A_{mn}\cos(\omega_{mn} t) + B_{mn}\sin(\omega_{mn} t).
+\]
+
+\textbf{Role of initial conditions:}
+\begin{itemize}
+    \item \(T(0) = A_{mn}\) determines the cosine coefficient.
+    \item \(T'(0) = \omega_{mn} B_{mn}\) determines the sine coefficient.
+\end{itemize}
+
+Thus:
+\begin{itemize}
+    \item The cosine term encodes the initial displacement.
+    \item The sine term encodes the initial velocity.
+\end{itemize}
+
+Each mode behaves as an independent harmonic oscillator with frequency \(\omega_{mn}\).
+\end{tcolorbox}
+
+\subsection{Final Answer}
+
+The complete solution for the vibrating rectangular membrane is
+\[
+u(x,y,t)=\sum_{n=1}^{\infty}\sum_{m=1}^{\infty}
+\Big[A_{mn}\cos(\omega_{mn}t)+B_{mn}\sin(\omega_{mn}t)\Big]
+\sin\left(\frac{n\pi x}{a}\right)
+\sin\left(\frac{m\pi y}{b}\right),
+\]
+where
+\[
+\omega_{mn}=c\sqrt{\left(\frac{n\pi}{a}\right)^2+\left(\frac{m\pi}{b}\right)^2},
+\]
+and
+\[
+A_{mn}=\frac{4}{ab}\int_0^a\int_0^b
+f(x,y)
+\sin\left(\frac{n\pi x}{a}\right)
+\sin\left(\frac{m\pi y}{b}\right)
+\,dy\,dx,
+\]
+\[
+B_{mn}=\frac{4}{ab\,\omega_{mn}}\int_0^a\int_0^b
+g(x,y)
+\sin\left(\frac{n\pi x}{a}\right)
+\sin\left(\frac{m\pi y}{b}\right)
+\,dy\,dx.
+\]
+
+
+
+\subsection{Remarks}
+This derivation highlights an important difference between PDEs and ODEs:
+\begin{itemize}
+    \item In an ODE, the unknown constants are usually finite in number.
+    \item In this PDE problem, the solution involves infinitely many vibration modes \((n,m)\), each with its own coefficient.
+    \item The boundary conditions determine the admissible spatial modes, while the initial displacement and initial velocity determine the modal amplitudes through Fourier coefficients.
+    \item Hence, the solution is selected not by a few constants alone, but by an entire infinite set of coefficients determined from the given data.
+\end{itemize}
+
+\newpage
+
+\begin{ex-box}
+\noindent \pmb{\example: Single-Mode Initial Displacement}
+
+Suppose the membrane is released from the initial shape
+\[
+u(x,y,0)=\sin\left(\frac{\pi x}{a}\right)\sin\left(\frac{2\pi y}{b}\right),
+\]
+with zero initial velocity,
+\[
+u_t(x,y,0)=0.
+\]
+In this case,
+\[
+f(x,y)=\sin\left(\frac{\pi x}{a}\right)\sin\left(\frac{2\pi y}{b}\right),
+\qquad g(x,y)=0.
+\]
+
+From the Fourier coefficient formula,
+\[
+A_{mn}=\frac{4}{ab}\int_0^a\int_0^b
+\sin\left(\frac{\pi x}{a}\right)
+\sin\left(\frac{2\pi y}{b}\right)
+\sin\left(\frac{n\pi x}{a}\right)
+\sin\left(\frac{m\pi y}{b}\right)
+\,dy\,dx.
+\]
+Using orthogonality of the sine functions, all coefficients vanish except the one corresponding to the matching mode \((n,m)=(1,2)\). Therefore,
+\[
+A_{12}=1, \qquad A_{mn}=0 \text{ for all } (n,m)\neq(1,2).
+\]
+Since the initial velocity is zero, we also have
+\[
+B_{mn}=\frac{4}{ab\,\omega_{mn}}\int_0^a\int_0^b 0\,dy\,dx=0
+\qquad \text{for all } m,n.
+\]
+
+Thus only one membrane mode is excited, and the solution reduces to
+\[
+u(x,y,t)=\cos(\omega_{12}t)
+\sin\left(\frac{\pi x}{a}\right)
+\sin\left(\frac{2\pi y}{b}\right),
+\]
+where
+\[
+\omega_{12}=c\sqrt{\left(\frac{\pi}{a}\right)^2+\left(\frac{2\pi}{b}\right)^2}.
+\]
+
+This example shows that if the initial displacement already has the shape of a single eigenmode, then the Fourier series contains only one nonzero coefficient, and the membrane oscillates in that one mode with its corresponding natural frequency.
+
+\end{ex-box}
+
+\begin{ex-box}
+\noindent \pmb{\example: Superposition of Two Modes}
+
+Now suppose the membrane starts from the initial displacement
+\[
+u(x,y,0)=2\sin\left(\frac{\pi x}{a}\right)
+\sin\left(\frac{\pi y}{b}\right)
+-3\sin\left(\frac{2\pi x}{a}\right)
+\sin\left(\frac{\pi y}{b}\right),
+\]
+and again has zero initial velocity:
+\[
+u_t(x,y,0)=0.
+\]
+
+In this case the initial shape is already written as a sum of two eigenmodes. Therefore, by direct comparison with the double Fourier sine series, the only nonzero displacement coefficients are
+\[
+A_{11}=2, \qquad A_{21}=-3,
+\]
+and all other \(A_{mn}=0\). Since the initial velocity is zero, we again obtain
+\[
+B_{mn}=0 \qquad \text{for all } m,n.
+\]
+
+Hence the solution is
+\[
+u(x,y,t)=2\cos(\omega_{11}t)
+\sin\left(\frac{\pi x}{a}\right)
+\sin\left(\frac{\pi y}{b}\right)
+-3\cos(\omega_{21}t)
+\sin\left(\frac{2\pi x}{a}\right)
+\sin\left(\frac{\pi y}{b}\right),
+\]
+where
+\[
+\omega_{11}=c\sqrt{\left(\frac{\pi}{a}\right)^2+\left(\frac{\pi}{b}\right)^2},
+\qquad
+\omega_{21}=c\sqrt{\left(\frac{2\pi}{a}\right)^2+\left(\frac{\pi}{b}\right)^2}.
+\]
+
+This example shows the principle of \textbf{superposition}: each admissible mode oscillates with its own natural frequency, and the total membrane motion is the sum of all excited modes.
+
+\end{ex-box}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.95\textwidth]{../figs/part03topic10_rectangular_membrane_twomode.pdf}
+    \caption{Locally generated plot of the two-mode rectangular membrane example. The figure shows a surface snapshot and contour view for the solution with normalized parameters \(a=b=c=1\) at a representative time \(t=0.15\).}
+\end{figure}
+
+% \section{Second-Order Partial Differential Equations}
+
+% \subsection*{Classification}
+% Second-order partial differential equations (PDEs) describe a wide range of physical phenomena, including heat diffusion, wave propagation, and electrostatic potential. These equations are classified as \textbf{elliptic}, \textbf{parabolic}, or \textbf{hyperbolic}, with the classification guiding the choice of solution techniques and the nature of the initial and boundary conditions.
+
+% \subsubsection*{General Form}
+% A linear second-order PDE in two variables has the general form:
+% \begin{equation}
+% A(x,y) \frac{\partial^2 u}{\partial x^2} + B(x,y) \frac{\partial^2 u}{\partial x \partial y} + C(x,y) \frac{\partial^2 u}{\partial y^2} + \text{(lower-order terms)} = G(x,y),
+% \end{equation}
+% where \( A, B, C \) are functions of \( x \) and \( y \) that determine the PDE's classification.
+
+% \subsubsection*{Classification Criteria}
+% The type of the PDE is determined by the discriminant \( \Delta = B^2 - 4AC \):
+% \begin{itemize}
+%     \item \textbf{Elliptic:} \( \Delta < 0 \) — typically models steady-state or equilibrium problems.
+%     \item \textbf{Parabolic:} \( \Delta = 0 \) — typically models diffusion-like processes.
+%     \item \textbf{Hyperbolic:} \( \Delta > 0 \) — typically models wave-like phenomena.
+% \end{itemize}
+
+% \begin{table}[h]
+% \centering
+% \caption{PDE Classification Summary}
+% \begin{tabular}{llll}
+% \toprule
+% Type & Discriminant & Example & Behavior \\
+% \midrule
+% Elliptic & \( \Delta < 0 \) & Laplace & Smooth, steady-state \\
+% Parabolic & \( \Delta = 0 \) & Heat & Diffusive, time-smoothing \\
+% Hyperbolic & \( \Delta > 0 \) & Wave & Propagation, finite speed \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+% \subsubsection*{Elliptic Equations}
+% \begin{itemize}
+%     \item Represent steady-state behavior with prescribed boundary conditions.
+%     \item Canonical form: Laplace’s equation
+%     \[
+%     \nabla^2 u = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 0.
+%     \]
+%     \item Applications: electrostatics, steady-state heat conduction, incompressible fluid flow.
+% \end{itemize}
+
+% \subsubsection*{Parabolic Equations}
+% \begin{itemize}
+%     \item Describe time-dependent processes with a smoothing behavior.
+%     \item Canonical form: Heat equation
+%     \[
+%     \frac{\partial u}{\partial t} = \alpha \nabla^2 u.
+%     \]
+%     \item Requires initial and boundary conditions.
+%     \item Applications: heat conduction, diffusion processes.
+% \end{itemize}
+
+% \subsubsection*{Hyperbolic Equations}
+% \begin{itemize}
+%     \item Describe wave propagation with finite speed.
+%     \item Canonical form: Wave equation
+%     \[
+%     \frac{\partial^2 u}{\partial t^2} = c^2 \nabla^2 u.
+%     \]
+%     \item Applications: vibrating strings, sound waves, electromagnetic waves.
+% \end{itemize}
+
+% \subsubsection*{Mixed-Type Equations}
+% Some PDEs change type within their domain. For example:
+% \[
+% y \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 0 \quad \text{(Tricomi equation)}
+% \]
+% \begin{itemize}
+%     \item Elliptic for \( y > 0 \) and hyperbolic for \( y < 0 \).
+%     \item Important in modeling transonic flow in aerodynamics.
+% \end{itemize}
+
+% \subsection{Classification Significance}
+% \begin{table}[h]
+% \centering
+% \caption{Implications of PDE Classification}
+% \begin{tabular}{>{\bfseries}l p{0.8\textwidth}}
+% \toprule
+% Solution Methods & 
+% \begin{itemize}
+%     \item Elliptic: separation of variables, finite element methods.
+%     \item Parabolic: Fourier transform methods, Crank–Nicolson method.
+%     \item Hyperbolic: method of characteristics, finite difference methods.
+% \end{itemize} \\
+% \midrule
+% Conditions & 
+% \begin{itemize}
+%     \item Elliptic: Dirichlet and Neumann boundary conditions.
+%     \item Parabolic: Initial condition plus boundary conditions.
+%     \item Hyperbolic: Initial conditions (Cauchy problem).
+% \end{itemize} \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+% \section{Initial and Boundary Value Conditions}
+
+% In engineering mathematics, both Ordinary Differential Equations (ODEs) and Partial Differential Equations (PDEs) are used to model physical systems. To obtain unique and meaningful solutions, these equations must be supplemented with additional information in the form of initial and/or boundary conditions. These are categorized as Initial Value Conditions (IVCs) and Boundary Value Conditions (BVCs). We also define specific boundary types including Dirichlet, Neumann, and Robin conditions.
+
+% \subsection*{Initial Value Conditions (IVCs)}
+
+% \begin{itemize}
+%   \item \textbf{For ODEs:} An initial condition specifies the value of the unknown function (and possibly its derivatives) at a single point. For example, for a first-order ODE \(\frac{dy}{dx} = f(x, y)\), an initial condition might be \(y(x_0) = y_0\), where \(x_0\) and \(y_0\) are known values.
+%   \item \textbf{For PDEs:} An initial condition specifies the state of the system over the spatial domain at a fixed time (often \(t=0\)). For instance, for the heat equation \(\frac{\partial u}{\partial t} = \alpha \nabla^2 u\), a typical initial condition is
+%   \[
+%   u(x, 0) = f(x) \quad \text{for all } x \text{ in the domain.}
+%   \]
+% \end{itemize}
+
+% \subsection*{Boundary Value Conditions (BVCs)}
+
+% Boundary conditions specify how the solution behaves at the boundaries of the spatial domain. Common types include:
+% \begin{enumerate}
+%   \item \textbf{Dirichlet Boundary Conditions:} Specify the value of the function itself at the boundary.  
+%   \[
+%   u(a) = \alpha, \quad u(b) = \beta.
+%   \]
+%   \item \textbf{Neumann Boundary Conditions:} Specify the value of the derivative at the boundary.  
+%   \[
+%   u'(a) = \alpha, \quad u'(b) = \beta.
+%   \]
+%   \item \textbf{Robin (Mixed) Boundary Conditions:} Specify a linear combination of the function and its derivative.  
+%   \[
+%   a\,u(a) + b\,u'(a) = c, \quad d\,u(b) + e\,u'(b) = f,
+%   \]
+%   where \( a, b, c, d, e, f \) are constants.
+% \end{enumerate}
+
+% \subsection*{Initial Boundary Value Conditions (IBVCs)}
+
+% In many PDE problems involving time dependence, both initial and boundary conditions must be specified. These are known as Initial Boundary Value Problems (IBVPs). A typical IBVP includes:
+% \begin{itemize}
+%   \item \textbf{Initial Conditions:} Describe the system's state at the start (e.g., \( u(x, 0) = f(x) \)).
+%   \item \textbf{Boundary Conditions:} Define how the system interacts with its surroundings at the spatial boundaries (e.g., Dirichlet or Neumann conditions on \(x = 0\) and \(x = L\)).
+% \end{itemize}
+
+% For example, in solving the heat equation on a rod of length \( L \) from time \( t = 0 \) to \( T \), one must:
+% \begin{itemize}
+%   \item Specify the initial temperature distribution along the rod.
+%   \item Specify the temperature or heat flux at both ends of the rod over the time period.
+% \end{itemize}
+
+% \subsection*{Remark}
+% Proper specification of initial and boundary conditions is essential for the well-posedness of differential equation models. These conditions ensure uniqueness and existence of solutions and reflect the physical behavior of the system.
+
+
+
+
+
+
+
+
+\end{document}

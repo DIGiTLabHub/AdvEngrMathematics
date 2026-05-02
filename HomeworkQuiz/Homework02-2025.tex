@@ -1,0 +1,212 @@
+%% AMS-LaTeX Created with the Wolfram Language : www.wolfram.com
+
+\documentclass[12pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,graphics,setspace}
+\usepackage{graphicx}
+\graphicspath{{./figs/}}
+\usepackage{tcolorbox}
+\usepackage[framed,numbered,autolinebreaks,useliterate]{mcode}
+\usepackage{xcolor} % for colored text
+\newcommand{\mathsym}[1]{{}}
+\newcommand{\unicode}[1]{{}}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Overleaf Example},
+    pdfpagemode=FullScreen,
+}
+
+\def\mathbi#1{\textbf{\em #1}}
+\newcommand*{\I}{\imath} % imaginary unit i
+
+\begin{document}
+\doublespacing	
+
+\title{CE 5516 Homework 02\\[2in]
+\pmb{Name: \rule{2in}{0.15mm}}
+\author{}
+}
+\maketitle
+
+\newpage
+
+\section*{Part 1: Conceptual Questions}
+
+\noindent \textbf{1.} Given the periodic function 
+\[
+f(x) = \sin(\pi x) + \cos(2 \pi x).
+\]
+\begin{itemize}
+    \item[(a)] What is the fundamental period of \( f(x) \)? \textit{(Hint: Determine the periods of the \(\sin\) and \(\cos\) terms first; then the period of \( f(x) \) is the least common multiple of these periods.)}
+    \item[(b)] Using the Fourier series definition
+    \[
+    f(x) = a_0 + \sum_{n=1}^\infty \Bigl[a_n \cos\Bigl(\frac{n\pi}{l} x\Bigr) + b_n \sin\Bigl(\frac{n\pi}{l} x\Bigr)\Bigr],
+    \]
+    write down the Fourier series coefficients of \( f(x) \). \textit{(Hint: They include \(a_0\), \(a_1\), \(a_2\), \(b_1\), and \(b_2\). This is a template-matching procedure, so no integration is necessary. For example, by inspection, we know $a_0 = 0$.)}
+    \item[(c)] Using the complex form of the Fourier series and the definition of \( c_n \) in terms of \( a_n \) and \( b_n \), write down the complex coefficients \( c_n \), and verify that \( c_{-n} \) is the complex conjugate of \( c_n \). (\textit{Hint:  Compute the \( c_n \) using the relations between \( c_n \), \( a_n \), and \( b_n \).})
+    \item[(d)] Express \( f(x) \) as
+    \[
+    f(x) = \sum_{n=-\infty}^\infty c_n e^{\I \frac{\pi n}{l}x},
+    \]
+    where \( n = -2,-1,0,1,2 \).
+\end{itemize}
+
+\bigskip
+
+\noindent \textbf{2.} Now, we perform the Continuous Fourier Transform (CFT) of \( f(x) \) above. In general, we have
+\begin{equation}
+    F(\omega) = \mathcal{F}[f(x)] = \int_{-\infty}^\infty f(x) e^{-\I \omega x}\, \mathrm{d}x.
+    \label{eq:FT}
+\end{equation}
+To obtain the CFT of \( f(x) \), the following properties will be used (i.e., no need to conduct the integral; but must understand what a Dirac $\delta$ function is):
+\begin{itemize}
+    \item \(\mathcal{F}[g(x) + h(x)] = \mathcal{F}[g(x)] + \mathcal{F}[h(x)] = G(\omega) + H(\omega).\)
+    \item \(\mathcal{F}[\sin(\omega_0 x)] = -\pi \I \Bigl[\delta(\omega-\omega_0) - \delta(\omega+\omega_0)\Bigr].\)
+    \item \(\mathcal{F}[\cos(\omega_0 x)] = \pi \Bigl[\delta(\omega-\omega_0) + \delta(\omega+\omega_0)\Bigr].\)
+\end{itemize}
+Answer the following:
+\begin{enumerate}
+    \item[(a)] Write out the CFT for the function
+    \[
+    f(x) = \sin(\pi x) + \cos(2 \pi x),
+    \]
+    \textit{(Hint: Use \(\omega_0 = \pi\) for the \(\sin\) term and \(\omega_0 = 2\pi\) for the \(\cos\) term.)}
+    \item[(b)] Using the properties of the \(\delta\)-function, compare the coefficients in the CFT expression you obtained above with those in the complex Fourier series from Question 1. Are they consistent? \textit{(Hint: Note that the CFT defined in Eq.~\eqref{eq:FT} is traditionally defined without dividing by \(2\pi\).)}
+\end{enumerate}
+
+\bigskip
+
+\noindent \textbf{3.} Follow the definition of the CFT and that for the CFT of a Dirac delta function \(\delta(t)\) to formulate and obtain the CFT of a shifted delta function \(\delta(t-\tau)\). Namely, given
+\[
+\mathcal{F}[\delta(t)] = \int_{-\infty}^{\infty}\delta(t)e^{-\I \omega t}\, \mathrm{d}t = e^{-\I\,0\,\omega} = 1,
+\]
+find
+\[
+\mathcal{F}\bigl[\delta(t-\tau)\bigr] = \, ?
+\]
+\textit{Hint: Use a substitution with \( s = t - \tau \).}
+
+\bigskip
+
+\noindent \textbf{4.} The sign function is defined as
+\[
+\operatorname{sgn}(t) = \begin{cases}
+  1, & t > 0,\\[1mm]
+  0, & t = 0,\\[1mm]
+  -1, & t < 0,
+\end{cases}
+\]
+and its CFT is given by
+\[
+\mathcal{F}[\operatorname{sgn}(t)] = \frac{2}{\I\omega}.
+\]
+Using the CFT properties (see Lecture Notes, pp.~5--6), write down the CFTs of:
+\begin{enumerate}
+    \item \(10\,\operatorname{sgn}(t)\),
+    \item \(\operatorname{sgn}(t-\tau)\),
+    \item \(t\,\operatorname{sgn}(t)\).
+\end{enumerate}
+
+\bigskip
+
+\noindent \textbf{5.} A dynamic system is defined by
+\[
+y''(t) + \alpha\, y'(t) + \beta\, y(t) = \delta(t-t_0).
+\]
+We know that the CFT of \(y(t)\) is denoted by \(Y(\omega)\) and that \(\delta(t-t_0)\) is given as in Question 3. Apply the CFT to the governing equation and derive an expression for \(\|Y(\omega)\|\).
+
+\newpage
+
+\section*{Part 2: Analysis Problems}
+
+\noindent \pmb{Problem 1.}
+
+\noindent In Topic 1, we determined the Fourier series (FS) for the function
+\[
+\color{red}
+F(x) = \begin{cases}
+ -(x - 2n), & 2n-1 \le x < 2n,\\[1mm]
+ x - 2n,    & 2n \le x < 2n+1,
+\end{cases}
+\]
+where \( n \) is an integer.
+
+The Fourier series is given by the sinusoidal expansion
+\[
+\color{red}
+F(x) = \sum_{k=0}^{\infty} \frac{8\,\sin^2\!\Bigl[\frac{\pi x}{2}(2k+1)\Bigr]}{(2k+1)^2\pi^2}.
+\]
+For example, using only the first two terms, one obtains
+\[
+F(x) \approx \frac{8\,\sin^2\!\Bigl(\frac{\pi x}{2}\Bigr)}{\pi^2} + \frac{8\,\sin^2\!\Bigl(\frac{3\pi x}{2}\Bigr)}{9\pi^2}.
+\]
+
+Answer the following questions:
+\begin{enumerate}
+    \item Write out the approximations for \( F(x) \) using one, three, four, and five terms.
+    \item In Mathcad (see the class \href{https://umsystem.instructure.com/courses/279815/files/32566501?module_item_id=9780175}{example}), create a figure that includes:
+    \begin{itemize}
+        \item A plot of the original \( F(x) \) versus \( x \) for \( 0 \le x \le 10 \).
+        \item Overlaid plots of the Fourier series approximation using only the first term and using the first five terms.
+    \end{itemize}
+\end{enumerate}
+
+\newpage
+
+\noindent \pmb{Problem 2.}
+
+\noindent In class, we saw how to use the basic CFT properties to determine the CFT of the function 
+\[
+f(x) = e^{-x^2/2}.
+\]
+Review that example and repeat the process for the modified function
+\[
+f(x) = e^{-x^2/k},
+\]
+where \( k > 0 \) is a constant.
+
+\newpage
+
+\noindent \pmb{Problem 3.}
+
+\noindent (1) Perform the Discrete Fourier Transform (DFT) for the following toy signal:
+\[
+\{x_k\} = \Bigl\{-1,\; -\tfrac{1}{2},\; \tfrac{1}{2},\; 1\Bigr\},
+\]
+sampled at time intervals of \(\Delta t = 0.1\) sec with
+\[
+\{t_k\} = \{0,\; 0.1,\; 0.2,\; 0.3\}\ \text{sec}.
+\]
+Then, write out all the DFT values \(\{F_n\}\) using
+\[
+F_n = \sum_{k=0}^{N-1} x_k \exp\!\Bigl(-\I \frac{2\pi}{N}nk\Bigr),\quad n = 0,1,\dots,N-1.
+\]
+
+\noindent (2) Plot the magnitude of the DFT coefficients versus the corresponding frequency indices.
+
+\newpage
+
+\noindent \pmb{Problem 4.}
+
+\noindent Given the time-domain function
+\[
+f(t) = 2 \sin(2\pi \nu_0 t) + 3 \sin(6\pi \nu_0 t),
+\]
+answer the following:
+\begin{enumerate}
+    \item Using the basic properties of the CFT and the common CFT functions in Table~1 of Topic~2, determine the CFT of \( f(t) \).
+    \item Let \(\nu_0 = 10\) Hz and let \( t \) vary from 0 to 1 sec. Plot \( f(t) \) versus \( t \) in Mathcad using a sampling interval of \(\Delta t = 0.01\) sec.
+    \item Determine how many data points are in your discretely sampled time series for \( f(t) \), and define the corresponding frequency sequence vector.
+    \item Compute the DFT using the Mathcad function \texttt{dft}.
+    \item Plot the frequency content by graphing the amplitudes of the DFT coefficients against the frequency vector.
+    \item Repeat parts (2) through (5) using a sampling interval of \(\Delta t = 0.02\) sec. What differences do you observe?
+    \item Now, contaminate the signal by adding white noise (see \href{https://support.ptc.com/help/mathcad/r9.0/en/index.html#page/PTC_Mathcad_Help/example_noise_generators.html}{this reference}). Then, repeat parts (4) and (5) with \(\Delta t = 0.01\) sec.
+\end{enumerate}
+
+\end{document}

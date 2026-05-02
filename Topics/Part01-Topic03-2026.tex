@@ -9,7 +9,7 @@
 \doublespacing	
 
 
-\title{Part I: Foundations of Engineering Mathematics \\ \large Topic 3 -- Linear Operators and Eigenvalue Problems}
+\title{Part I: Foundations of Engineering Mathematics \\ \large Topic 3 -- Spaces and Linear Operators}
 \author{}
 \date{}
 \maketitle
@@ -335,7 +335,7 @@ For a square matrix $\bm{A}\in\mathbb{R}^{n\times n}$, the eigenvalue problem is
 The differences between symmetric and non-symmetric matrices include:
 \begin{itemize}
     \item \textbf{Eigenvalues:} A symmetric matrix guarantees real eigenvalues, whereas a non-symmetric matrix may have complex eigenvalues.
-    \item \textbf{Eigenvectors:} For symmetric matrices, eigenvectors corresponding to distinct eigenvalues are orthogonal. In the non-symmetric case, this property need not hold. Moreover, if the matrix is singular (i.e., its determinant is zero), the eigenvectors may be linearly dependent.
+    \item \textbf{Eigenvectors:} For symmetric matrices, eigenvectors corresponding to distinct eigenvalues are orthogonal. In the non-symmetric case, this property need not hold. Moreover, if the matrix is singular (that is, its determinant is zero), the eigenvectors may be linearly dependent.
     \item \textbf{Diagonalization:} A symmetric matrix can be diagonalized via an orthogonal transformation, so that
     \[
     \bm{A}=\bm{Q}\,\bm{\Lambda}\,\bm{Q}^T.
@@ -353,7 +353,7 @@ Understanding functional spaces in full generality is challenging; however, we c
 
 In the finite-dimensional case (as shown in the last section), such an operator is equivalent to a linear transformation represented by a matrix. In a more general settings, particularly in functional analysis, operators may act on spaces of functions or other infinite-dimensional spaces where a simple matrix representation is not available. Examples of such operators include differential operators, which map a function to its derivative, and integral operators, which transform a function via an integral against a kernel. Despite their diverse manifestations, these operators all adhere to the fundamental property of linearity, making the conceptual framework of linear transformations a powerful tool that extends well beyond finite-dimensional spaces.
 
-Let $C_p[a,b]$ denotes the space of all real-valued piecewise continuous functions on the interval of $[a,b]$. For functions $f(x)$ and $g(x)$ in $C_p[a,b]$, we define:
+Let $C_p[a,b]$ denote the space of all real-valued piecewise continuous functions on the interval $[a,b]$. For functions $f(x)$ and $g(x)$ in $C_p[a,b]$, we define:
 \begin{enumerate}
     \item \textbf{Inner product:}
     \[

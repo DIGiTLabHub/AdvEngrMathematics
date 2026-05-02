@@ -1,6 +1,166 @@
-% Wrapper to make ce-em-style.sty discoverable when compiling a .tex file inside HomeworkQuiz/
-% (the main copy lives at the project root).
+% ==========================================================
+% ce-em-style.sty
+% Custom Style for Adv Eng Math Lecture Notes / Book
+% Author: ZhiQiang Chen
+% Date: 2026-01-19
+% ==========================================================
+
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{ce-em-style}[HomeworkQuiz wrapper]
-\input{../ce-em-style.sty}
-\endinput
+\ProvidesPackage{ce-em-style}[2026/01/19 Applied AI Lecture Notes Style]
+
+% ----------------------------------------------------------
+% Page layout
+% ----------------------------------------------------------
+\RequirePackage[letterpaper,margin=1in]{geometry}
+
+% ----------------------------------------------------------
+% Core math & text packages
+% ----------------------------------------------------------
+\RequirePackage{amsmath,amsfonts,amssymb}
+\RequirePackage{setspace}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage{bm}
+
+% ----------------------------------------------------------
+% Graphics & figures
+% ----------------------------------------------------------
+\RequirePackage{graphicx}
+\RequirePackage{graphics}
+\graphicspath{{./figs/}}
+
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes,calc}
+
+\RequirePackage{caption}
+\RequirePackage{subcaption}
+
+% ----------------------------------------------------------
+% Tables
+% ----------------------------------------------------------
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{tabulary}
+\RequirePackage{multirow}
+
+% ----------------------------------------------------------
+% Landscape pages
+% ----------------------------------------------------------
+\RequirePackage{lscape}
+
+% ----------------------------------------------------------
+% Code listings (MATLAB)
+% ----------------------------------------------------------
+\RequirePackage[framed,numbered,autolinebreaks,useliterate]{mcode}
+
+% ----------------------------------------------------------
+% Colors & boxes
+% ----------------------------------------------------------
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{breakable}
+
+% ----------------------------------------------------------
+% Hyperlinks
+% ----------------------------------------------------------
+\RequirePackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=cyan,
+    pdftitle={Applied AI Lecture Notes},
+    pdfpagemode=FullScreen
+}
+
+% ----------------------------------------------------------
+% Mathematical shortcuts (legacy compatibility)
+% ----------------------------------------------------------
+\newcommand{\field}[1]{\mathbb{#1}}
+\newcommand{\Rset}{\field{R}}
+\newcommand{\Zset}{\field{Z}}
+\newcommand{\Qset}{\field{Q}}
+\newcommand{\Nset}{\field{N}}
+
+% ----------------------------------------------------------
+% Color definitions
+% ----------------------------------------------------------
+\definecolor{ceemLightBlue}{RGB}{220,235,245}
+\definecolor{ceemAlertYellow}{RGB}{255,245,170}
+
+% ----------------------------------------------------------
+% Text box environments
+% ----------------------------------------------------------
+
+% 1. Definition Box
+%    Blue text, font size 13, no background
+\newtcolorbox{def-box}{
+  colback=white,
+  colframe=white,
+  boxrule=0pt,
+  left=0pt,
+  right=0pt,
+  top=4pt,
+  bottom=4pt,
+  fontupper=\color{blue}\fontsize{13}{15}\selectfont
+}
+
+% 2. Chapter Start Box
+%    Italic, font size 12, light blue background
+\newtcolorbox{ch-box}{
+  colback=ceemLightBlue,
+  colframe=ceemLightBlue,
+  boxrule=0pt,
+  arc=0pt,
+  left=10pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  fontupper=\itshape\fontsize{12}{14}\selectfont
+}
+
+% 3. Alert Box
+%    Yellow highlighted background
+\newtcolorbox{alert-box}{
+  %colback=ceemAlertYellow,
+  colframe=ceemAlertYellow,
+  boxrule=0pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt,
+  fontupper=\normalsize
+}
+
+% 4. Example Box
+%    Regular font, breakable across pages
+\newtcolorbox{ex-box}{
+  breakable,
+  colback=white,
+  colframe=black!30,
+  boxrule=0.5pt,
+  left=10pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  fontupper=\normalsize
+}
+
+
+% some shortcuts
+\newcounter{example}
+
+\newcommand{\example}{%
+  \refstepcounter{example}%
+  \pmb{Example \theexample}%
+}
+
+\newcommand{\I}{\mathrm{i}}
+\newcommand{\J}{\mathrm{j}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+% ----------------------------------------------------------
+% Fill-in blank shortcut
+% ----------------------------------------------------------
+% Usage: \blank  (default 1 inch)
+%        \blank[2in] (custom length)
+\newcommand{\blank}[1][1in]{\rule{#1}{0.4pt}}

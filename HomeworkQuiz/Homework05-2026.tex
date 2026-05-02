@@ -1,0 +1,428 @@
+%% AMS-LaTeX Created with the Wolfram Language : www.wolfram.com
+
+\documentclass[12pt]{article}
+\usepackage{ce-em-style}
+
+\begin{document}
+\doublespacing	
+
+\title{CE 5516 Homework 05\\[2ex]
+\textbf{Name:} \rule{2in}{0.15mm}}
+\author{}
+\date{}
+\maketitle
+
+\newpage
+
+
+% \section*{Problem 1}
+% Given a rectangular matrix $\bm{A}$ of size $m \times n$, we have defined its pseudo inverse (see \href{https://umsystem.instructure.com/courses/279815/files/33180324?module_item_id=9845409}{Topic 6}) as follows:
+% \begin{itemize}
+%     \item If $m>n$, the left pseudo inverse is expressed as
+%     \[
+%     \bm{A}^{-L} = (\bm{A}^T \bm{A})^{-1}\bm{A}^T,
+%     \]
+%     such that $\bm{A}^{-L}\bm{A} = \bm{I}$, where $\bm{I}$ is the $n\times n$ identity matrix.
+%     \item If $m< n$, the right pseudo inverse is expressed as
+%     \[
+%     \bm{A}^{-R} = \bm{A}^T(\bm{A}\bm{A}^T)^{-1},
+%     \]
+%     such that $\bm{A}\bm{A}^{-R} = \bm{I}$, where $\bm{I}$ is the $m \times m$ identity matrix.
+% \end{itemize}
+% Note that the underlying assumption is that $\bm{A}$ has linearly independent columns for defining $\bm{A}^{-L}$ or linearly independent rows for defining $\bm{A}^{-R}$.
+
+% Now, using the property that for a square matrix $\bm{C}$, 
+% \[
+% \left(\bm{C}^{-1}\right)^T = \left(\bm{C}^T\right)^{-1},
+% \]
+% if $\bm{B} = \bm{A}^T$ with $\bm{A}$ of size $m \times n$ and $m>n$, prove that
+% \[
+% \bm{A}^{-L} = \bm{B}^{-R}.
+% \]
+
+% \newpage
+
+
+
+
+
+\section*{Problem 1}
+
+A \emph{magic} matrix of size $5\times 5$ is defined as:
+\[
+\bm{A} =
+\begin{pmatrix}
+17 & 24 & 1  & 8  & 15 \\
+23 & 5  & 7  & 14 & 16 \\
+4  & 6  & 13 & 20 & 22 \\
+10 & 12 & 19 & 21 & 3  \\
+11 & 18 & 25 & 2  & 9
+\end{pmatrix}.
+\]
+
+We will use this matrix to explore the pseudo-inverse and its applications.
+
+\begin{itemize}
+    \item Check the determinant of $\bm{A}$ and its rank to ensure it is invertible. Then, using Mathcad, calculate the inverse of $\bm{A}$.
+    \item Denote the matrix rows as $A1, A2, \cdots, A5$. Define a new matrix $\bm{B}$ of size $7\times 5$ such that the first five rows of $\bm{B}$ are the rows of $\bm{A}$, and the sixth and seventh rows of $\bm{B}$ are given by:
+    \[
+    B6 = 1\cdot A1 + 2\cdot A2,
+    \]
+    \[
+    B7 = 2\cdot A2 - 1\cdot A3.
+    \]
+
+    \textit{Hint: use the \texttt{stack} command to stack matrix rows vertically.}
+    \item Use the \href{https://support.ptc.com/help/mathcad/r10.0/en/index.html#page/PTC_Mathcad_Help/rank_and_linear_sys_prop_of_matrices.html#wwID0EIMCFB}{\texttt{geninv}} function to compute the left pseudo inverse of $\bm{B}$. 
+    \begin{itemize}
+   
+            \item Check your answer against the inverse of $\bm{A}$.
+            \item Check the left pseudo inverse directly use: $(B^T \cdot B)^{-1} \cdot B^T$.
+
+    \end{itemize}
+    
+    % \item Define $\bm{C} = \bm{B}^T$ and determine whether you can use \texttt{geninv} again. Based on the proof in Problem 1, explain how to obtain the right pseudo-inverse of $\bm{C}$.
+    \item Now, assume that all the rows of $\bm{A}$ and $\bm{B}$ are measurements for an input data point $\bm{x}$ (i.e., $\bm{x} = [x_1, \cdots, x_5]$ which is a $1\times 5$ vector), and the corresponding measured responses of all rows form a column vector. The following scenarios are considered:
+    \begin{itemize}
+        \item When $\bm{A}$ is measured, the responses form the vector 
+        \[
+        \bm{y} = \begin{pmatrix}
+            1\\
+            2\\
+            3\\
+            4\\
+            5
+        \end{pmatrix}.
+        \]
+        \item When $\bm{B}$ is measured, there are two cases for the response vector $\bm{y}$:
+           \begin{itemize}
+              \item Case 1:
+          \[
+          \bm{y} = \begin{pmatrix}
+          1\\2\\3\\4\\5\\5\\1
+          \end{pmatrix};
+          \]
+              \item Case 2:
+           \[
+          \bm{y} = \begin{pmatrix}
+          1\\2\\3\\4\\5\\6\\7
+          \end{pmatrix}.
+          \]
+           \end{itemize}
+    \end{itemize}
+
+    Now, consider these scenarios to fit the measurements with the model.
+    \[
+    y = a_1 x_1 + a_2 x_2 + a_3 x_3 + a_4 x_4 + a_5 x_5,
+    \]
+    that is, solve the linear systems using either the inverse of A or the pseudo inverse of B:
+    \[
+    \bm{A}\bm{a} = \bm{y}
+    \]
+    and
+    \[
+    \bm{B}\bm{a} = \bm{y}.
+    \]
+    Report and comment on your results. In particular, discuss why you obtain different results for the two cases of measured responses for $\bm{B}$.
+\end{itemize}
+
+\newpage
+
+
+
+\section*{Problem 2}
+Given the matrix \(\bm{A}\) and the vector \(\bm{b}\) as shown below:
+\[
+\bm{A} = 
+\begin{bmatrix}
+16 & 2 & 3 & 13\\[4pt]
+4 & 14 & 15 & 1\\[4pt]
+9 & 7 & 6 & 12\\[4pt]
+5 & 11 & 10 & 7
+\end{bmatrix}, \quad
+\bm{b} = 
+\begin{Bmatrix}
+1\\[4pt]
+2\\[4pt]
+3\\[4pt]
+4
+\end{Bmatrix}.
+\]
+Using Mathcad, conduct the following experiments:
+\begin{enumerate}
+    \item Perform a P-LU decomposition in Mathcad and verify the following properties:
+    \begin{itemize}
+        \item \(\det(\bm{P}) = -1\)
+        \item \(\det(\bm{P}) \det(\bm{A}) = \det(\bm{L}) \det(\bm{U})\)
+        \item \(\det(\bm{U}) = \prod_j U_{j,j}\)
+    \end{itemize}
+    \item Solve for \(\bm{x}\) in the equation \(\bm{A}\bm{x} = \bm{b}\) using the following methods:
+    \begin{itemize}
+        \item  The direct method with \(\bm{x} = \bm{A}^{-1}\bm{b}\).
+        \item Symbolically solve for \(\bm{A}^{-1}\) and compute \(\bm{A}^{-1}\bm{b}\) symbolically. Report whether you obtain an exact answer.
+        \item Define a 'solve' block and solve for \(\bm{x}\).
+        \item  Use the LU decomposition from above to solve for \(\bm{x}\).
+    \end{itemize}
+    \item Change the last element of \(\bm{A}\) from \(\bm{A}_{4,4} = 7\) to \(\bm{A}_{4,4} = 8\) and redo parts (1) and (2) above. Describe what happens.
+\end{enumerate}
+
+\newpage
+
+
+
+\section*{Problem 3}
+\noindent \pmb{Understand QR Decomposition.} Given the $4\times 4$ `magic' matrix below, first test its determinant $\det(\bm{A})$, which is zero.
+\begin{equation*}
+\bm{A} = 
+\begin{bmatrix}
+16 & 2 & 3 & 13\\
+4 & 14 & 15 & 1\\
+9 & 7 & 6 & 12\\
+5 & 11 & 10 & 8
+\end{bmatrix}
+\end{equation*}
+
+Therefore, this is a singular matrix (i.e., it is not invertible). One way to make this matrix non-singular is to augment its diagonal entries. Here, we obtain a new matrix 
+\[
+\bm{B} = \bm{A} + s\, \bm{I},
+\]
+where $\bm{I}$ is the $4\times 4$ identity matrix and $s$ is a fractional value ranging from $\frac{1}{10}$ to $\frac{10}{10}=1$ (namely, $s=\frac{1}{10}\times k$ with $k\in \{1, 2, \cdots, 10\}$; note that when $k=0$, $\bm{B}=\bm{A}$).
+
+Use Mathcad and answer the following questions:
+
+\begin{enumerate}
+\item [(1)] Using Mathcad commands \texttt{rank} and \texttt{det}, calculate the rank and determinant of the matrix by choosing different values of $s$ (or $k$). What do you observe based on the trend?
+
+Learn to use the condition number of a matrix and the Mathcad command \href{https://support.ptc.com/help/mathcad/r10.0/en/index.html#page/PTC_Mathcad_Help/condition_number_of_a_matrix.html}{\texttt{cond2}}. Also, refer to \href{https://en.wikipedia.org/wiki/Condition_number}{this wiki page} for general information on matrix condition \footnote{We didn't cover this in class; condition numbers and ill-conditioned problems belong to advanced numerical methods.}.
+
+\item [(2)] Learn to use the \texttt{qr} command in \href{https://support.ptc.com/help/mathcad/r10.0/en/index.html#page/PTC_Mathcad_Help/qr_decomposition.html}{Mathcad}. Without using pivoting, output the matrices $\bm{Q}$ and $\bm{R}$ by decomposing both $\bm{A}$ and $\bm{B}$ for a few values of $k$.
+
+\item [(3)] QR decomposition has an important property that relates the Q and R matrices to the rank of the matrix. Given an arbitrary square matrix $\bm{A}$
+\[
+\bm{A}=\bm{Q}\bm{R},
+\]
+where $\bm{Q}$ is an orthogonal matrix and $\bm{R}$ is an upper-triangular matrix, the following property holds:
+\begin{align*}
+    \det(\bm{A}) &= \det(\bm{Q})\,\det(\bm{R})\\[1ex]
+                &= \pm 1\, \det(\bm{R})\\[1ex]
+                &= \pm 1\,\prod_{i} R_{i,i}.
+\end{align*}
+This shows that the determinant of $\bm{A}$ depends on the diagonal elements of the upper-triangular matrix $\bm{R}$. Furthermore, it implies that if $\det(\bm{A})=0$, then at least one diagonal entry of $\bm{R}$ must be zero. One zero diagonal entry means the rank is reduced by 1; two zeroes imply a reduction by 2; and so on.
+
+Inspect the resulting upper-triangular matrices $\bm{R}$ from the factorizations of $\bm{A}$ and $\bm{B}$, and comment on whether the structure of $\bm{R}$ is consistent with the rank values obtained above.
+\end{enumerate}
+
+\newpage 
+
+\section*{Problem 4}
+A 3-DOF system with the mass and stiffness matrices is illustrated below.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=3in]{figs/3dof.png}
+\caption{3-DOF mass-spring system: $m_1=m_2=m_3=1$ and $k_1=k_2=k_3=1$.}
+\label{hm06fig01}
+\end{figure}
+
+The equation for this undamped free-vibration system is
+\[
+\bm{M}\,\ddot{\bm{u}}+\bm{K}\,\bm{u}=\bm{0},
+\]
+where
+\[
+\bm{M} = 
+\begin{bmatrix}
+1 & 0 & 0\\[1ex]
+0 & 1 & 0\\[1ex]
+0 & 0 & 1 
+\end{bmatrix}
+\quad\text{and}\quad
+\bm{K} = 
+\begin{bmatrix}
+2 & -1 & 0\\[1ex]
+-1 & 2 & -1\\[1ex]
+0 & -1 & 1
+\end{bmatrix}.
+\]
+
+Using the continuous Fourier transform and the properties of derivatives, we can define an eigenvalue problem as 
+\[
+\bm{M}^{-1}\bm{K}\,\bm{u}=\omega^2\,\bm{u},
+\]
+where the eigenvalue is $\omega^2$. Physically, $\omega$ represents a natural (circular) frequency of the 3-DOF mass-spring system.
+
+To simplify the notation, let
+\[
+\bm{A}=\bm{M}^{-1}\bm{K} \quad \text{and} \quad \lambda=\omega^2.
+\]
+Then, the eigenvalue problem becomes
+\[
+\bm{A}\,\bm{u}=\lambda\,\bm{u} \quad \text{or equivalently} \quad (\bm{A}-\lambda\,\bm{I})\,\bm{u}=\bm{0}.
+\]
+
+Answer the following questions:
+
+\begin{enumerate}
+\item [(1)] Solve the eigenvalue problem analytically (i.e., manually). Symbolically evaluate the characteristic polynomial
+\[
+\det(\bm{A}-\lambda\,\bm{I})=0,
+\]
+expand the determinant (e.g., using Mathcad’s symbolic \texttt{det} evaluation), and write the resulting cubic characteristic equation. Then, use the \texttt{polyroots} function to find the roots (the eigenvalues of $\bm{A}$). Based on the relation $\omega^2=\lambda$ and $T=2\pi/\omega$, where $T$ is the natural period, determine the natural periods of the mass-spring system.
+
+\item [(2)] The eigenvectors are found by substituting the eigenvalues back into 
+\[
+(\bm{A}-\lambda\,\bm{I})\,\bm{u}=\bm{0}.
+\]
+Recall that, in formulating the eigenvalue problem, we set $\det(\bm{A}-\lambda\,\bm{I})=0$ to obtain nontrivial solutions for $\bm{u}$. This implies that the matrix $\bm{A}-\lambda\,\bm{I}$ is singular (i.e., one of the equations is redundant).
+
+Taking \textbf{one of the eigenvalues} (for example, the first one, which is around 0.198), expand the above into three linear equations and select any two of them (since the third is redundant). This yields a system of two equations with three unknowns (where $\bm{u}=[u_1, u_2, u_3]^T$). One common approach is to impose the unit norm condition, i.e.,
+\[
+\|\bm{u}\|=1 \quad \text{or} \quad u_1^2+u_2^2+u_3^2=1,
+\]
+thus forming three independent equations (with the norm condition being nonlinear). Solve this system using a Mathcad \texttt{solve} block with appropriate initial values. Please review this \href{https://support.ptc.com/help/mathcad/r10.0/en/index.html#page/PTC_Mathcad_Help/example_solv_nonlin_syst_of_eq.html#wwID0ENI2KB}{Mathcad example}.
+
+\item [(3)] Now, use the Mathcad functions \texttt{eigenvecs} and \texttt{eigenvals} to solve the same problem without symbolic evaluation. Compare the eigenvalues and eigenvectors obtained manually with those from Mathcad’s built-in functions. Are they consistent?
+
+\item [(4)] Verify the orthogonality of the eigen vectors and the eigen-decomposition (\textit{hint - review the class demo.}
+\end{enumerate}
+
+\newpage 
+
+% \section*{Problem 6}
+
+% Consider the following matrix 
+% \[
+% \bm{A} = 
+% \begin{bmatrix}
+% 3 & 2 & 1\\[1ex]
+% 2 & 0 & 2\\[1ex]
+% 2 & -1 & 3\\[1ex]
+% 5 & 1 & 4
+% \end{bmatrix},
+% \]
+% which is a $4\times 3$ rectangular (tall) matrix. By inspection, note that the third column of $\bm{A}$ is obtained by subtracting the second column from the first column. This implies that $\bm{A}$ does not have full column rank; nevertheless, it still functions as a linear operator.
+
+% We can perform a singular value decomposition (SVD) on this matrix:
+% \[
+% \bm{A}=\bm{U}\,\bm{S}\,\bm{V}^T.
+% \]
+
+% There are two important properties of the SVD that reveal its close relationship with eigen-decomposition:
+% \begin{itemize}
+%     \item The singular values in the diagonal matrix $\bm{S}$ are the square roots of the nonnegative eigenvalues of either $\bm{A}^T\bm{A}$ or $\bm{A}\bm{A}^T$.
+%     \item The left and right singular vectors in $\bm{U}$ and $\bm{V}$ are the orthonormal eigenvectors of $\bm{A}\bm{A}^T$ and $\bm{A}^T\bm{A}$, respectively.
+% \end{itemize}
+
+% In this problem, you will use Mathcad to conduct symbolic computing to test this process. Follow these steps:
+% \begin{enumerate}
+%     \item [1).] Define 
+%     \[
+%     B=\bm{A}\bm{A}^T \quad \text{and} \quad C=\bm{A}^T\bm{A},
+%     \]
+%     and then perform eigenvalue analysis using the Mathcad functions \texttt{eigenvals} and \texttt{eigenvecs}. (Do not perform symbolic evaluation \footnote{If you are curious, you may conduct symbolic evaluation; you may notice that the symbolic results, though analytically precise, may show a different order of the eigenvalues; and the eigenvectors are not normalized.}..)
+    
+%     \item [2)] Next, perform the SVD. Please follow this Mathcad \href{https://support.ptc.com/help/mathcad/r10.0/en/index.html#page/PTC_Mathcad_Help/example_matrix_factorization_svd.html}{example}. Note that Mathcad returns the SVD in a special nested matrix structure; you will need to extract the \texttt{U}, \texttt{V}, and \texttt{D} matrices.
+    
+%     \item [3)] Finally, verify and confirm the two SVD properties described above.
+% \end{enumerate}
+
+% \newpage
+
+
+
+
+\section*{Problem 5}
+\textbf{Polynomial Regression as Least-Squares Problem}
+
+In class, we learned two ways of formulating linear fitting problems. One approach minimizes the sum of the squared errors, while the other directly solves for the pseudo-inverse of the input matrix \(\bm{A}\) using vectorized expressions and vector calculus. These methods are equivalent in the sense that they both minimize the sum of the squared errors.
+
+In this problem, we will explore a higher-order polynomial regression example. Suppose an experiment collects inputs \(x\) and outputs \(y\). Given \(N\) measurements:
+\[
+\mathcal{D} = \{ (x_j, y_j) \mid j = 1, 2, \ldots, N \},
+\]
+a linear model can be used to fit the data:
+\[
+y = a_1 x + a_0
+\]
+or, equivalently,
+\[
+y = \langle \bm{x}, \bm{a} \rangle,
+\]
+where \(\bm{x} = \begin{bmatrix} x \\ 1 \end{bmatrix}\) and \(\bm{a} = \begin{bmatrix} a_1 \\ a_0 \end{bmatrix}\). In this formulation, the least-squares problem is to minimize the total error:
+\[
+E = \sum_{j = 1}^N \left( y_j - \langle \bm{x}_j, \bm{a} \rangle \right)^2 = \sum_{j = 1}^N \left( y_j - \bm{x}_j^T \bm{a} \right)^2.
+\]
+Denote
+\[
+\bm{X} = \begin{bmatrix}
+\bm{x}_1^T \\
+\vdots \\
+\bm{x}_N^T    
+\end{bmatrix},
+\]
+which is an \(N \times 2\) matrix, and
+\[
+\bm{y} = \begin{bmatrix}
+y_1 \\
+\vdots \\
+y_N 
+\end{bmatrix},
+\]
+an \(N \times 1\) vector. Then the total error is expressed as:
+\[
+E = \|\bm{y} - \bm{X}\bm{a}\|_2^2.
+\]
+By minimizing \(E\) (i.e., setting the gradient equal to zero), we obtain:
+\[
+\bm{a} = \left( \bm{X}^T \bm{X} \right)^{-1} \bm{X}^T \bm{y},
+\]
+where \(\left( \bm{X}^T \bm{X} \right)^{-1} \bm{X}^T\) is the pseudo-inverse of \(\bm{X}\).
+
+Now consider the polynomial regression problem with a polynomial model of degree \(m\):
+\[
+y = f(x) = a_1 x + a_2 x^2 + \cdots + a_m x^m + a_{m+1}.
+\]
+Although this appears to be a nonlinear regression problem, it is not, because we construct an input feature vector:
+\[
+\bm{x} = \begin{bmatrix}
+x \\
+x^2 \\
+\vdots \\
+x^m \\
+1 
+\end{bmatrix}.
+\]
+Thus, the matrix \(\bm{X}\) becomes an \(N \times (m+1)\) matrix and \(\bm{a}\) is an \((m+1) \times 1\) vector. The estimation for \(\bm{a}\) remains:
+\[
+\bm{a} = \left( \bm{X}^T \bm{X} \right)^{-1} \bm{X}^T \bm{y}.
+\]
+
+With this knowledge, consider a set of five measurements:
+\[
+\{(x_i, y_i)\} = \{(1, 35.1),\, (2, 47.03),\, (3, 74.7),\, (4, 86.09),\, (5, 119.14)\}.
+\]
+The underlying true physical process is \(y = 10 + 20x\). In this problem, we derive predictive models that fit the measurements. Since the true model is unknown, we will fit two models of different orders:
+\[
+f(x) = a_1 x + a_2
+\]
+and
+\[
+g(x) = a_1 x + a_2 x^2 + a_3.
+\]
+
+Using Mathcad, answer the following questions:
+\begin{enumerate}
+    \item Determine the coefficients for the models \(f(x)\) and \(g(x)\) using the pseudo-inverse of \(\bm{X}\). 
+    \item Plot the resulting empirical models \(f(x)\) and \(g(x)\) along with the measured data points (using scatter plots) in one figure.
+    \item Now, consider that one of the measurements is bad:
+    \[
+    \{(x_i, y_i)\} = \{(1, 35.1),\, (2, 47.03),\, (3, 74.7),\, (4, 86.09),\, (5, 1200.0)\}.
+    \]
+    Clearly, the fifth measurement is an outlier. Recalculate the coefficients for the models \(f(x)\) and \(g(x)\) with this contaminated data, and plot the models and data points again.
+    \item For the contaminated data set, which model do you prefer, \(f\) or \(g\)? Justify your answer.
+\end{enumerate}
+
+
+
+
+\end{document}
